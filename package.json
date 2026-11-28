@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:db": "node scripts/test-database.mjs"
+    "test:db": "node scripts/test-database.mjs",
+    "test:auth": "node scripts/test-auth.mjs",
+    "test:auth-email-limits": "node scripts/test-email-delivery-limits.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

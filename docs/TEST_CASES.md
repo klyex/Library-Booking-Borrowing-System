@@ -29,3 +29,32 @@ Security tests must cover anonymous, student, librarian and administrator permis
 The isolated database checks run with `npm run test:db` against PGlite. Synthetic Auth/profile, book, copy, reservation, loan, and policy fixtures stay in the local test process. The suite verifies the six tables, RLS, grants, student ownership, role escalation denial, reservation conflicts, duplicate active-loan constraints, return-history preservation, policy publication visibility, and foreign-key protection; 11 grouped checks passed on 2026-11-28.
 
 Hosted Phase 4 checks on the verified development project confirmed all six application tables have RLS enabled, 14 expected policies and required indexes exist, no `anon` table grants exist, and the reservation RPC is granted only to `authenticated`. An unauthenticated Data API read returned HTTP 401. The migration version/name was read back from the RLS-enabled migration-history table. These metadata/API checks are not a substitute for authenticated student/librarian/administrator behavior tests or true concurrent-session testing; those remain for later phases.
+
+## Phase 5 authentication checks (2026-11-29)
+
+| Check | Result | Evidence / remaining work |
+|---|---|---|
+| Local public home, login and registration pages | Passed | HTTP 200 and browser showed labeled email/password fields. |
+| Unauthenticated role routes | Passed | Student, librarian, administrator and staff-account routes returned 307 to `/login`. |
+| Registration mismatch feedback | Passed | A synthetic local form attempt showed “The passwords do not match.” No Auth user was created. |
+| Signup profile role and metadata escalation | Passed in isolation | PGlite migration/test confirms the trigger creates `student` despite client metadata requesting `administrator`. |
+| Hosted profile trigger migration | Passed | Target project confirmed; migration applied and version recorded; read-only query confirmed security-definer trigger and that client metadata cannot choose the role. |
+| Anonymous profile read | Passed | Hosted `npm run test:auth` received an authorization error for an anonymous profile query. |
+| Student, librarian and administrator profile/role checks | Passed | Three reserved synthetic accounts signed in; each read its own role. Student saw only its own profile; librarian and administrator could see all three synthetic profiles. |
+| Student and librarian privilege escalation | Passed | Direct student role update and student/librarian calls to `admin_set_user_role` were rejected. |
+| Administrator role boundaries | Passed | Self-role change was rejected. An administrator assigned the librarian role to another synthetic account through `admin_set_user_role`; verified by the hosted test. The initial administrator profile was bootstrapped through the authorized project-owner SQL console. |
+| Hosted session refresh and logout | Passed | Each of the three hosted Auth sessions refreshed successfully; `getUser` confirmed signed-in state after refresh and no user after logout. |
+| Cross-student reservation/loan isolation and real concurrency | Not run | No hosted reservation/loan fixtures were created; isolated PGlite coverage remains documented under Phase 4. |
+| Unauthenticated protected pages | Passed | Local `/student`, `/librarian`, `/administrator`, and `/administrator/users` requests returned 307 to `/login`; public routes returned 200. |
+| Administrator staff invitation delivery | Attempted; failed | User approved a single reserved synthetic `.example.test` invite. The real browser form returned the invitation error and Supabase Auth had no new invite account. Supabase dashboard showed email confirmation enabled and custom SMTP disabled. Use a team-controlled test inbox or approved email sandbox before repeating; no SMTP setting was changed. |
+| Administrator-managed librarian creation | Passed | Browser signed in as the synthetic administrator and created a synthetic librarian through the application. The Auth Admin request was server-only; the one-time temporary password was held in process memory and not printed or saved. |
+| Forced temporary-password replacement | Passed | The new librarian could sign in only to `/change-password`; direct `/librarian` access returned to the password page. The user replaced the temporary credential using it as the current password, then reached the librarian page and signed in again with the replacement. |
+| Student/librarian attempt to open staff management | Passed | Each role was redirected to its own role page and did not see the administrator staff page. `npm run test:auth` also confirmed student and librarian role-assignment RPC attempts are rejected. |
+| Hosted student registration email limitation | Blocked for synthetic address | The test-only sign-up call to a reserved `.example.test` address returned `email_address_invalid` and no session. This is not evidence of delivery to a real student address. Supabase documents that the default sender accepts only organization team addresses. |
+| Hosted password-recovery email limitation | Rate limited | A single recovery request for the synthetic student returned `over_email_send_rate_limit`; no recovery email or link was received. No password-recovery UI exists yet. Supabase documents a two-email/hour project-wide limit when email confirmation is enabled. |
+
+Phase 5 local checks on 2026-11-29: `npm run test:db` passed 12 grouped checks; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. Credentials were read only from ignored `.env.local` by the test script; they were not printed or logged. `.env.local` remained ignored by Git.
+
+The hosted role-check script is `npm run test:auth`. It reads only the synthetic account variables in ignored `.env.local` and refuses email addresses outside the reserved `@example.test` domain. Do not use real student accounts.
+
+The hosted role-specific sign-in, role escalation, profile visibility, session refresh and logout checks are complete. A browser journey confirmed the new administrator-managed librarian flow and role-based staff-page denial. Email invitations are deferred by user approval; the email restrictions above also affect ordinary student confirmation and password recovery to non-team addresses. Cross-student transaction isolation remains unverified; do not report it as passed.
