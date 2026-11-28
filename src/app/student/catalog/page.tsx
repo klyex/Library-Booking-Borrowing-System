@@ -2,10 +2,11 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/authorization";
 import { availableCopyCount, getCatalogBooks } from "@/lib/catalog/data";
+import { createClient } from "@/lib/supabase/server";
 import { DashboardShell } from "@/app/ui/dashboard-shell";
 import { RequestReservationForm } from "@/app/ui/reservation-forms";
 
-type SearchParams = Promise<{ q?: string; category?: string; availability?: string }>;
+type SearchParams = Promise<{ q?: string; category?: string; availability?: string; reservation?: string }>;
 
 export const instant = false;
 
@@ -13,6 +14,13 @@ export default async function StudentCatalogPage({ searchParams }: { searchParam
   await connection();
   const { profile } = await requireRole(["student"]);
   const params = await searchParams;
+  const reservationId = /^[0-9a-f-]{36}$/i.test(params.reservation ?? "") ? params.reservation! : "";
+  let submittedReservation = false;
+  if (reservationId) {
+    const supabase = await createClient();
+    const { data } = await supabase.from("reservations").select("id").eq("id", reservationId).eq("student_id", profile.id).eq("status", "requested").maybeSingle();
+    submittedReservation = Boolean(data);
+  }
   const query = (params.q ?? "").trim().slice(0, 100);
   const category = params.category ?? "";
   const availability = params.availability === "available" || params.availability === "unavailable" ? params.availability : "";
@@ -28,6 +36,7 @@ export default async function StudentCatalogPage({ searchParams }: { searchParam
 
   return <DashboardShell role="student" displayName={profile.display_name} activeSlug="catalog">
     <div className="mb-6"><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">Collection</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Book catalog</h1><p className="mt-2 text-sm leading-6 text-slate-600">Search the active catalog and check current copy availability.</p></div>
+    {submittedReservation ? <p role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">Reservation request submitted. Its status is Requested until staff review it.</p> : null}
     <form action="/student/catalog" className="mb-6 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-[minmax(12rem,1fr)_minmax(10rem,0.7fr)_minmax(10rem,0.7fr)_auto] lg:items-end">
       <label className="text-sm font-semibold text-slate-700">Title or author<input className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" type="search" name="q" maxLength={100} defaultValue={query} placeholder="Search the catalog" /></label>
       <label className="text-sm font-semibold text-slate-700">Category<select className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" name="category" defaultValue={category}><option value="">All categories</option>{categories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>

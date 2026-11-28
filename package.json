@@ -13,7 +13,9 @@
     "test:catalog:access": "node scripts/test-catalog-access.mjs",
     "test:catalog:browser": "node scripts/test-catalog-browser.mjs",
     "test:reservations:access": "node scripts/test-reservation-access.mjs",
-    "test:reservations:browser": "node scripts/test-reservation-browser.mjs"
+    "test:reservations:browser": "node scripts/test-reservation-browser.mjs",
+    "test:borrowings:access": "node scripts/test-borrowing-access.mjs",
+    "test:borrowings:browser": "node scripts/test-borrowing-browser.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

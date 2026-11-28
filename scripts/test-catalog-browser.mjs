@@ -146,8 +146,9 @@ try {
   await page.getByText("No books match these filters").waitFor();
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(editedTitle)}&category=Synthetic%20Testing&availability=unavailable`);
   await page.getByRole("link", { name: "View details" }).click();
-  await page.getByText("Reservation actions will be available in Phase 8.").waitFor();
-  pass("student search, category and availability filters, details, and Phase 8 reservation boundary work");
+  await page.getByRole("heading", { name: "Reservation request" }).waitFor();
+  await page.getByText("No copies are currently available to request.").waitFor();
+  pass("student search, category and availability filters, details, and unavailable-copy reservation guard work");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/student/catalog`);

@@ -1,6 +1,6 @@
 # Progress
 
-As of 2026-11-29: Phases 1–8 prototype implementation is complete through reservations. Borrowing/return, administrator reports and Generative AI remain later phases. Development and hosted tests used synthetic accounts and records only. Email invitations remain deferred by user approval. Supabase's default email restrictions also prevent confirming delivery for ordinary student registration and password recovery to non-team addresses; no SMTP service was configured. No academic objective or user-satisfaction metric has been measured. The timed-task template is blank and is not a baseline or pilot result.
+As of 2026-11-29: Phases 1–9 prototype implementation is complete through borrowing and returns. The administrator module and Generative AI remain later phases. Development and hosted tests used synthetic accounts and records only. Email invitations remain deferred by user approval. Supabase's default email restrictions also prevent confirming delivery for ordinary student registration and password recovery to non-team addresses; no SMTP service was configured. No academic objective or user-satisfaction metric has been measured. Both evaluation templates are blank and are not pilot results.
 
 | Phase | Status | Evidence / next gate |
 |---|---|---|
@@ -12,7 +12,7 @@ As of 2026-11-29: Phases 1–8 prototype implementation is complete through rese
 | 6 Role dashboards | Complete (prototype) | PR #4 merged into `dev` as `c6bf77e` on 2026-11-29. GitHub showed no reviews; no teammate review is claimed. |
 | 7 Catalog and inventory | Complete (prototype) | Student catalog and librarian/admin book/copy tools implemented. Hosted and isolated security tests plus headless Chrome CRUD/filter/responsive checks passed. Commit `4dd5147`; [PR #5](https://github.com/klyex/Library-Booking-Borrowing-System/pull/5) is open into `dev`; GitHub shows no reviews. |
 | 8 Reservations | Complete (prototype) | Student request/history and staff review use existing protected database functions. Hosted race/role tests and student/librarian browser workflows passed. Commit `e768887`; [PR #6](https://github.com/klyex/Library-Booking-Borrowing-System/pull/6) is open into `dev`, with no teammate review recorded. |
-| 9 Borrowing/returns | Not started | Pending decisions and future approval. |
+| 9 Borrowing/returns | Complete (prototype) | `feature/borrowing-return-management`; hosted transaction/security and Chrome workflow checks passed. See evidence below. |
 | 10 Administrator module | Not started | No admin features implemented. |
 | 11 Chatbot | Not started | Provider and approved policy content pending. |
 | 12 Continuous tests/integration | In progress | Phase 1 checks recorded; continue in later phases. |
@@ -54,6 +54,20 @@ As of 2026-11-29: Phases 1–8 prototype implementation is complete through rese
 - The timed evaluation template for objective 1 is added to `TEST_CASES.md`; it contains no measurements. Library rule approval, pilot permissions, and academic schedule remain pending. No user-satisfaction result is claimed. Human UI review remains pending.
 - Commit `e76888705341ea8064af9da88d6a9a0a5164bc3e` is on `feature/reservation-management`; [PR #6](https://github.com/klyex/Library-Booking-Borrowing-System/pull/6) is open into `dev`, has no merge conflicts, and is not merged. GitHub shows no reviews or conversation comments; no teammate review is claimed.
 - PR #6 is open and unmerged; no teammate review or approval is claimed.
+
+## Phase 9 evidence (2026-11-29)
+
+- PR #6 was verified merged into `dev` as `4d66519`; GitHub showed no reviews, so teammate review is not claimed. Local `dev` was synchronized and `feature/borrowing-return-management` was created from the merge.
+- Implemented staff pickup and return screens/actions, student active loans, due dates, overdue loans and completed history. Staff choose each due date; the app stores it in UTC and does not assume a borrowing duration, penalty, renewal, or automatic reservation expiry. RLS limits students to their own loans; borrowing and return use protected atomic database functions.
+- Applied additive migration `20261129000200_validate_loan_student_role.sql` to the verified development project. It checks that the borrower profile has the Student role and that a due date follows the database-recorded loan time; it reasserts authenticated-only execution for the protected loan function. It adds no table and does not change RLS or existing table grants. Hosted checks exercised the new validation and function behavior.
+- `npm run test:borrowings:access` passed hosted rejection of unapproved pickup, invalid/student/staff borrower, mismatched student, past due date, duplicate/direct write, ownership boundaries and a separate-client concurrency race with exactly one loan. Return was recorded once, copy availability restored, and history retained. Test-owned synthetic rows and disposable synthetic account were removed.
+- `npm run test:borrowings:browser` passed student request, librarian approval and borrowing, UTC deadline match, student own-loan/due/history pages, student route denial, overdue display after the recorded deadline, librarian return, restored availability, and completed history. Mobile (390×844) and desktop (1365×900) layouts had no horizontal overflow; exact synthetic records were removed.
+- Regressions passed sequentially: `npm run test:db` (14 isolated database/security checks), `npm run test:auth`, `npm run test:catalog:access`, `npm run test:reservations:access`, `npm run test:catalog:browser`, and `npm run test:reservations:browser`. Sequential hosted runs avoid signing the same synthetic accounts in parallel. The catalog browser test was updated to assert the current Phase 9 unavailable-copy guard instead of its obsolete Phase 8 placeholder.
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`, `node --check` on the modified Phase 9 browser/API test scripts, and `git diff --check` passed. Production build includes all five new student/librarian borrowing routes. No dependencies were added in this phase.
+- Browser testing exposed that reservation, approval, and loan success feedback disappeared when the current route was revalidated. Those actions now redirect to a result URL, and the destination verifies the record through the signed-in user's RLS-visible data before showing success. Browser tests confirm student, staff, and transaction success notices. One harness check was corrected to scope the “Returned” status to its transaction card. An initial hosted timestamp assertion compared the database clock to the workstation clock; it now checks that the recorded deadline follows the database loan time.
+- No official loan period, grace period, renewal, automatic reservation expiration, fine, or payment policy is set. Reservation expiration remains unsupported; approved requests do not expire automatically. Pilot objective 2 still requires an approved measurement definition and pilot. A blank transaction-verification template was added to `TEST_CASES.md`; it contains no baseline or pilot evidence.
+- Human review remains pending. No pilot, user-satisfaction, teammate review, or library approval is claimed.
+- Commit `f9a0e9e17da9033e9380794fbe216575b3535cdb` is pushed to `origin/feature/borrowing-return-management`. [PR #7](https://github.com/klyex/Library-Booking-Borrowing-System/pull/7) is open into `dev`; GitHub shows no teammate review or approval. The PR has not been merged.
 
 ## Phase 1 evidence
 

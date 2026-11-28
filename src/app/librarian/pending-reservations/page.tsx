@@ -5,7 +5,7 @@ import { getReservations, formatReservationDate } from "@/lib/reservations/data"
 import { requireRole } from "@/lib/auth/authorization";
 
 export const instant = false;
-type SearchParams = Promise<{ q?: string; status?: string }>;
+type SearchParams = Promise<{ q?: string; status?: string; reservation?: string; decision?: string }>;
 const statuses = ["requested", "approved", "declined", "cancelled", "fulfilled", "expired"];
 const labels: Record<string, string> = { requested: "Requested", approved: "Approved", declined: "Declined", cancelled: "Cancelled", fulfilled: "Fulfilled", expired: "Expired" };
 const badge: Record<string, string> = { requested: "bg-amber-100 text-amber-900", approved: "bg-emerald-100 text-emerald-900", declined: "bg-rose-100 text-rose-900", cancelled: "bg-slate-100 text-slate-700", fulfilled: "bg-blue-100 text-blue-900", expired: "bg-slate-100 text-slate-700" };
@@ -17,6 +17,9 @@ export default async function PendingReservationsPage({ searchParams }: { search
   const term = (params.q ?? "").trim().slice(0, 100).toLocaleLowerCase();
   const status = statuses.includes(params.status ?? "") ? params.status! : "";
   const { reservations, error } = await getReservations();
+  const reviewedId = /^[0-9a-f-]{36}$/i.test(params.reservation ?? "") ? params.reservation : "";
+  const reviewedDecision = params.decision === "approved" || params.decision === "declined" ? params.decision : "";
+  const confirmedReview = reservations.find((reservation) => reservation.id === reviewedId && reservation.status === reviewedDecision);
   const filtered = reservations.filter((reservation) => {
     const title = reservation.book_copies?.books?.title ?? "";
     const author = reservation.book_copies?.books?.author ?? "";
@@ -26,6 +29,7 @@ export default async function PendingReservationsPage({ searchParams }: { search
   });
   return <DashboardShell role={profile.role} displayName={profile.display_name} activeSlug="pending-reservations">
     <div className="mb-6"><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-800">Collection operations</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Reservation requests</h1><p className="mt-2 text-sm leading-6 text-slate-600">Review pending requests and look up reservation history.</p></div>
+    {confirmedReview ? <p role="status" className="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">{reviewedDecision === "approved" ? "Reservation approved. It is ready for the later pickup workflow." : "Reservation declined. The copy is available again."}</p> : null}
     <p className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Prototype workflow:</strong> a request holds one physical copy. Approval retains the hold for the later pickup workflow; declining releases it. These rules are provisional and require library approval.</p>
     <form action="/librarian/pending-reservations" className="mb-6 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_14rem_auto] sm:items-end">
       <label className="text-sm font-semibold text-slate-700">Search book, author, copy or student<input name="q" maxLength={100} defaultValue={params.q ?? ""} className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" /></label>
