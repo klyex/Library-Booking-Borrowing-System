@@ -28,6 +28,6 @@ Status as of 2026-11-28. Prototype choices below are technical assumptions, not 
 | P04 | Pilot participants, baseline tasks, usability definitions, survey and consent/data handling | No target result can be claimed before approved measurements. | Library / instructor / team |
 | P05 | Production service accounts, hosting eligibility, backup approach and AI spend | No external configuration, public production deployment, or paid usage before team authorization. | Team; instructor where required |
 | P06 | Exact Next.js + Supabase bonus and interpretation of scope/CRUD expectations | Does not block prototype design. | Instructor |
-| P07 | Create/connect private GitHub remote and upload the initial commit | Local Git setup can proceed; remote creation and push require explicit user approval. `gh` is unavailable, so authentication and duplicate-repository status need manual verification. | User / team |
+| P07 | Connect private GitHub remote and upload the initial commit | Existing repository found at `klyex/Library-Booking-Borrowing-System` with a `main` branch. Do not create a duplicate. Privacy setting and intended-repo confirmation are pending; no remote configured and no push performed. | User approval required before connecting/pushing |
 
 The proposal's three objectives and separate user-satisfaction success metric remain unchanged. Optional email reminders, downloadable reports and personalized recommendations remain deferred. No official policy or pilot outcome is recorded here.

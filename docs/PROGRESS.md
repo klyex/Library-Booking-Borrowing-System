@@ -5,7 +5,7 @@ As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized wi
 | Phase | Status | Evidence / next gate |
 |---|---|---|
 | 1 Next.js initialization only | Complete | Starter files initialized; checks passed; review evidence below. |
-| 2 GitHub setup | In progress | Local repository, ignore rules, branch workflow and initial commit being prepared. Remote creation/push awaits separate approval. |
+| 2 GitHub setup | Complete locally; remote pending approval | Local `main` and `dev` branches and initial commit created. No remote configured. Remote creation/push awaits separate approval and GitHub account check. |
 | 3 Supabase configuration | Not started | Separate approval and account/cost decisions required. |
 | 4 Database schema/security | Not started | No database or migrations created. |
 | 5 Authentication/authorization | Not started | No authentication implemented. |
@@ -38,6 +38,8 @@ As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized wi
 - GitHub CLI check: `gh` is not installed, so `gh auth status` could not run. No remote is configured. GitHub authentication/duplicate-repository status therefore requires a manual check before any remote creation.
 - Reference review: the submitted proposal contains student names. `references/` is excluded from Git and remote upload pending explicit review/approval. Project docs and skills contain no actual API credentials found by the content scan.
 - `.gitignore` now excludes dependency/build output, the retained Phase 1 staging directory, environment secret files, logs/temp files, and `references/`.
-- Local Git initialized on `main`. Staged-file review: 33 files, 7,915 insertions; no secret-pattern hits. `node_modules/`, `.next/`, staging, environment files, and `references/` are ignored. Initial commit and `dev` branch creation are being completed in this phase; record exact commit and branch output in the handoff.
+- Local Git initialized on `main`; `dev` created at the same initial commit. Initial commit: `a829224523a5b85c8cca01a45871da01785be3f2` (`Initialize Next.js starter and project documentation`), authored as Kyla `<jalique.kyla@dnsc.edu.ph>`. Staged-file review: 33 files, 7,915 insertions; no secret-pattern hits. `node_modules/`, `.next/`, staging, environment files, and `references/` are ignored.
+- `git diff --cached --check` noted a pre-existing extra blank line at the end of `docs/FEASIBILITY_ASSESSMENT.md`; no other whitespace issue was reported.
+- `main` and `dev` both point to the initial commit. Four evidence files are modified after that commit (`README.md`, `PROGRESS.md`, `DECISION_LOG.md`, `AI_DEVELOPMENT_LOG.md`). GitHub CLI is unavailable; Git Credential Manager 2.9.1 reports authenticated account `klyex`. Read-only `git ls-remote` found the existing `https://github.com/klyex/Library-Booking-Borrowing-System.git` with remote `main` at `fb53ede391dac38a3a0f26001334548cea54d54c`. Its privacy setting is not confirmed. No remote configured locally, no push performed. Remote connection/push awaits user approval and confirmation that this existing repository is the intended private repo.
 
 For future updates, record date, contributor, work completed, link/commit, test run and actual outcome, open defects, and next action. Never mark a test or pilot complete without evidence.
