@@ -24,6 +24,21 @@ These are planned checks, not results. Record date, environment, tester, expecte
 
 Security tests must cover anonymous, student, librarian and administrator permissions for each protected table and operation. Library-dependent expected outcomes are finalized only after approved rules are recorded in `DECISION_LOG.md`.
 
+## Phase 6 dashboard checks (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Three role dashboards and role-specific navigation | Passed | Existing synthetic student, librarian and administrator accounts signed in using headless Google Chrome. Each dashboard showed only its expected menu items. |
+| Protected cross-role routes | Passed | Student and librarian were redirected from administrator staff accounts; student, librarian and administrator attempts to open another role's dashboard returned to their authorized dashboard. |
+| Administrator staff account management | Passed | Administrator opened the existing protected staff page and account-creation form. |
+| Mobile navigation and layout | Passed | All three role menus opened at 390×844; document width did not exceed viewport width. |
+| Upcoming feature placeholders | Passed | Student catalog, librarian inventory and administrator policy pages showed the expected unavailable-state message and no operational data. |
+| Logout from dashboard | Passed | Each role's sign-out returned to login and removed the application session. |
+| Database/security regression | Passed | `npm run test:db` passed 12 isolated checks; `npm run test:auth` passed hosted synthetic role boundary/session checks. No schema or policy was changed. |
+| Static and production checks | Passed | `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. |
+
+These checks do not establish usability with real participants, library policy approval, or completion of later catalog, reservation, loan, report, or chatbot modules.
+
 ## Phase 4 database tests
 
 The isolated database checks run with `npm run test:db` against PGlite. Synthetic Auth/profile, book, copy, reservation, loan, and policy fixtures stay in the local test process. The suite verifies the six tables, RLS, grants, student ownership, role escalation denial, reservation conflicts, duplicate active-loan constraints, return-history preservation, policy publication visibility, and foreign-key protection; 11 grouped checks passed on 2026-11-28.

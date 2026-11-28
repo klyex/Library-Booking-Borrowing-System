@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Library Book Reservation and Borrowing Management System",
-  description: "Library account access and management.",
+  title: "Library Desk | Book Reservation and Borrowing",
+  description: "A role-based library reservation and borrowing management workspace.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
