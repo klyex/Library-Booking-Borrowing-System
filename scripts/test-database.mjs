@@ -72,7 +72,10 @@ try {
     create role authenticated nologin;
     create role service_role nologin bypassrls;
     create schema auth;
-    create table auth.users (id uuid primary key);
+    create table auth.users (
+      id uuid primary key,
+      raw_user_meta_data jsonb not null default '{}'::jsonb
+    );
     create function auth.uid() returns uuid
       language sql stable
       as $$ select nullif(pg_catalog.current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -121,8 +124,11 @@ try {
   assert.equal(grants.rows[0].student_can_call_reserve, true);
   pass("explicit grants deny anonymous access and block direct role changes");
 
-  for (const userId of Object.values(fixtureIds)) {
-    await db.query("insert into auth.users (id) values ($1)", [userId]);
+  for (const [name, userId] of Object.entries(fixtureIds)) {
+    const metadata = name === "studentA"
+      ? { display_name: "Synthetic Student A", role: "administrator" }
+      : {};
+    await db.query("insert into auth.users (id, raw_user_meta_data) values ($1, $2)", [userId, metadata]);
   }
   await db.query("update public.users set role = 'librarian' where id = $1", [fixtureIds.librarian]);
   await db.query("update public.users set role = 'administrator' where id = $1", [fixtureIds.administrator]);
@@ -135,6 +141,13 @@ try {
     [fixtureCopy, fixtureBook, "SYNTH-COPY-001"],
   );
   pass("synthetic Auth profiles, book, and physical copy fixtures created");
+
+  const signupProfile = await db.query(
+    "select role, display_name from public.users where id = $1",
+    [fixtureIds.studentA],
+  );
+  assert.deepEqual(signupProfile.rows, [{ role: "student", display_name: "Synthetic Student A" }]);
+  pass("Auth signup creates a student profile and ignores a client-supplied privileged role");
 
   await expectErrorAs("anon", null, () => db.query("select * from public.books"), "42501");
   const studentProfiles = await asRole("authenticated", fixtureIds.studentA, () =>

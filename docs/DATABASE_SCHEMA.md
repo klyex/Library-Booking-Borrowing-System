@@ -1,12 +1,12 @@
 # Database schema and security
 
-Phase 4 implementation is recorded in `supabase/migrations/20261128233000_initial_library_schema.sql`. The migration was applied to the verified `library-booking-development` project on 2026-11-28. It passed isolated PostgreSQL-compatible tests, and hosted schema, RLS, grants, function access and anonymous API behavior were checked. No synthetic or personal records were added remotely. Supabase Auth identities remain in `auth.users`; the application profile table is `public.users`.
+Phase 4 implementation is recorded in `supabase/migrations/20261128233000_initial_library_schema.sql`. The Phase 5 Auth profile-trigger update is `supabase/migrations/20261128235900_auth_student_profile_metadata.sql`. Both were applied to the verified `library-booking-development` project and recorded in `supabase_migrations.schema_migrations`. Supabase Auth identities remain in `auth.users`; the application profile table is `public.users`.
 
 ## Tables and relationships
 
 | Table | Main data | Relationships and purpose |
 |---|---|---|
-| `users` | Auth ID, role, optional display name, timestamps | One profile per Auth identity. New Auth users receive the `student` role. Staff roles can be changed only by the protected administrator function. |
+| `users` | Auth ID, role, optional display name, timestamps | One profile per Auth identity. A database trigger creates each profile with the `student` default and may copy a short display name. Client metadata cannot assign a role. Staff roles can be changed only by the protected administrator function. |
 | `books` | Title, author, category, active flag, timestamps | Searchable book record. `is_active` supports hiding a book without deleting its history. |
 | `book_copies` | Book ID, unique copy code, status, timestamps | Each physical copy belongs to one book. |
 | `reservations` | Student ID, copy ID, status, request/review/cancel timestamps | A reservation targets a physical copy as a provisional prototype choice. Records are retained. |
@@ -23,13 +23,13 @@ Key links use foreign keys. Referenced books, copies, users, reservations, and p
 - A student may request an available copy and cancel their own requested or approved reservation. This cancellation behavior is provisional and requires library confirmation before real use.
 - Librarians and administrators may approve/decline requests, record loans and returns, and mark an available copy unavailable. Due dates are supplied by staff; the schema does not hard-code loan duration, limits, expiry, renewal, or penalties.
 - Borrowing/return rows have no client `UPDATE` or `DELETE` grant. Return functions add the return timestamp and staff ID. Foreign keys protect transaction references.
-- Profile roles are not client-updatable. `admin_set_user_role` requires an existing administrator and prevents self-role changes. The first administrator must be bootstrapped securely in a later approved Auth/setup task; no account is created in this phase.
+- Profile roles are not client-updatable. `admin_set_user_role` requires an existing administrator and prevents self-role changes. The first administrator still needs a controlled one-time bootstrap in the development project before staff invitations can be tested.
 
 ## Row Level Security and grants
 
 RLS is enabled on all six tables. The migration revokes table access from `PUBLIC`, `anon`, and `authenticated`, then grants only needed access to `authenticated`. There is no anonymous catalog grant. Students can read only their own profile, reservations, and borrowings; librarians and administrators can read operational records. Authenticated users can see active catalog entries and approved policy content. Staff can manage catalog and policy drafts through constrained grants and RLS.
 
-Automatic Data API grants are disabled for this project, so every table grant is explicit in the migration. `public` schema object creation is revoked from client roles. Function execution is revoked from `PUBLIC` and `anon`; only approved authenticated operations are granted. Secret keys and `service_role` access are never used by the app.
+Automatic Data API grants are disabled for this project, so every table grant is explicit in the migration. `public` schema object creation is revoked from client roles. Function execution is revoked from `PUBLIC` and `anon`; only approved authenticated operations are granted. A Supabase Secret key is used only by the server-side Auth invitation action, after it checks the administrator's authenticated database profile. It is not used for table queries, must never reach the browser, and is not configured in the current workspace. Database table access continues through the user's publishable-key session and RLS.
 
 Hosted verification confirmed all six application tables have RLS enabled, 14 expected policies and the required indexes exist, no table grants are present for `anon`, and the reservation function is executable by `authenticated` but not `anon`. An unauthenticated REST request returned HTTP 401. The migration version is recorded in `supabase_migrations.schema_migrations`; RLS is enabled on that metadata table as well.
 

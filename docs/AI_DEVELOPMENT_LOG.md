@@ -87,3 +87,15 @@ For every record, capture:
 | Verification and evidence | Test result and commit/link, if any. |
 
 Create a new copy of this record for each real interaction. The proposal's sample chatbot prompt is an example in the proposal, not an actual development record here.
+
+## Record 7 — Phase 5 authentication and authorization implementation
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 5 Authentication and Authorization. |
+| Tool | Codex (GPT-6), PowerShell, local Next.js server, Supabase SQL Editor and project browser session. |
+| Actual prompt excerpt | “Implement Supabase Authentication… student self-registration only… secure administrator-managed privileged accounts… protected routes and server-side authorization… verify authenticated role-by-role database and API access.” |
+| Purpose | Add the approved sign-in flows and enforce the three application roles while preserving Phase 4 RLS policies, constraints and historical records. |
+| Response evaluation | Human evaluation pending. Local flows, isolated role tests and production checks passed; live authenticated role testing remains pending because new passwords require manual entry and the project Secret key is not configured locally. |
+| Changes before use | Merged authorized PR #2 into `dev` as `7b0b1e2`; created `feature/authentication-authorization`. Added server actions, login/registration/logout pages, callback handler, Proxy session refresh, database-backed role checks, protected placeholder pages, administrator invitation form, a versioned profile-trigger update, and a credential-safe `npm run test:auth` script. Added placeholders to `.env.example`; did not change `.env.local`. |
+| Verification and evidence | `npm run test:db`: 12 grouped checks passed; `npm run lint`, `npx tsc --noEmit`, `npm run build`: passed. Local HTTP checks returned 200 for public routes and 307 to login for protected routes; browser form validation passed. Hosted trigger/migration query passed and reported zero profiles. No test accounts or invites were created. No teammate review is claimed. See `PROGRESS.md`. |

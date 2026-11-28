@@ -29,3 +29,19 @@ Security tests must cover anonymous, student, librarian and administrator permis
 The isolated database checks run with `npm run test:db` against PGlite. Synthetic Auth/profile, book, copy, reservation, loan, and policy fixtures stay in the local test process. The suite verifies the six tables, RLS, grants, student ownership, role escalation denial, reservation conflicts, duplicate active-loan constraints, return-history preservation, policy publication visibility, and foreign-key protection; 11 grouped checks passed on 2026-11-28.
 
 Hosted Phase 4 checks on the verified development project confirmed all six application tables have RLS enabled, 14 expected policies and required indexes exist, no `anon` table grants exist, and the reservation RPC is granted only to `authenticated`. An unauthenticated Data API read returned HTTP 401. The migration version/name was read back from the RLS-enabled migration-history table. These metadata/API checks are not a substitute for authenticated student/librarian/administrator behavior tests or true concurrent-session testing; those remain for later phases.
+
+## Phase 5 authentication checks (2026-11-29)
+
+| Check | Result | Evidence / remaining work |
+|---|---|---|
+| Local public home, login and registration pages | Passed | HTTP 200 and browser showed labeled email/password fields. |
+| Unauthenticated role routes | Passed | Student, librarian, administrator and staff-account routes returned 307 to `/login`. |
+| Registration mismatch feedback | Passed | A synthetic local form attempt showed “The passwords do not match.” No Auth user was created. |
+| Signup profile role and metadata escalation | Passed in isolation | PGlite migration/test confirms the trigger creates `student` despite client metadata requesting `administrator`. |
+| Hosted profile trigger migration | Passed | Target project confirmed; migration applied and version recorded; read-only query confirmed security-definer trigger, expected metadata field, and zero profile rows. |
+| Authenticated student/librarian/administrator access, cross-user checks and session refresh | Pending | Requires human-created synthetic Auth accounts with passwords. No users currently exist in the project. |
+| Staff invitation action | Implemented; live test pending | Server-side administrator check and protected role RPC are in place. `SUPABASE_SECRET_KEY` is not configured, and no invitation was sent. |
+
+The hosted role-check script is `npm run test:auth`. It reads only the synthetic account variables in ignored `.env.local` and refuses email addresses outside the reserved `@example.test` domain. Do not use real student accounts.
+
+These results are partial Phase 5 verification. Do not mark AUTH-01 through AUTH-03 complete until hosted role-specific sign-in, unauthorized calls, ownership isolation, logout and session behavior are tested with synthetic accounts.

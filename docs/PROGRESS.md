@@ -1,6 +1,6 @@
 # Progress
 
-As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized with TypeScript, App Router, Tailwind CSS, ESLint, `src/`, npm, and `@/*`. Local lint, TypeScript, production build, and server smoke check were run; results are recorded in this phase entry below. Existing planning documents and reference files were preserved. No feature modules, database, external services, or pilot are implemented. No outcome targets have been measured.
+As of 2026-11-29: Phases 1–4 are completed. Phase 5 implementation is in progress: registration, login, logout, proxy session refresh, server role checks, protected placeholder routes, and administrator staff invitation flow are implemented locally. End-to-end role testing awaits synthetic account credentials and a server-only Supabase Secret key. No outcome targets have been measured.
 
 | Phase | Status | Evidence / next gate |
 |---|---|---|
@@ -8,7 +8,7 @@ As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized wi
 | 2 GitHub setup | Complete | Existing private repository connected as `origin`; unrelated history preserved; `main` and `dev` pushed with upstream tracking. |
 | 3 Supabase configuration | Complete | Existing Free project confirmed; local clients and placeholder template prepared; configured URL and publishable key passed the Auth health check; no database objects created. |
 | 4 Database schema/security | Complete | Versioned six-table migration applied and tracked on the confirmed Supabase project; isolated tests and hosted security checks passed. See evidence below. |
-| 5 Authentication/authorization | Not started | No authentication implemented. |
+| 5 Authentication/authorization | In progress | Local Auth flows and route guards implemented; isolated tests pass. Hosted authenticated role tests require synthetic accounts and a server-only Secret key. |
 | 6 Role dashboards | Not started | No project dashboards implemented. |
 | 7 Catalog | Not started | No catalog module implemented. |
 | 8 Reservations | Not started | Pending decisions and future approval. |
@@ -46,6 +46,15 @@ As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized wi
 - Final verification: local `main`, `dev`, `origin/main` and `origin/dev` all pointed to `9f5e96ff8591e5890bfd14c579edf4db9a6415d0`; `git status` was clean and both branches tracked their upstreams. `git ls-remote --heads origin main dev` returned the same SHA for both remote branches. `git ls-files` confirmed `references/`, `node_modules/`, `.next/` and `.phase1-nextjs-staging/` are absent. `git check-ignore` confirmed environment files are ignored. Tracked-file credential-pattern scan found no API key or private key patterns. No force push or branch deletion was performed.
 
 For future updates, record date, contributor, work completed, link/commit, test run and actual outcome, open defects, and next action. Never mark a test or pilot complete without evidence.
+
+## Phase 4 integration and Phase 5 evidence (2026-11-29)
+
+- PR #2 (`feature/database-schema-security` → `dev`) was reviewed for target and diff and merged by the authorized user session as merge commit `7b0b1e27cefd0aeba800305e6b8bdea099f504b3`. GitHub showed no reviews and zero checks; no teammate approval is claimed. Local `dev` fast-forwarded to `origin/dev`, and `feature/authentication-authorization` was created from the integrated branch.
+- Phase 5 adds email/password student registration, login and logout actions; Next.js 16 `src/proxy.ts` refreshes cookie sessions using Supabase claims; server helpers verify Auth users and read roles from `public.users`; role-specific pages and staff invitation page are protected on the server. The staff invite uses a server-only Supabase Secret key and the existing administrator-only database function. No secret is configured in `.env.local`; the feature returns a setup message until it is supplied. `npm run test:auth` is prepared to check synthetic hosted roles without printing credentials, but awaits those accounts.
+- Added `20261128235900_auth_student_profile_metadata.sql`. It updates the Auth profile trigger to copy only a bounded display name; the `student` database default remains authoritative and client-supplied roles are ignored. The migration ran successfully in the verified `library-booking-development` Supabase project. Hosted checks read back `security_definer=true`, metadata access enabled, migration record count `1`, and profile row count `0` for this new test scope. RLS policies and grants were not changed.
+- `npm run test:db` passed 12 grouped checks with synthetic PGlite fixtures, including profile creation/default role and attempted role-metadata escalation. `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed after fixing an initial Cache Components prerender failure by marking session-dependent pages `instant = false`.
+- Local HTTP smoke check: `/`, `/login`, and `/register` returned 200; `/student`, `/librarian`, `/administrator`, and `/administrator/users` returned 307 to login without a session. Browser inspection showed accessible labels and registration mismatch produced “The passwords do not match.” before any Supabase account call.
+- Not performed: no synthetic Auth accounts were created, no staff invitation was sent, and no authenticated hosted RLS/API or session-refresh test was run. Supabase dashboard requires a human to set synthetic test-account passwords; the Auth admin invitation flow requires a server-only Secret key that is not configured. These are blockers to completing Phase 5 verification, not library policy decisions. No human or teammate review is claimed.
 
 ## Phase 3 evidence — Supabase local configuration (2026-11-28)
 
