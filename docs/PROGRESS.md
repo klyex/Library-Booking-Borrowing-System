@@ -6,7 +6,7 @@ As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized wi
 |---|---|---|
 | 1 Next.js initialization only | Complete | Starter files initialized; checks passed; review evidence below. |
 | 2 GitHub setup | Complete | Existing private repository connected as `origin`; unrelated history preserved; `main` and `dev` pushed with upstream tracking. |
-| 3 Supabase configuration | Not started | Separate approval and account/cost decisions required. |
+| 3 Supabase configuration | Complete | Existing Free project confirmed; local clients and placeholder template prepared; configured URL and publishable key passed the Auth health check; no database objects created. |
 | 4 Database schema/security | Not started | No database or migrations created. |
 | 5 Authentication/authorization | Not started | No authentication implemented. |
 | 6 Role dashboards | Not started | No project dashboards implemented. |
@@ -46,3 +46,15 @@ As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized wi
 - Final verification: local `main`, `dev`, `origin/main` and `origin/dev` all pointed to `9f5e96ff8591e5890bfd14c579edf4db9a6415d0`; `git status` was clean and both branches tracked their upstreams. `git ls-remote --heads origin main dev` returned the same SHA for both remote branches. `git ls-files` confirmed `references/`, `node_modules/`, `.next/` and `.phase1-nextjs-staging/` are absent. `git check-ignore` confirmed environment files are ignored. Tracked-file credential-pattern scan found no API key or private key patterns. No force push or branch deletion was performed.
 
 For future updates, record date, contributor, work completed, link/commit, test run and actual outcome, open defects, and next action. Never mark a test or pilot complete without evidence.
+
+## Phase 3 evidence — Supabase local configuration (2026-11-28)
+
+- Approval and project: User approved Phase 3 configuration only and confirmed the existing `library-booking-development` project is on the Free plan. User reports Data API enabled and automatic API access grants for new tables disabled. No project was created and no external setting or database resource was changed.
+- Branch: `feature/supabase-configuration`, created from `dev`; changes remain uncommitted and unpushed.
+- Official approach checked: Supabase's current Next.js App Router guidance uses `@supabase/ssr` with separate browser and server clients, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Supabase SSR session refresh also needs a Next.js proxy when Auth is implemented; that is deferred to the authentication phase. The API keys guide also says the REST OpenAPI root returns 401 to publishable keys and recommends `/auth/v1/health` for a publishable-key check. Sources: [Next.js quickstart](https://supabase.com/docs/guides/getting-started/quickstarts/nextjs), [SSR client setup](https://supabase.com/docs/guides/auth/server-side/creating-a-client?framework=nextjs&queryGroups=framework&router=app), [API keys](https://supabase.com/docs/guides/getting-started/api-keys).
+- Dependencies already installed for this phase: `@supabase/ssr@0.12.7` and `@supabase/supabase-js@2.119.2`; `npm ls ... --depth=0` confirmed both. They were installed with `npm install @supabase/supabase-js@2.119.2 @supabase/ssr@0.12.7`; npm reported 15 packages added and 0 vulnerabilities.
+- Files added: `.env.example` (placeholders only), `src/lib/supabase/client.ts`, and `src/lib/supabase/server.ts`. Files updated: `.gitignore`, `README.md`, and this progress record. `.gitignore` exceptions were reordered so `.env.example` can be tracked while `.env.local` remains ignored. `git check-ignore -v` confirmed both outcomes.
+- Verification: `npm run lint` passed; `npx tsc --noEmit` passed; `npm run build` passed on Next.js 16.4.6. `git diff --check` reported no whitespace errors; Git displayed normal LF-to-CRLF warnings for tracked text files on this Windows checkout.
+- Local configuration and connectivity: User entered the Project URL and publishable key in ignored `.env.local`; neither value was displayed or logged. A first request to `/rest/v1/` returned HTTP 401, which is expected for publishable keys per the official API keys guide. The correct read-only `/auth/v1/health` probe with the publishable key returned HTTP 200 (exit 0). No table was queried.
+- Final scope: no tables, migrations, grants, RLS, Auth pages, accounts, external settings or application features were created. No commit or push was made. `.env.local` remains excluded from Git.
+- Next action: await user review and approval before Phase 4 (database schema/security foundation).

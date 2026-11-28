@@ -15,7 +15,15 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. To check the starter project:
+Before using the Supabase client utilities, edit `.env.local` and replace both placeholders with the Project URL and **publishable** API key from the existing `library-booking-development` project. Do not use a secret/service-role key. The template contains placeholders only, and `.env.local` is ignored by Git. Never send the key in chat or add it to source files.
+
+On Windows PowerShell, create the local file with:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Open http://localhost:3000. To check the project:
 
 ```bash
 npm run lint
@@ -23,7 +31,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-The starter has no environment variables. Do not commit credentials. External services and library features are not configured yet.
+Supabase client utilities are prepared, and the configured Project URL/publishable key passed a read-only Auth health check. Database tables, authentication flows, and library features are not configured. The existing project has Data API enabled and automatic API access grants for new tables disabled. Future migrations must explicitly grant only the required API roles and define and test Row Level Security policies before client access. No database objects are created in Phase 3.
 
 ## Team Git workflow
 
