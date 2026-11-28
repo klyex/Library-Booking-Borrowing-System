@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/authorization";
 import { availableCopyCount, getCatalogBooks } from "@/lib/catalog/data";
 import { DashboardShell } from "@/app/ui/dashboard-shell";
+import { RequestReservationForm } from "@/app/ui/reservation-forms";
 
 type SearchParams = Promise<{ q?: string; category?: string; availability?: string }>;
 
@@ -38,7 +39,7 @@ export default async function StudentCatalogPage({ searchParams }: { searchParam
       return <article key={book.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <p className="text-xs font-bold uppercase tracking-[0.12em] text-teal-800">{book.category || "Uncategorized"}</p><h2 className="mt-2 text-xl font-bold text-slate-950">{book.title}</h2><p className="mt-1 text-sm text-slate-600">by {book.author}</p>
         <p className="mt-4 text-sm text-slate-700"><strong>{count}</strong> available {count === 1 ? "copy" : "copies"}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5"><Link href={`/student/catalog/${book.id}`} className="font-semibold text-teal-900 underline decoration-teal-300 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">View details</Link><span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600" title="Reservation actions are planned for Phase 8">Reservations: Phase 8</span></div>
+        <div className="mt-auto grid gap-4 pt-5"><Link href={`/student/catalog/${book.id}`} className="w-fit font-semibold text-teal-900 underline decoration-teal-300 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">View details</Link>{count > 0 ? <RequestReservationForm bookId={book.id} /> : <p className="text-sm font-medium text-slate-500">No copies are currently available.</p>}</div>
       </article>;
     })}</section>}
   </DashboardShell>;
