@@ -9,7 +9,7 @@ As of 2026-11-29: Phases 1–6 prototype implementation is complete through role
 | 3 Supabase configuration | Complete | Existing Free project confirmed; local clients and placeholder template prepared; configured URL and publishable key passed the Auth health check; no database objects created. |
 | 4 Database schema/security | Complete | Versioned six-table migration applied and tracked on the confirmed Supabase project; isolated tests and hosted security checks passed. See evidence below. |
 | 5 Authentication/authorization | Complete (prototype) | Hosted role/session checks and browser-based administrator librarian creation, forced password replacement and role access checks passed. Email invitations are deferred. Ordinary student confirmation/recovery delivery remains a deployment limitation pending approved SMTP; no teammate review is claimed. |
-| 6 Role dashboards | Complete (prototype) | Responsive Student, Librarian, and Administrator dashboards; role-specific navigation; labeled future-module placeholders; existing administrator staff-account page retained. Browser-tested at desktop and 390px widths, including role boundary routes and logout. No fabricated operational statistics. PR #3 merged to `dev` as `eacde8d`; no teammate review is claimed. |
+| 6 Role dashboards | Complete (prototype) | Responsive Student, Librarian, and Administrator dashboards; role-specific navigation; labeled future-module placeholders; existing administrator staff-account page retained. Browser-tested at desktop and 390px widths, including role boundary routes and logout. No fabricated operational statistics. PR #3 merged to `dev` as `eacde8d`; Phase 6 commit `3af0b53` is on `feature/role-dashboards`, with open [PR #4](https://github.com/klyex/Library-Booking-Borrowing-System/pull/4). No teammate review is claimed. |
 | 7 Catalog | Not started | No catalog module implemented. |
 | 8 Reservations | Not started | Pending decisions and future approval. |
 | 9 Borrowing/returns | Not started | Pending decisions and future approval. |
@@ -30,6 +30,7 @@ As of 2026-11-29: Phases 1–6 prototype implementation is complete through role
 - `npm run test:db` passed 12 isolated database/security checks; `npm run test:auth` passed hosted anonymous denial, role visibility/boundaries, refresh and logout checks. `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. The first TypeScript pass rejected the generated route type for the new dynamic placeholder pages; explicit promised `params` types resolved it. Production build listed the new role routes and placeholders.
 - No SMTP, new accounts, external service settings, database schema, transactions, catalog logic, chatbot, deployment, or pilot work was done. Existing email-delivery limitation, policy approval, schedule, and real pilot dependencies remain.
 - Phase 6 AI prompt and human review status are recorded in `AI_DEVELOPMENT_LOG.md`; no user satisfaction or teammate review is claimed.
+- Commit `3af0b53` was pushed to `origin/feature/role-dashboards`; [PR #4](https://github.com/klyex/Library-Booking-Borrowing-System/pull/4) is open into `dev`. GitHub showed no reviews or checks at creation; no teammate approval is claimed.
 
 ## Phase 1 evidence
 
