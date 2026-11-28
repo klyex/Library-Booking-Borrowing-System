@@ -67,6 +67,7 @@ As of 2026-11-29: Phases 1–9 prototype implementation is complete through borr
 - Browser testing exposed that reservation, approval, and loan success feedback disappeared when the current route was revalidated. Those actions now redirect to a result URL, and the destination verifies the record through the signed-in user's RLS-visible data before showing success. Browser tests confirm student, staff, and transaction success notices. One harness check was corrected to scope the “Returned” status to its transaction card. An initial hosted timestamp assertion compared the database clock to the workstation clock; it now checks that the recorded deadline follows the database loan time.
 - No official loan period, grace period, renewal, automatic reservation expiration, fine, or payment policy is set. Reservation expiration remains unsupported; approved requests do not expire automatically. Pilot objective 2 still requires an approved measurement definition and pilot. A blank transaction-verification template was added to `TEST_CASES.md`; it contains no baseline or pilot evidence.
 - Human review remains pending. No pilot, user-satisfaction, teammate review, or library approval is claimed.
+- Commit `f9a0e9e17da9033e9380794fbe216575b3535cdb` is pushed to `origin/feature/borrowing-return-management`. [PR #7](https://github.com/klyex/Library-Booking-Borrowing-System/pull/7) is open into `dev`; GitHub shows no teammate review or approval. The PR has not been merged.
 
 ## Phase 1 evidence
 
