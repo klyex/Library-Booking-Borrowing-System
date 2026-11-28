@@ -34,6 +34,18 @@ export async function getAuthenticatedProfile() {
 export async function requireSignedIn() {
   const result = await getAuthenticatedProfile();
   if (!result) redirect("/login?message=Please%20sign%20in%20to%20continue.");
+  if (result.user.app_metadata?.must_change_password === true) {
+    redirect("/change-password");
+  }
+  return result;
+}
+
+export async function requirePasswordReplacement() {
+  const result = await getAuthenticatedProfile();
+  if (!result) redirect("/login?message=Please%20sign%20in%20to%20continue.");
+  if (result.user.app_metadata?.must_change_password !== true) {
+    redirect(ROLE_HOME[result.profile.role]);
+  }
   return result;
 }
 

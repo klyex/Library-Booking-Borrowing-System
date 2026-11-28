@@ -61,7 +61,7 @@ export function RegistrationForm() {
       <Field id="email" label="Student email" type="email" autoComplete="email" />
       <Field id="password" label="Password" type="password" autoComplete="new-password" minLength={8} />
       <Field id="confirmPassword" label="Confirm password" type="password" autoComplete="new-password" minLength={8} />
-      <p className="text-sm text-slate-600">Student accounts are created with the student role. Staff accounts are invited by an administrator.</p>
+      <p className="text-sm text-slate-600">Student self-registration creates a student account. Administrators create librarian accounts.</p>
       <Feedback state={state} pending={pending} />
       <button disabled={pending} className="min-h-11 rounded-md bg-blue-800 px-4 font-semibold text-white hover:bg-blue-900 disabled:opacity-60">
         {pending ? "Creating account…" : "Create student account"}

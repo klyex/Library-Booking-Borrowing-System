@@ -1,6 +1,6 @@
 # Library Book Reservation and Borrowing Management System
 
-IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. Phase 5 adds Supabase student registration, sign-in/sign-out, server-checked roles, protected placeholder pages, and administrator-managed staff invitations.
+IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. Phase 5 adds Supabase student registration, sign-in/sign-out, server-checked roles, protected placeholder pages, and administrator-managed librarian accounts with forced temporary-password replacement. Email invitations remain available but deferred until an approved email delivery service is configured.
 
 The approved proposal describes a web system where students search and reserve books and view loans, librarians manage copies and transactions, and administrators manage roles, policies, and reports. A Generative AI chatbot will answer questions from librarian-approved information. Proposed stack: Next.js, Supabase, Vercel, Git/GitHub, and a Generative AI API.
 
@@ -23,7 +23,7 @@ On Windows PowerShell, create the local file with:
 Copy-Item .env.example .env.local
 ```
 
-`NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` for local confirmation links. Set the matching URL in Supabase Auth's allowed redirect URLs when email confirmation is enabled. Administrator staff invitations also require a Supabase **Secret key** in `SUPABASE_SECRET_KEY` in `.env.local`. This server-only key is optional for student sign-in and must never use a `NEXT_PUBLIC_` name, appear in the browser, or be committed. It is configured only in the ignored local environment for the Phase 5 prototype; do not copy it into shared files.
+`NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` for local confirmation links. Set the matching URL in Supabase Auth's allowed redirect URLs when email confirmation is enabled. Administrator-managed librarian creation, password-flag updates, and the retained email invitation action require a Supabase **Secret key** in `SUPABASE_SECRET_KEY` in `.env.local`. This server-only key is optional for student sign-in and must never use a `NEXT_PUBLIC_` name, appear in the browser bundle, or be committed. It is configured only in the ignored local environment for the Phase 5 prototype; do not copy it into shared files.
 
 Open http://localhost:3000. To check the project:
 
@@ -32,12 +32,17 @@ npm run lint
 npx tsc --noEmit
 npm run test:db
 npm run test:auth
+npm run test:auth-email-limits
 npm run build
 ```
 
-`npm run test:auth` is a hosted check for three disposable `@example.test` accounts. Their passwords are kept only in the ignored `.env.local`; the script never prints credentials or tokens. Phase 5 hosted role checks passed on 2026-11-29. The staff invitation form is implemented, but delivery testing failed with a reserved `.example.test` address while custom SMTP is disabled; use a team-controlled inbox or approved email sandbox before verifying delivery. Synthetic accounts are for development only and are not real library users.
+`npm run test:auth` is a hosted check for the three approved disposable `@example.test` accounts. Their passwords are kept only in ignored `.env.local`; the script never prints credentials or tokens. `npm run test:auth-email-limits` makes one synthetic sign-up request and one password-recovery request. It requires `RUN_SYNTHETIC_EMAIL_LIMIT_TESTS=yes`, may create an unconfirmed synthetic user if Auth accepts the address, and prints only error codes and non-secret outcomes.
 
-The Supabase utilities use cookie-based sessions. Student self-registration always creates a student profile; librarians and administrators can only be invited by a verified administrator. Protected pages check the authenticated user and `public.users` role on the server, while the database continues enforcing RLS and protected role changes. The profile trigger ignores client-supplied roles. Development uses synthetic data. The six-table schema and Auth profile-trigger migration are versioned in `supabase/migrations/`; isolated database checks run with `npm run test:db`. Role-specific library modules and the chatbot remain for later approved phases.
+The proposal requires secure registration and login, administrator role management, and librarian/administrator management functions; it does **not** require email-based staff invitations. Students self-register with the student role. Only a verified administrator can create a librarian account through the server-only Supabase Auth Admin API. The generated temporary password is shown once to that administrator, and the librarian must prove it and replace it before protected pages open. This prototype confirms only that administrator-created Auth account; it does not turn off global email confirmation. The real-library identity check and private credential handoff still need library approval.
+
+The existing project's default Supabase email service remains enabled with global email confirmation on and custom SMTP off. Supabase documents that the default service sends only to organization team addresses and currently allows two Auth emails per hour project-wide while confirmation is on ([hosted email-flow limits](https://supabase.com/docs/guides/auth/testing-auth-flows), [password email requirements](https://supabase.com/docs/guides/auth/passwords)). Those limits apply to student registration confirmations and password-recovery messages too. In hosted synthetic checks, the `.example.test` registration attempt returned `email_address_invalid`; password recovery returned `over_email_send_rate_limit`. No email delivery was verified, and no recovery screen is implemented yet. A real non-team mailbox cannot receive student confirmation or recovery mail until the team configures an approved provider. No SMTP service was configured. See the actual evidence in [TEST_CASES](docs/TEST_CASES.md) and [PROGRESS](docs/PROGRESS.md).
+
+Protected pages check the authenticated user and `public.users` role on the server, while the database continues enforcing RLS and protected role changes. The profile trigger ignores client-supplied roles. Development uses synthetic data. The six-table schema and Auth profile-trigger migration are versioned in `supabase/migrations/`; isolated database checks run with `npm run test:db`. Role-specific library modules and the chatbot remain for later approved phases.
 
 ## Team Git workflow
 

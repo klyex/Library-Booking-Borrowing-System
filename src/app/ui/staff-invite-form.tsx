@@ -21,7 +21,7 @@ export function StaffInviteForm() {
           <option value="administrator">Administrator</option>
         </select>
       </div>
-      <p className="text-sm text-slate-600">The invite is sent by Supabase Auth. The selected role is assigned through the protected database function.</p>
+      <p className="text-sm text-slate-600">Email delivery needs an approved SMTP service. The selected role is assigned through the protected database function.</p>
       <div aria-live="polite" className="min-h-6 text-sm">
         {pending ? <p role="status">Sending invitation…</p> : null}
         {state.error ? <p role="alert" className="text-red-700">{state.error}</p> : null}

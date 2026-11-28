@@ -23,6 +23,10 @@ async function redirectToUserHome() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
+  if (user.app_metadata?.must_change_password === true) {
+    redirect("/change-password");
+  }
+
   const { data: profile } = await supabase
     .from("users")
     .select("role")
