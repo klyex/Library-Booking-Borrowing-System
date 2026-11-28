@@ -24,7 +24,7 @@ Record at least six **actual** prompts throughout the build. Coverage must inclu
 | Purpose | Safely prepare the local Git history and connect it to the confirmed private project repository. |
 | Response evaluation | Human evaluation pending. The unrelated history was preserved with a merge commit. Remote README contained only the project repository title; complete local documentation was retained. |
 | Changes before use | Kept references excluded due student names; retained environment/generated/temp ignores; connected the existing repository only after user confirmation. |
-| Verification and evidence | Initial staged-file review found 33 files and no credential-pattern hits. Remote contained one initial README commit. Merge commit `a599518` preserved both lines. `main` and `dev` pushed with upstreams; final sync and ignore checks are recorded in `PROGRESS.md`. |
+| Verification and evidence | Initial staged-file review found 33 files and no API-key/private-key pattern hits. Remote contained one initial README commit. Merge commit `a599518` preserved both lines. Final local and remote `main`/`dev` all matched `9f5e96ff8591e5890bfd14c579edf4db9a6415d0`; both upstreams are configured. `git ls-files` and `git check-ignore` confirmed sensitive paths are excluded. See `PROGRESS.md`. |
 
 For every record, capture:
 
