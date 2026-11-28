@@ -1,0 +1,43 @@
+# Progress
+
+As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized with TypeScript, App Router, Tailwind CSS, ESLint, `src/`, npm, and `@/*`. Local lint, TypeScript, production build, and server smoke check were run; results are recorded in this phase entry below. Existing planning documents and reference files were preserved. No feature modules, database, external services, or pilot are implemented. No outcome targets have been measured.
+
+| Phase | Status | Evidence / next gate |
+|---|---|---|
+| 1 Next.js initialization only | Complete | Starter files initialized; checks passed; review evidence below. |
+| 2 GitHub setup | In progress | Local repository, ignore rules, branch workflow and initial commit being prepared. Remote creation/push awaits separate approval. |
+| 3 Supabase configuration | Not started | Separate approval and account/cost decisions required. |
+| 4 Database schema/security | Not started | No database or migrations created. |
+| 5 Authentication/authorization | Not started | No authentication implemented. |
+| 6 Role dashboards | Not started | No project dashboards implemented. |
+| 7 Catalog | Not started | No catalog module implemented. |
+| 8 Reservations | Not started | Pending decisions and future approval. |
+| 9 Borrowing/returns | Not started | Pending decisions and future approval. |
+| 10 Administrator module | Not started | No admin features implemented. |
+| 11 Chatbot | Not started | Provider and approved policy content pending. |
+| 12 Continuous tests/integration | In progress | Phase 1 checks recorded; continue in later phases. |
+| 13 Deployment checks/deployment | Not started | Only local server checked; no deployment or external service changed. |
+| 14 Evaluation/four-week pilot | Not started | Calendar and library permissions pending. |
+| 15 Academic deliverables/presentation | In progress | Actual initialization record added; continue prompt records during development. |
+
+## Phase 1 evidence
+
+- Tool versions: Node.js v24.21.0; npm 11.19.0; Git 2.55.0.windows.5. `create-next-app` 16.4.6; generated Next.js 16.4.6, React 19.3.0, TypeScript 5.9.3, Tailwind CSS 4.3.3 and ESLint 9.39.5.
+- Initializer: `npm exec --yes create-next-app@16.4.6 -- phase1-nextjs-staging --ts --tailwind --eslint --app --src-dir --use-npm --import-alias '@/*' --yes --disable-git --no-agent-feedback`. A first attempt using `.phase1-nextjs-staging` failed because npm disallows a project name beginning with a period; no project was created by that attempt.
+- The initializer ran in a staging directory to preserve the existing README and AGENTS.md. Generated application files and installed dependencies were copied/moved into the workspace root, excluding the generated README and AGENTS.md. The hidden `.phase1-nextjs-staging` directory remains as initializer output; it was not cleaned up. Its generated type files are excluded from ESLint.
+- Lint: `npm run lint` passed (exit 0) after excluding the preserved staging folder. The first run failed because generated staging `.next/types` were linted; no app-source lint errors were reported.
+- TypeScript: `tsc --noEmit` passed (exit 0) after the production build generated Next.js route types. The initial pre-build check reported missing generated `LayoutProps`; the build then generated the type and the check passed.
+- Production build: `npm run build` passed (exit 0); Next.js compiled, type-checked and prerendered `/` and `/_not-found`.
+- Local server smoke test: `npm run dev` started at `http://localhost:3000`; `Invoke-WebRequest` received HTTP 200 and the default “Create Next App” title. Server was stopped after the check.
+- Initializer reported 358 packages added and 0 vulnerabilities. It emitted a deprecation warning for ESLint 9.39.5. No external service, account, paid service, Git repository, or application feature was created.
+- Next.js added its generated agent-rules block to the existing `AGENTS.md` when the dev server started. The pre-existing project instructions remain intact.
+
+## Phase 2 evidence
+
+- Existing repository check: no `.git` repository or remotes found. Existing user-level Git identity is configured; details and branch/commit evidence will be recorded after commit.
+- GitHub CLI check: `gh` is not installed, so `gh auth status` could not run. No remote is configured. GitHub authentication/duplicate-repository status therefore requires a manual check before any remote creation.
+- Reference review: the submitted proposal contains student names. `references/` is excluded from Git and remote upload pending explicit review/approval. Project docs and skills contain no actual API credentials found by the content scan.
+- `.gitignore` now excludes dependency/build output, the retained Phase 1 staging directory, environment secret files, logs/temp files, and `references/`.
+- Local Git initialized on `main`. Staged-file review: 33 files, 7,915 insertions; no secret-pattern hits. `node_modules/`, `.next/`, staging, environment files, and `references/` are ignored. Initial commit and `dev` branch creation are being completed in this phase; record exact commit and branch output in the handoff.
+
+For future updates, record date, contributor, work completed, link/commit, test run and actual outcome, open defects, and next action. Never mark a test or pilot complete without evidence.

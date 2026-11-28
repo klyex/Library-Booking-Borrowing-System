@@ -1,0 +1,25 @@
+# Test cases to run during implementation
+
+These are planned checks, not results. Record date, environment, tester, expected/actual outcome and defect link in `PROGRESS.md` when run. Use synthetic data until pilot approval.
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| AUTH-01 | Sign up, login, logout; invalid credentials | Valid user session works; failures are clear; logout removes access. |
+| AUTH-02 | Student attempts staff/admin action or role edit | Denied by server/database, including direct requests. |
+| AUTH-03 | Student opens another student's reservation/loan | Denied; own records remain available. |
+| CAT-01 | Staff creates, reads, updates and safely deletes/archives appropriate catalog entry through UI | UI and database agree; related history remains intact. |
+| CAT-02 | Search title, author, category and availability | Matching, empty and invalid cases show correct feedback. |
+| RES-01 | Student requests and tracks a permitted reservation | Correct owner and status; librarian can review. |
+| RES-02 | Two users request/approve last available copy concurrently | Approved outcome never exceeds actual available copies. |
+| RES-03 | Duplicate or invalid request, unauthorized approval | Rejected without partial state change. |
+| LOAN-01 | Approved pickup creates loan and due date | Correct student/copy; copy cannot be loaned again while active. |
+| LOAN-02 | Return updates copy and loan | Return recorded; old loan stays in history. |
+| LOAN-03 | Invalid/double return or overdue display | No duplicate event; overdue uses approved rule and correct dates. |
+| ADMIN-01 | Manage roles/policies and view reports | Authorized admin only; policy content matches approved version. |
+| AI-01 | Ask supported, unsupported and instruction-bypass questions | Supported answer matches policy; unknown refers to librarian; no transaction action. |
+| AI-02 | Inspect outgoing AI request and failure behavior | No credential/personal loan record; clear fallback if provider fails. |
+| UI-01 | Narrow screen, keyboard navigation, form errors | Usable layout, labeled controls, visible feedback. |
+| DEP-01 | Production build and live link with test accounts | App and routes work; secrets absent from client/repository. |
+| EVAL-01 | Timed manual and system tasks, transaction log, usability tasks, survey | Baseline and pilot measures calculated by predeclared method; report actual results only. |
+
+Security tests must cover anonymous, student, librarian and administrator permissions for each protected table and operation. Library-dependent expected outcomes are finalized only after approved rules are recorded in `DECISION_LOG.md`.
