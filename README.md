@@ -27,6 +27,6 @@ The starter has no environment variables. Do not commit credentials. External se
 
 ## Team Git workflow
 
-The local repository has `main` for stable work and `dev` for integration. Use `feature/<short-task>` branches for individual tasks. Open a pull request from each feature branch to `dev`, request a teammate review, and merge tested changes. Promote reviewed, integrated work from `dev` to `main` when it is ready. Keep commits small and describe their actual changes. An existing repository named `klyex/Library-Booking-Borrowing-System` was found. Its privacy setting and intended use need confirmation before connecting or pushing.
+The local repository has `main` for stable work and `dev` for integration, both connected to the confirmed private GitHub repository. Use `feature/<short-task>` branches for individual tasks. Open a pull request from each feature branch to `dev`, request a teammate review, and merge tested changes. Promote reviewed, integrated work from `dev` to `main` when it is ready. Keep commits small and describe their actual changes.
 
 The repository slug is `Library-Booking-Borrowing-System`. The `references/` folder is excluded because the submitted proposal contains student names. Do not upload those source documents unless the team has reviewed them and approved their inclusion.

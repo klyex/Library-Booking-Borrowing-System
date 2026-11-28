@@ -21,10 +21,10 @@ Record at least six **actual** prompts throughout the build. Coverage must inclu
 | Date and phase | 2026-11-28; Phase 2 Git and GitHub setup. |
 | Tool | Codex (GPT-6). |
 | Actual prompt excerpt | “I approve Phase 2: Git and GitHub setup only.” “Review and update .gitignore” for dependencies, build output, environment secrets, generated files and temporary files; “Initialize the local Git repository if it does not already exist”; “Prepare and review the initial commit” after file safety checks. |
-| Purpose | Safely prepare a local initial commit and collaboration workflow without creating or pushing a remote. |
-| Response evaluation | Human evaluation pending. Safety review identified student names in the proposal and no GitHub CLI. |
-| Changes before use | Excluded `references/` pending approval; added environment/generated/temp ignores; documented that remote creation/push requires further approval. |
-| Verification and evidence | Staged-file review found 33 files and no credential-pattern hits; `git diff --cached --check` reported one existing trailing blank line. Local commit `a829224523a5b85c8cca01a45871da01785be3f2`; `main` and `dev` exist. GitHub CLI is unavailable; Git Credential Manager authenticated `klyex`. Read-only check found an existing remote repository with `main`; no remote configured or push performed. See `PROGRESS.md`. |
+| Purpose | Safely prepare the local Git history and connect it to the confirmed private project repository. |
+| Response evaluation | Human evaluation pending. The unrelated history was preserved with a merge commit. Remote README contained only the project repository title; complete local documentation was retained. |
+| Changes before use | Kept references excluded due student names; retained environment/generated/temp ignores; connected the existing repository only after user confirmation. |
+| Verification and evidence | Initial staged-file review found 33 files and no credential-pattern hits. Remote contained one initial README commit. Merge commit `a599518` preserved both lines. `main` and `dev` pushed with upstreams; final sync and ignore checks are recorded in `PROGRESS.md`. |
 
 For every record, capture:
 
