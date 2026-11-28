@@ -10,7 +10,7 @@ As of 2026-11-29: Phases 1–7 prototype implementation is complete through the 
 | 4 Database schema/security | Complete | Versioned six-table migration applied and tracked on the confirmed Supabase project; isolated tests and hosted security checks passed. See evidence below. |
 | 5 Authentication/authorization | Complete (prototype) | Hosted role/session checks and browser-based administrator librarian creation, forced password replacement and role access checks passed. Email invitations are deferred. Ordinary student confirmation/recovery delivery remains a deployment limitation pending approved SMTP; no teammate review is claimed. |
 | 6 Role dashboards | Complete (prototype) | PR #4 merged into `dev` as `c6bf77e` on 2026-11-29. GitHub showed no reviews; no teammate review is claimed. |
-| 7 Catalog and inventory | Complete (prototype) | Student catalog and librarian/admin book/copy tools implemented. Hosted and isolated security tests plus headless Chrome CRUD/filter/responsive checks passed. Feature branch: `feature/book-catalog-inventory`; PR status is recorded below after creation. |
+| 7 Catalog and inventory | Complete (prototype) | Student catalog and librarian/admin book/copy tools implemented. Hosted and isolated security tests plus headless Chrome CRUD/filter/responsive checks passed. Commit `4dd5147`; [PR #5](https://github.com/klyex/Library-Booking-Borrowing-System/pull/5) is open into `dev`; GitHub shows no reviews. |
 | 8 Reservations | Not started | Pending decisions and future approval. |
 | 9 Borrowing/returns | Not started | Pending decisions and future approval. |
 | 10 Administrator module | Not started | No admin features implemented. |
