@@ -6,11 +6,11 @@ Status as of 2026-11-28. Prototype choices below are technical assumptions, not 
 
 | ID | Decision | Current handling | Required owner |
 |---|---|---|---|
-| A01 | User authorization to initialize and implement | Phase 1 completed and Phase 2 completed. Phase 3 approved by user on 2026-11-28 for Supabase configuration only; database schema, Auth, features and deployment remain out of scope. | User |
-| A02 | Data model and role security | Design six proposal tables, foreign keys, constraints and RLS early; test with synthetic data. | Team |
-| A03 | Reservation target | Prototype may provisionally reserve a physical copy. This is a technical assumption, not an approved policy. | Team documents; library confirms before live use |
-| A04 | Reservation rules: eligibility, expiry, cancellation, duplicate handling | Keep configurable; use clearly labeled prototype values only where needed to test UI. Do not call them official. | Library approval for operational behavior |
-| A05 | Borrowing rules: duration, limits, renewals, due/overdue handling and penalties | Keep configurable; no policy values inferred. AI never decides penalties. | Library approval before operational behavior |
+| A01 | User authorization to initialize and implement | Phase 1–3 completed. Phase 4 approved by user on 2026-11-28 for database schema, security, migration, and tests. Authentication pages/accounts and later feature modules remain out of scope. | User |
+| A02 | Data model and role security | Six proposal tables, FKs, indexes, constraints, explicit API grants, RLS and protected transaction functions are implemented in the Phase 4 migration. Isolated and hosted metadata/API checks pass. | Team |
+| A03 | Reservation target | Prototype migration targets a physical copy. This is a technical assumption, not an approved policy. | Team documents; library confirms before live use |
+| A04 | Reservation rules: eligibility, expiry, cancellation, duplicate handling | Prototype allows one active request/approval per copy and cancellation by the requesting student before fulfilment. No expiry is implemented. Rules remain configurable/pending library approval. | Library approval for operational behavior |
+| A05 | Borrowing rules: duration, limits, renewals, due/overdue handling and penalties | Due date is supplied by staff and validated as after loan time. No duration, limit, renewal or penalty is hard-coded. | Library approval before operational behavior |
 | A06 | Account implementation | Prototype assumption: students self-register; staff accounts are created securely by an administrator. Students cannot assign roles. | Team implements securely; library confirms onboarding before real accounts |
 | A07 | Historical transactions | Preserve borrowing and return history. Any later retention/archive rule is pending library confirmation. | Team and library |
 | A08 | Data integrity | Prevent conflicting reservations and duplicate active loans with database constraints/atomic operations and tests. | Team |
@@ -18,6 +18,7 @@ Status as of 2026-11-28. Prototype choices below are technical assumptions, not 
 | A10 | AI provider | Gemini API is a candidate only. Verify availability, terms, limits, privacy implications and cost before selection. | Team |
 | A11 | Include original reference documents in GitHub | Excluded from Git because the submitted proposal contains student names; do not upload unless the team reviews and approves inclusion. | Team; approval pending |
 | A12 | Supabase API grants and RLS | The development project has automatic API access grants for new tables disabled. Every future migration must explicitly configure the minimum required API grants and Row Level Security policies, and verify them before client access. No grants, policies or database objects are created in Phase 3. | Team |
+| A13 | Phase 4 migration and remote target | Verified the existing healthy `library-booking-development` project and confirmed no pre-existing public tables or migration history. Applied the reviewed migration without reset/deletion and recorded its version. | Resolved in Phase 4 |
 
 ## Blocks only actual library deployment or pilot evaluation
 
@@ -36,3 +37,7 @@ The proposal's three objectives and separate user-satisfaction success metric re
 ## Phase 3 configuration record
 
 User confirmed the existing `library-booking-development` project is on the Free plan, has the Data API enabled, and has automatic API access grants for new tables disabled. Do not create another project. Phase 3 is limited to local client utilities and environment setup; no database resources or external settings are changed. The configured URL and publishable key passed a read-only Auth health check (HTTP 200) on 2026-11-28. Use only the publishable key; secret keys must remain server-side and are not needed in this phase.
+
+## Phase 4 provisional database behavior
+
+The schema's copy-level reservation, active request hold, student cancellation, and staff-supplied due date are prototype technical assumptions. They are labeled in schema comments/docs and must not be presented as library policy. No synthetic fixtures are inserted into Supabase. The user approved Phase 4; its migration was applied to the verified project through Supabase SQL Editor and its version was recorded in the RLS-enabled `supabase_migrations.schema_migrations` table. Hosted checks found six RLS-protected tables, no `anon` table grants, 14 policies, required indexes, and an HTTP 401 for an unauthenticated Data API read. See `PROGRESS.md` for test evidence. Authenticated student/librarian/admin API tests and concurrent-session race tests remain for later phases; no users or book/policy data were created.

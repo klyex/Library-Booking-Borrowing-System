@@ -7,7 +7,7 @@ As of 2026-11-28: Phase 1 approved and completed: Next.js starter initialized wi
 | 1 Next.js initialization only | Complete | Starter files initialized; checks passed; review evidence below. |
 | 2 GitHub setup | Complete | Existing private repository connected as `origin`; unrelated history preserved; `main` and `dev` pushed with upstream tracking. |
 | 3 Supabase configuration | Complete | Existing Free project confirmed; local clients and placeholder template prepared; configured URL and publishable key passed the Auth health check; no database objects created. |
-| 4 Database schema/security | Not started | No database or migrations created. |
+| 4 Database schema/security | Complete | Versioned six-table migration applied and tracked on the confirmed Supabase project; isolated tests and hosted security checks passed. See evidence below. |
 | 5 Authentication/authorization | Not started | No authentication implemented. |
 | 6 Role dashboards | Not started | No project dashboards implemented. |
 | 7 Catalog | Not started | No catalog module implemented. |
@@ -58,3 +58,17 @@ For future updates, record date, contributor, work completed, link/commit, test 
 - Local configuration and connectivity: User entered the Project URL and publishable key in ignored `.env.local`; neither value was displayed or logged. A first request to `/rest/v1/` returned HTTP 401, which is expected for publishable keys per the official API keys guide. The correct read-only `/auth/v1/health` probe with the publishable key returned HTTP 200 (exit 0). No table was queried.
 - Final scope: no tables, migrations, grants, RLS, Auth pages, accounts, external settings or application features were created. `.env.local` remains excluded from Git. No teammate review is claimed because reviewer identity and approval evidence have not been checked.
 - Next action: await user approval before Phase 4 (database schema/security foundation).
+
+## Phase 4 evidence — database schema and security (2026-11-28)
+
+- Approval and branch: User approved Phase 4. Work is on `feature/database-schema-security`, based on the latest `dev`. Pending Phase 3 documentation commits were cherry-picked without overwriting current work (`cada8bf`, `53ff441`).
+- Migration: `supabase/migrations/20261128233000_initial_library_schema.sql` creates the six proposal tables (`users`, `books`, `book_copies`, `reservations`, `borrowings`, `library_policies`), relationships, checks, indexes, triggers, protected transaction/policy functions, explicit minimum grants, and RLS policies. Physical-copy reservations, request holds, cancellation and staff-entered due dates are prototype assumptions, not library policy.
+- Target and remote apply: Signed-in Supabase dashboard showed the existing healthy `library-booking-development` project and its matching project URL. A read-only query found no pre-existing `public` tables or migration history. The reviewed migration ran successfully in the SQL Editor; no reset, deletion, account creation, or data seeding occurred. Its version/name were recorded in `supabase_migrations.schema_migrations`, with RLS enabled on that metadata table.
+- Hosted verification: Read-only catalog query confirmed all six tables have RLS enabled, 14 policies exist, the expected unique/search indexes exist, no `anon` table grants exist, and `request_book_reservation` is executable by `authenticated` but not `anon`. An unauthenticated REST read returned HTTP 401. No response body or key was logged.
+- Isolated verification: `npm run test:db` passed 11 grouped database checks using synthetic fixtures in PGlite. Coverage includes RLS/grants, ownership, role escalation, reservation conflicts, duplicate active loans, return-history preservation, policy visibility and FK protection. No simultaneous multi-connection race test is claimed.
+- Project checks: `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. The production build prerendered `/` and `/_not-found`.
+- Errors and correction: The first local test ordering changed one synthetic profile's role too early; fixture order was corrected. PGlite returned SQLSTATE `23001` for the expected restricted-delete failure instead of `23503`; the assertion was corrected. A first PowerShell inline Node command had quoting errors; it was replaced with a here-string command and the read-only API check passed. No SQL migration execution error occurred.
+- Security: `.env.local`, `references/`, `node_modules/`, `.next/`, and `.phase1-nextjs-staging/` remain ignored/untracked. Synthetic fixtures were confined to the local test process. The live project contains no inserted user, book, copy, reservation, loan, or policy fixtures.
+- Remaining checks: Authenticated role-by-role API tests and true concurrent-session race tests need later approved Auth/features. Library-policy values and operational rules still need library approval before real use. Four-week pilot timing remains unconfirmed.
+- Git: Phase 4 changes are not yet committed or pushed. No PR or teammate review is claimed.
+- Next action: review this Phase 4 implementation and approve or request changes. Do not begin Phase 5 before approval.
