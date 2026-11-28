@@ -55,6 +55,40 @@ These checks do not establish usability with real participants, library policy a
 
 The browser test ran against the local Next.js server and existing `library-booking-development` project with only reserved synthetic accounts and synthetic catalog rows. Temporary test rows were removed. No real library catalog, reservation, loan, return, user personal record, policy value, chatbot call, SMTP setting, or paid service was used. The additive migration is `20261129000100_staff_book_copy_code_updates`; it grants staff a column-limited copy-code update under a staff-only RLS policy and does not allow direct copy-status edits.
 
+## Phase 8 reservation checks (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Student request and unavailable-copy handling | Passed | Hosted role test requested a copy and rejected an unavailable copy through the protected RPC. |
+| Duplicate/conflicting request and simultaneous race | Passed | Two separate authenticated student clients raced for one copy; exactly one succeeded. A retry was rejected. |
+| Ownership and unauthorized review | Passed | The other student could not read the reservation; student approval was rejected. Staff could not insert reservations directly. |
+| Cancellation and invalid transitions | Passed | Requested and approved cancellation succeeded for the owner and restored copy availability. Repeated cancellation and review of a declined record were rejected. |
+| Approval, decline and copy availability | Passed | Librarian approval left a copy reserved for pickup. Decline restored availability. |
+| Browser workflows | Passed | Headless Chrome covered student catalog request/history/cancellation and librarian queue search/filter/approval/decline. Confirmation dialogs were observed; status feedback appeared. Student access to the librarian route was redirected. |
+| Responsive and regression checks | Passed | Student reservation view fit 390×844; librarian queue fit 1365×900. Database (14), Auth, catalog access, lint, TypeScript and production build checks passed. |
+| Test data cleanup | Passed | Exact synthetic reservation/book/copy rows were removed. The API concurrency test also removed its temporary synthetic student account. |
+
+These are prototype checks on synthetic accounts and test records, not evidence of library approval or pilot outcomes. The protected Phase 4 functions, constraints, grants and RLS policies were reused; Phase 8 added no database migration.
+
+## Timed-task evaluation template: reservation-time objective
+
+This blank template supports the proposal's first specific objective: reduce average time to check book availability and submit a reservation request by at least 50% versus the observed manual process during the four-week pilot. It is not a baseline, test result, or pilot finding. Obtain library/instructor approval, participant permission, task wording, schedule, and data-handling direction before use. Record participant codes only; do not write student names or account details here.
+
+| Participant code | Condition (manual/system) | Start | Finish | Elapsed seconds | Task completed? | Notes (no personal data) |
+|---|---|---|---|---:|---|---|
+|  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |
+
+Before collecting data, use the same task goal and timing start/stop definition for both conditions, and agree how incomplete attempts are handled. Then calculate:
+
+- Manual average: `sum of included manual times ÷ number of included manual attempts` = ______ seconds
+- System average: `sum of included system times ÷ number of included system attempts` = ______ seconds
+- Time reduction: `((manual average − system average) ÷ manual average) × 100` = ______%
+- Proposal target: **at least 50%**. Result and evidence source: ______
+
+Keep the separate user-satisfaction metric separate from this timed measure. Do not enter a value until observations have actually been approved and recorded. The four-week pilot remains schedule-dependent; reconcile proposal Week 10 and course Week 17 before planning it.
+
 ## Phase 4 database tests
 
 The isolated database checks run with `npm run test:db` against PGlite. Synthetic Auth/profile, book, copy, reservation, loan, and policy fixtures stay in the local test process. The suite verifies the six tables, RLS, grants, student ownership, role escalation denial, reservation conflicts, duplicate active-loan constraints, return-history preservation, policy publication visibility, and foreign-key protection; 11 grouped checks passed on 2026-11-28.
