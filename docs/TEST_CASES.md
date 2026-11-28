@@ -23,3 +23,9 @@ These are planned checks, not results. Record date, environment, tester, expecte
 | EVAL-01 | Timed manual and system tasks, transaction log, usability tasks, survey | Baseline and pilot measures calculated by predeclared method; report actual results only. |
 
 Security tests must cover anonymous, student, librarian and administrator permissions for each protected table and operation. Library-dependent expected outcomes are finalized only after approved rules are recorded in `DECISION_LOG.md`.
+
+## Phase 4 database tests
+
+The isolated database checks run with `npm run test:db` against PGlite. Synthetic Auth/profile, book, copy, reservation, loan, and policy fixtures stay in the local test process. The suite verifies the six tables, RLS, grants, student ownership, role escalation denial, reservation conflicts, duplicate active-loan constraints, return-history preservation, policy publication visibility, and foreign-key protection; 11 grouped checks passed on 2026-11-28.
+
+Hosted Phase 4 checks on the verified development project confirmed all six application tables have RLS enabled, 14 expected policies and required indexes exist, no `anon` table grants exist, and the reservation RPC is granted only to `authenticated`. An unauthenticated Data API read returned HTTP 401. The migration version/name was read back from the RLS-enabled migration-history table. These metadata/API checks are not a substitute for authenticated student/librarian/administrator behavior tests or true concurrent-session testing; those remain for later phases.

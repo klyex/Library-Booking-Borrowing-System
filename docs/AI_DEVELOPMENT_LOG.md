@@ -38,6 +38,42 @@ Record at least six **actual** prompts throughout the build. Coverage must inclu
 | Changes before use | Confirmed the user already created `library-booking-development`; retained publishable-only client configuration; used placeholders; added no proxy/session refresh because Auth is a later phase. Corrected `.gitignore` exception ordering so `.env.local` stays ignored and `.env.example` is trackable. |
 | Verification and evidence | `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. `git check-ignore -v .env.local` showed it ignored; `.env.example` was not ignored. The initial `/rest/v1/` request returned 401, expected for a publishable key per Supabase documentation; `/auth/v1/health` with the key returned HTTP 200. No key was printed or logged. See Phase 3 in `PROGRESS.md`. |
 
+## Record 4 — Phase 3 GitHub synchronization
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-28; Phase 3 synchronization. |
+| Tool | Codex (GPT-6). |
+| Actual prompt excerpt | “I accept the Phase 3 implementation and reported verification results.” “I authorize you to commit the Phase 3 changes, push the feature/supabase-configuration branch, and prepare a pull request into dev.” “Begin by finalizing Phase 3 synchronization.” |
+| Purpose | Verify the Phase 3 branch publication and record the actual GitHub state before requesting approval for Phase 4. |
+| Response evaluation | Human review of Phase 3 was explicitly accepted by the user. Remote history now contains PR #1's merge commit on `dev`; the remote `main` branch remains unchanged. Reviewer identity and teammate approval were not verified, so none is claimed. |
+| Changes before use | Reviewed only the Phase 3 changes, confirmed `.env.local`, references, and the retained staging directory are excluded, and found no credential-pattern matches in staged files. No secret values were printed. |
+| Verification and evidence | Supabase code commit `d5cf3042785f116344a7b1064157cf7cac8097cf` was pushed and integrated into `dev` by the remote PR #1 merge commit `4071896ecbf43b2a2776388abb4c417858c5bf08`. Synchronization evidence was committed as `7a65dc6` and pushed to the feature branch. `origin/main` remains `155f06fe5124e16aad2d09ff1ffe94c4b52f1464`. GitHub CLI is unavailable. Reviewer identity and teammate approval are unverified. [PR #1](https://github.com/klyex/Library-Booking-Borrowing-System/pull/1). |
+
+## Record 5 — Phase 4 schema and security implementation
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-28; Phase 4 database schema and security. |
+| Tool | Codex (GPT-6). |
+| Actual prompt excerpt | “Implementing the six proposed application tables and their relationships. Creating version-controlled SQL migrations. Implementing foreign keys, constraints, indexes, explicit API grants, and Row Level Security.” |
+| Purpose | Build the initial relational schema and enforce access and transaction boundaries while preserving the proposal scope and marking unapproved rules as prototype assumptions. |
+| Response evaluation | Human evaluation pending. The local migration suite and project checks passed; the remote migration was applied only after the named target and existing state were confirmed. |
+| Changes before use | Added the six-table migration and PGlite test script. Used synthetic local fixtures, explicit grants/RLS, secured definer functions with a fixed search path, and partial unique indexes for active conflicts. No library-policy values or real student data were added. |
+| Verification and evidence | `npm run test:db` passed 11 grouped checks; lint, TypeScript, production build, hosted catalog/grant/RLS checks and anonymous API denial passed. Commit `deb3004acd7a665901588750952613903593f017` is in the feature branch; [PR #2](https://github.com/klyex/Library-Booking-Borrowing-System/pull/2) is open into `dev`, with no review claimed. Details are in `PROGRESS.md`. |
+
+## Record 6 — Phase 4 remote verification and migration tracking
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-28; Phase 4 hosted Supabase verification. |
+| Tool | Codex (GPT-6) with the authorized computer-use browser and PowerShell. |
+| Actual prompt excerpt | “Continue the currently approved Phase 4 autonomously. Inspect the existing library-booking-development Supabase project, verify the correct target, review the migrations, and proceed with safe implementation and testing.” |
+| Purpose | Confirm the existing project, inspect its pre-apply schema state, apply the reviewed migration, and check hosted security metadata without displaying credentials or creating test records. |
+| Response evaluation | Human evaluation pending. Supabase displayed the expected project name, matching URL and healthy status. Catalog checks and an unauthenticated API request returned the expected security state. |
+| Changes before use | Confirmed there were no pre-existing `public` tables or migration records. Applied the version-controlled SQL through the dashboard SQL Editor. Recorded its version/name in `supabase_migrations.schema_migrations` and enabled RLS on the metadata table after the dashboard flagged it. No reset/deletion occurred. |
+| Verification and evidence | Hosted query confirmed six RLS-enabled application tables, 14 policies, expected indexes, no `anon` table grants, and role-restricted RPC execution. The unauthenticated REST read returned HTTP 401. The migration metadata row was read back successfully with RLS enabled. Local checks are in `PROGRESS.md`. |
+
 For every record, capture:
 
 | Field | Record |

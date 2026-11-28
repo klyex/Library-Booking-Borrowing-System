@@ -1,18 +1,38 @@
-# Proposed database schema
+# Database schema and security
 
-Design draft only. No database exists. The six tables come from the submitted proposal; columns and links below are proposed for review. Supabase Auth owns login identities separately.
+Phase 4 implementation is recorded in `supabase/migrations/20261128233000_initial_library_schema.sql`. The migration was applied to the verified `library-booking-development` project on 2026-11-28. It passed isolated PostgreSQL-compatible tests, and hosted schema, RLS, grants, function access and anonymous API behavior were checked. No synthetic or personal records were added remotely. Supabase Auth identities remain in `auth.users`; the application profile table is `public.users`.
 
-| Table | Proposed fields and links | Purpose |
+## Tables and relationships
+
+| Table | Main data | Relationships and purpose |
 |---|---|---|
-| `users` | `id` linked to Auth identity; role; profile fields limited to need | Student, librarian and administrator profile. Role assignment must be privileged. |
-| `books` | `id`, title, author, category, catalog details | Searchable title record; one-to-many with copies. |
-| `book_copies` | `id`, `book_id` FK, unique copy identifier, availability state | Each physical copy. |
-| `reservations` | `id`, `student_id` FK, `book_id` FK or `copy_id` FK, status, timestamps | Student request. **Target choice pending library approval.** |
-| `borrowings` | `id`, `student_id` FK, `copy_id` FK, optional reservation link, loan/due/return dates | Loan and preserved return history. |
-| `library_policies` | `id`, approved content, version/status, approval metadata | Rules maintained by authorized staff and supplied to the chatbot. |
+| `users` | Auth ID, role, optional display name, timestamps | One profile per Auth identity. New Auth users receive the `student` role. Staff roles can be changed only by the protected administrator function. |
+| `books` | Title, author, category, active flag, timestamps | Searchable book record. `is_active` supports hiding a book without deleting its history. |
+| `book_copies` | Book ID, unique copy code, status, timestamps | Each physical copy belongs to one book. |
+| `reservations` | Student ID, copy ID, status, request/review/cancel timestamps | A reservation targets a physical copy as a provisional prototype choice. Records are retained. |
+| `borrowings` | Student ID, copy ID, optional reservation ID, staff IDs, borrowed/due/return timestamps | A returned loan remains in history; routine client updates and deletes are denied. |
+| `library_policies` | Title, content, version, draft/approved/retired status, creator/approver IDs and timestamps | Only approved content is visible to students. Editing approved content returns it to draft until a librarian or administrator approves it again. |
 
-At minimum, foreign keys connect copies to books, reservations to students and their target, and borrowings to students and copies. The final design must specify required fields, indexes, allowed statuses, timestamps, and deletion/retention rules after library input.
+Key links use foreign keys. Referenced books, copies, users, reservations, and policy authors cannot be deleted while records depend on them. Deleting an Auth identity can remove an unused profile, but transaction or policy references block deletion. No student email or personal student number is copied into the profile table.
 
-Constraints to design early: unique physical copy identifier; valid dates and statuses; at most one active loan per copy; no conflicting approved reservation for a copy; no duplicate active request under the approved reservation rule; atomic approval, pickup and return transitions. Enforce these in database constraints or protected transactions, not only UI checks. Test concurrency.
+## Integrity rules and protected operations
 
-Enable Row Level Security on application tables. Students read only their own reservations and borrowings and create only permitted requests. Librarians receive only the write/read access their workflow needs. Administrators manage roles and policies and view reports. Public catalog visibility and account onboarding require decisions. Do not expose service credentials to the browser or let a student edit their role. Historical loans and returns must not be hard deleted as routine UI actions.
+- Copy codes are unique; dates and status values are checked.
+- Partial unique indexes allow at most one requested/approved reservation per copy and one active borrowing per copy. A duplicate active student/copy request is also blocked.
+- Reservation, approval, cancellation, loan, return, copy availability, role assignment, and policy approval changes use database functions. These functions check caller role and record ownership, lock the copy row before transaction changes, and update related records in one database transaction.
+- A student may request an available copy and cancel their own requested or approved reservation. This cancellation behavior is provisional and requires library confirmation before real use.
+- Librarians and administrators may approve/decline requests, record loans and returns, and mark an available copy unavailable. Due dates are supplied by staff; the schema does not hard-code loan duration, limits, expiry, renewal, or penalties.
+- Borrowing/return rows have no client `UPDATE` or `DELETE` grant. Return functions add the return timestamp and staff ID. Foreign keys protect transaction references.
+- Profile roles are not client-updatable. `admin_set_user_role` requires an existing administrator and prevents self-role changes. The first administrator must be bootstrapped securely in a later approved Auth/setup task; no account is created in this phase.
+
+## Row Level Security and grants
+
+RLS is enabled on all six tables. The migration revokes table access from `PUBLIC`, `anon`, and `authenticated`, then grants only needed access to `authenticated`. There is no anonymous catalog grant. Students can read only their own profile, reservations, and borrowings; librarians and administrators can read operational records. Authenticated users can see active catalog entries and approved policy content. Staff can manage catalog and policy drafts through constrained grants and RLS.
+
+Automatic Data API grants are disabled for this project, so every table grant is explicit in the migration. `public` schema object creation is revoked from client roles. Function execution is revoked from `PUBLIC` and `anon`; only approved authenticated operations are granted. Secret keys and `service_role` access are never used by the app.
+
+Hosted verification confirmed all six application tables have RLS enabled, 14 expected policies and the required indexes exist, no table grants are present for `anon`, and the reservation function is executable by `authenticated` but not `anon`. An unauthenticated REST request returned HTTP 401. The migration version is recorded in `supabase_migrations.schema_migrations`; RLS is enabled on that metadata table as well.
+
+## Provisional choices and pending rules
+
+The physical-copy reservation target, one active request/approval per copy, request-to-reserved transition, and student cancellation of requested/approved requests are technical prototype assumptions, not official library policies. Status transitions and policy content must be confirmed by the library before operational use. The migration creates no policy content, real user data, or synthetic remote rows. Local tests use clearly synthetic records only.

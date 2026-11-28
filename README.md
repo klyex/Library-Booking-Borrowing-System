@@ -28,10 +28,11 @@ Open http://localhost:3000. To check the project:
 ```bash
 npm run lint
 npx tsc --noEmit
+npm run test:db
 npm run build
 ```
 
-Supabase client utilities are prepared, and the configured Project URL/publishable key passed a read-only Auth health check. Database tables, authentication flows, and library features are not configured. The existing project has Data API enabled and automatic API access grants for new tables disabled. Future migrations must explicitly grant only the required API roles and define and test Row Level Security policies before client access. No database objects are created in Phase 3.
+Supabase client utilities are prepared, and the configured Project URL/publishable key passed a read-only Auth health check. Phase 4 added and applied the six-table schema migration to the existing development project. It includes explicit API grants, Row Level Security, transaction functions, constraints and indexes. The existing project has Data API enabled and automatic API access grants for new tables disabled, so future migrations must explicitly grant only the required API roles and define and test RLS before client access. No user, book or policy data was seeded remotely. The migration file is in `supabase/migrations/`; its isolated synthetic-data checks run with `npm run test:db`. Authentication pages and library features are still pending.
 
 ## Team Git workflow
 
