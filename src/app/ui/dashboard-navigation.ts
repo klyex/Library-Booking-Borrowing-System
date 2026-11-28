@@ -27,8 +27,8 @@ const navigation: Record<AppRole, DashboardModule[]> = {
   ],
   administrator: [
     { slug: "users", label: "User and role management", description: "Manage staff accounts and roles.", href: "/administrator/users", available: true },
-    { slug: "policies", label: "Library policies", description: "Manage librarian-approved policy information.", href: "/administrator/policies", available: false },
-    { slug: "reports", label: "System reports", description: "View basic summaries from system records.", href: "/administrator/reports", available: false },
+    { slug: "policies", label: "Library policies", description: "Manage versioned policy drafts and approved information.", href: "/administrator/policies", available: true },
+    { slug: "reports", label: "System reports", description: "View current summaries from system records.", href: "/administrator/reports", available: true },
   ],
 };
 

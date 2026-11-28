@@ -1,28 +1,25 @@
 import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/authorization";
+import { getAdministratorUsers } from "@/lib/administrator/data";
 import { StaffCreateForm } from "@/app/ui/staff-create-form";
 import { StaffInviteForm } from "@/app/ui/staff-invite-form";
+import { UserRoleForm, UserStatusForm } from "@/app/ui/administrator-forms";
 import { DashboardShell } from "@/app/ui/dashboard-shell";
 
 export const instant = false;
 
-export default async function StaffAccountsPage() {
+export default async function StaffAccountsPage({ searchParams }: { searchParams: Promise<{ q?: string; role?: string; status?: string }> }) {
   await connection();
-  const { profile } = await requireRole(["administrator"]);
-  return (
-    <DashboardShell role="administrator" displayName={profile.display_name} activeSlug="users">
-      <section className="mb-6 rounded-2xl bg-[#123b3a] p-6 text-white sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-100">Administrator</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight">Staff accounts</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-teal-50/90">Create and manage librarian access. Only administrators can use this page; temporary credentials must be replaced before normal account access.</p>
-      </section>
-      <div className="grid items-start gap-5 xl:grid-cols-2">
-        <StaffCreateForm />
-        <section className="grid content-start gap-3">
-          <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">Email delivery is deferred until an approved SMTP service is configured and tested. This does not affect administrator-managed account creation.</p>
-          <StaffInviteForm />
-        </section>
-      </div>
-    </DashboardShell>
-  );
+  const { user, profile } = await requireRole(["administrator"]);
+  const params = await searchParams;
+  const q = (params.q ?? "").slice(0, 120);
+  const role = params.role ?? "all";
+  const status = params.status ?? "all";
+  const result = await getAdministratorUsers(q, role, status);
+  return <DashboardShell role="administrator" displayName={profile.display_name} activeSlug="users">
+    <section className="mb-6 rounded-2xl bg-[#123b3a] p-6 text-white sm:p-8"><p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-100">Administrator</p><h1 className="mt-2 text-3xl font-bold tracking-tight">User and role management</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-teal-50/90">Account access changes are checked by protected database functions. User transaction history is retained.</p></section>
+    <div className="grid items-start gap-5 xl:grid-cols-2"><StaffCreateForm /><section className="grid content-start gap-3"><p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950">Email delivery is deferred until an approved SMTP service is configured and tested. Administrator-managed account creation remains available.</p><StaffInviteForm /></section></div>
+    <section className="mt-8 rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="accounts-heading"><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 id="accounts-heading" className="text-xl font-bold">Registered accounts</h2><p className="mt-1 text-sm text-slate-600">Only display name, email, role, status, and registration date are shown.</p></div><form className="grid w-full gap-2 sm:grid-cols-[minmax(12rem,1fr)_auto_auto_auto] sm:items-end"><label className="text-sm font-medium">Search<input name="q" defaultValue={q} maxLength={120} placeholder="Name or email" className="mt-1 min-h-10 w-full rounded-lg border border-slate-300 px-3" /></label><label className="text-sm font-medium">Role<select name="role" defaultValue={role} className="mt-1 min-h-10 rounded-lg border border-slate-300 px-3"><option value="all">All roles</option><option value="student">Student</option><option value="librarian">Librarian</option><option value="administrator">Administrator</option></select></label><label className="text-sm font-medium">Status<select name="status" defaultValue={status} className="mt-1 min-h-10 rounded-lg border border-slate-300 px-3"><option value="all">All statuses</option><option value="active">Active</option><option value="suspended">Suspended</option></select></label><button className="min-h-10 rounded-lg bg-teal-800 px-4 text-sm font-semibold text-white">Filter</button></form></div>
+      {result.error ? <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-900">{result.error}</p> : <>{result.emailLookupAvailable === false ? <p className="mt-3 text-xs text-amber-800">Email lookup is unavailable; account records remain searchable by display name.</p> : null}<div className="mt-4 overflow-x-auto"><table className="w-full min-w-[850px] border-collapse text-left text-sm"><thead><tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500"><th className="p-3">Account</th><th className="p-3">Registered</th><th className="p-3">Role</th><th className="p-3">Status</th><th className="p-3">Access controls</th></tr></thead><tbody>{result.data?.map((account) => <tr key={account.id} className="border-b border-slate-100 align-top"><td className="p-3"><p className="font-semibold">{account.display_name || "No display name"}</p><p className="mt-1 break-all text-xs text-slate-600">{account.email || "Email unavailable"}</p></td><td className="p-3">{new Date(account.created_at).toLocaleDateString()}</td><td className="p-3"><UserRoleForm id={account.id} role={account.role} isSelf={account.id === user.id} /></td><td className="p-3"><span className={`rounded-full px-2 py-1 text-xs font-semibold ${account.account_status === "active" ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-800"}`}>{account.account_status}</span></td><td className="p-3"><UserStatusForm id={account.id} status={account.account_status} isSelf={account.id === user.id} /></td></tr>)}</tbody></table>{result.data?.length === 0 ? <p className="p-6 text-center text-sm text-slate-600">No accounts match these filters.</p> : null}</div><p className="mt-3 text-xs text-slate-500">Showing up to 500 profiles. Role and suspension changes cannot remove the last active administrator or modify your own administrator access.</p></>}</section>
+  </DashboardShell>;
 }

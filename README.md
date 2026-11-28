@@ -1,6 +1,6 @@
 # Library Book Reservation and Borrowing Management System
 
-IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. Phase 5 adds Supabase authentication and server-checked roles; Phase 6 adds responsive dashboards; Phase 7 adds the live student catalog and staff inventory tools; Phase 8 adds student reservation requests/tracking and staff review; Phase 9 adds staff borrowing/return transactions and student loan history. Reservation and transaction rules are provisional prototype assumptions, not official library policies. Approved reservations do not expire automatically. Email invitations remain deferred until an approved email service is configured.
+IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. Phases 5–10 add Supabase authentication and server-checked roles, responsive dashboards, the live catalog/inventory, reservations, borrowing/returns, and the administrator user, policy-version and report workflows. Reservation and transaction rules are provisional prototype assumptions, not official library policies. Approved reservations do not expire automatically. Email invitations remain deferred until an approved email service is configured.
 
 The approved proposal describes a web system where students search and reserve books and view loans, librarians manage copies and transactions, and administrators manage roles, policies, and reports. A Generative AI chatbot will answer questions from librarian-approved information. Proposed stack: Next.js, Supabase, Vercel, Git/GitHub, and a Generative AI API.
 
@@ -39,8 +39,12 @@ npm run test:reservations:access
 npm run test:reservations:browser
 npm run test:borrowings:access
 npm run test:borrowings:browser
+npm run test:administrator:access
+npm run test:administrator:browser
 npm run build
 ```
+
+Administrator browser checks use `PHASE10_TEST_BASE_URL` when the local app is not on port 3000. They require the local server and existing synthetic accounts in ignored `.env.local`. They verify admin-only account/policy workflows, report filters, dashboard totals, role denial and mobile layout; they use synthetic data only. `npm run test:administrator:access` checks hosted role, suspension, last-active-admin and policy boundaries. A clearly labeled synthetic policy test record is retained in retired status.
 
 `npm run test:auth` is a hosted check for the three approved disposable `@example.test` accounts. Their passwords are kept only in ignored `.env.local`; the script never prints credentials or tokens. `npm run test:auth-email-limits` makes one synthetic sign-up request and one password-recovery request. It requires `RUN_SYNTHETIC_EMAIL_LIMIT_TESTS=yes`, may create an unconfirmed synthetic user if Auth accepts the address, and prints only error codes and non-secret outcomes.
 
@@ -50,11 +54,11 @@ The proposal requires secure registration and login, administrator role manageme
 
 The existing project's default Supabase email service remains enabled with global email confirmation on and custom SMTP off. Supabase documents that the default service sends only to organization team addresses and currently allows two Auth emails per hour project-wide while confirmation is on ([hosted email-flow limits](https://supabase.com/docs/guides/auth/testing-auth-flows), [password email requirements](https://supabase.com/docs/guides/auth/passwords)). Those limits apply to student registration confirmations and password-recovery messages too. In hosted synthetic checks, the `.example.test` registration attempt returned `email_address_invalid`; password recovery returned `over_email_send_rate_limit`. No email delivery was verified, and no recovery screen is implemented yet. A real non-team mailbox cannot receive student confirmation or recovery mail until the team configures an approved provider. No SMTP service was configured. See the actual evidence in [TEST_CASES](docs/TEST_CASES.md) and [PROGRESS](docs/PROGRESS.md).
 
-Protected pages check the authenticated user and `public.users` role on the server, while the database continues enforcing RLS and protected role changes. The profile trigger ignores client-supplied roles. Development uses synthetic data. The six-table schema and additive permission/transaction migrations are versioned in `supabase/migrations/`; isolated database checks run with `npm run test:db`. Staff enter loan deadlines; no official borrowing duration, renewal, fine or payment rule is assumed. Administrator reports and the Generative AI chatbot remain for later approved phases.
+Protected pages check the authenticated user, active account status and `public.users` role on the server, while the database continues enforcing RLS and protected role changes. The profile trigger ignores client-supplied roles. Development uses synthetic data. The six-table schema and additive permission/transaction migrations are versioned in `supabase/migrations/`; isolated database checks run with `npm run test:db`. Staff enter loan deadlines; no official borrowing duration, renewal, fine or payment rule is assumed. Administrators can manage user roles/status and versioned policy records, and view database-backed reports. Only explicitly library-approved policy content may be marked official; the chatbot remains for a later approved phase.
 
 ## Verification commands
 
-Run the isolated database, authentication, catalog, reservation and borrowing checks with `npm run test:db`, `npm run test:auth`, `npm run test:catalog:access`, `npm run test:reservations:access`, and `npm run test:borrowings:access`. Browser walkthroughs require the local development server and existing synthetic accounts in `.env.local`. If port 3000 is busy, use another port and set the matching `PHASE7_TEST_BASE_URL`, `PHASE8_TEST_BASE_URL`, or `PHASE9_TEST_BASE_URL` before running its browser command (`test:catalog:browser`, `test:reservations:browser`, or `test:borrowings:browser`). Test scripts use and remove only their own synthetic records. Never print or commit environment credentials.
+Run database, authentication, catalog, reservation, borrowing and administrator checks with the commands above. Browser walkthroughs require the local development server and existing synthetic accounts in `.env.local`. If port 3000 is busy, use another port and set the matching `PHASE7_TEST_BASE_URL`, `PHASE8_TEST_BASE_URL`, `PHASE9_TEST_BASE_URL`, or `PHASE10_TEST_BASE_URL` before running its browser command. Test scripts use only synthetic records; administrator policy fixtures are retained retired. Never print or commit environment credentials.
 
 ## Team Git workflow
 

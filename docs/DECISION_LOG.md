@@ -19,6 +19,8 @@ Status as of 2026-11-29. Prototype choices below are technical assumptions, not 
 | A11 | Include original reference documents in GitHub | Excluded from Git because the submitted proposal contains student names; do not upload unless the team reviews and approves inclusion. | Team; approval pending |
 | A12 | Supabase API grants and RLS | The development project has automatic API access grants for new tables disabled. Every future migration must explicitly configure the minimum required API grants and Row Level Security policies, and verify them before client access. No grants, policies or database objects are created in Phase 3. | Team |
 | A13 | Phase 4 migration and remote target | Verified the existing healthy `library-booking-development` project and confirmed no pre-existing public tables or migration history. Applied the reviewed migration without reset/deletion and recorded its version. | Resolved in Phase 4 |
+| A14 | Account status | Prototype adds `active`/`suspended` to profiles. Suspended accounts are denied protected app/database access, including existing sessions. Role/status changes are administrator-only; self-removal and removal of the last active administrator are blocked. This is technical access control, not a library eligibility policy. | Implemented Phase 10; real-account criteria need library approval |
+| A15 | Policy versions and official classification | New administrator policy drafts are provisional. Approved versions cannot be edited in place; create a new version to preserve history. Only an administrator may mark an approved version official after explicit confirmation of library approval. No official policy content is supplied. | Implemented Phase 10; content and approval require library |
 
 ## Blocks only actual library deployment or pilot evaluation
 
@@ -33,6 +35,15 @@ Status as of 2026-11-29. Prototype choices below are technical assumptions, not 
 | P07 | Connect private GitHub remote and upload the initial commit | User confirmed the existing private repository and authorized connection/push. `origin` is connected; unrelated histories were merged without rewriting; `main` and `dev` are pushed and track their upstreams at the same verified commit. References remain excluded due student names. | Complete 2026-11-28 |
 
 The proposal's three objectives and separate user-satisfaction success metric remain unchanged. Optional email reminders, downloadable reports and personalized recommendations remain deferred. No official policy or pilot outcome is recorded here.
+
+## Phase 10 decisions and implementation record
+
+- User approved Phase 10 on 2026-11-29 after accepting Phase 9. PR #7 was merged into `dev` as `076fada`; GitHub showed no reviews. Work is on `feature/administrator-module`.
+- Account suspension and role management are protected by server authorization and database functions. The database prevents administrators from suspending themselves or removing the last active administrator. Suspended users retain their profile and historical records but lose protected access.
+- Library policies use versioned draft, approved and retired records with provisional/official classification. Approval in the prototype does not itself mean official library approval; only explicit administrator confirmation of prior library approval allows the official label. Approved text is immutable; changes require a new version. No official rules or policy text were invented.
+- Basic administrator reports are live, view-only database results with search/status/date filters. Downloadable reports remain optional and deferred. Report records omit student identifiers.
+- Additive migration `20261129000300_administrator_module_security.sql` was applied to the verified project. The migration was initially absent from its ledger because it had been run in SQL Editor. After confirming the ledger schema and absence of that version, it was registered and read back once. This records the already-applied migration; it did not rerun or reset the schema/data.
+- `npm run test:db` passed 15 isolated checks; hosted administrator access tests and production-browser workflows passed with synthetic accounts; Auth/catalog/reservation/borrowing regression tests, lint, TypeScript, production build, syntax and diff checks passed. See `PROGRESS.md` and `TEST_CASES.md`. A synthetic policy test fixture remains retired. Human/teammate review and pilot evaluation are pending; no official policy approval is claimed.
 
 ## Phase 5 technical handling
 

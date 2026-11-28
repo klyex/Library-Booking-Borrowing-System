@@ -157,3 +157,17 @@ Approved denominator definition: ______. Independent source and verifier: ______
 - Proposal target: **100% by the end of Week 10**. Actual evidence/date: ______
 
 Do not fill this template until the four-week pilot schedule, library permission, participant/data handling, and course Week 17 versus proposal Week 10 timing have been resolved. Keep the separate user-satisfaction success metric separate from this objective.
+
+## Phase 10 administrator checks (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Administrator-only access and role/status changes | Passed | Hosted tests allowed admin changes and denied student/librarian attempts; self-role/self-suspension and last-active-admin removal were blocked. |
+| Suspended account | Passed | Existing synthetic session lost protected data/RPC access; profile and history remained; reactivation restored use. |
+| Users, search and role filters | Passed | Browser search and role/status filters returned matching synthetic profiles; role change was restored after verification. |
+| Policies and history | Passed | Admin created/edited/approved/retired a synthetic version; new drafts remained provisional, non-admin classification was denied, approved text could not be edited, and only approved text could be classified official. The synthetic fixture remains retired. No official library approval is claimed. |
+| Dashboard totals and reports | Passed | Browser dashboard values matched direct database counts for all 11 displayed totals. Report status/date filters, invalid date range feedback and search worked; student identifiers are not returned in report rows. |
+| Route and responsive checks | Passed | Student and librarian were denied administrator routes. Admin users, policies and reports passed at 390px without page-level horizontal overflow. |
+| Regression and static checks | Passed | `test:db` (15 isolated security groups), hosted Auth/catalog/reservation/borrowing suites, existing browser workflows, `lint`, TypeScript, production build, test-script syntax and `git diff --check` passed. Tests ran sequentially with synthetic accounts/data. |
+
+These are prototype test results only. No actual library policy, account eligibility rule, human review, pilot result, or user satisfaction outcome is established.
