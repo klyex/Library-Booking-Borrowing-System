@@ -48,7 +48,7 @@ Record at least six **actual** prompts throughout the build. Coverage must inclu
 | Purpose | Verify the Phase 3 branch publication and record the actual GitHub state before requesting approval for Phase 4. |
 | Response evaluation | Human review of Phase 3 was explicitly accepted by the user. Remote history now contains PR #1's merge commit on `dev`; the remote `main` branch remains unchanged. Reviewer identity and teammate approval were not verified, so none is claimed. |
 | Changes before use | Reviewed only the Phase 3 changes, confirmed `.env.local`, references, and the retained staging directory are excluded, and found no credential-pattern matches in staged files. No secret values were printed. |
-| Verification and evidence | Local and remote feature branch point to `d5cf3042785f116344a7b1064157cf7cac8097cf`. Fetched `origin/dev` at merge commit `4071896ecbf43b2a2776388abb4c417858c5bf08`, titled `Merge pull request #1 from klyex/feature/supabase-configuration`; `origin/main` remains `155f06fe5124e16aad2d09ff1ffe94c4b52f1464`. GitHub CLI is unavailable. [PR #1](https://github.com/klyex/Library-Booking-Borrowing-System/pull/1). |
+| Verification and evidence | Supabase code commit `d5cf3042785f116344a7b1064157cf7cac8097cf` was pushed and integrated into `dev` by the remote PR #1 merge commit `4071896ecbf43b2a2776388abb4c417858c5bf08`. Synchronization evidence was committed as `7a65dc6` and pushed to the feature branch. `origin/main` remains `155f06fe5124e16aad2d09ff1ffe94c4b52f1464`. GitHub CLI is unavailable. Reviewer identity and teammate approval are unverified. [PR #1](https://github.com/klyex/Library-Booking-Borrowing-System/pull/1). |
 
 For every record, capture:
 
