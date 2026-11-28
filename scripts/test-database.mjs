@@ -112,12 +112,22 @@ try {
   const grants = await db.query(`
     select
       has_table_privilege('anon', 'public.books', 'select') as anon_can_read_books,
+      has_table_privilege('authenticated', 'public.books', 'insert') as can_insert_books,
+      has_table_privilege('authenticated', 'public.books', 'update') as can_update_books,
+      has_table_privilege('authenticated', 'public.books', 'delete') as can_delete_books,
+      has_column_privilege('authenticated', 'public.book_copies', 'copy_code', 'update') as can_update_copy_code,
+      has_column_privilege('authenticated', 'public.book_copies', 'status', 'update') as can_update_copy_status,
       has_column_privilege('authenticated', 'public.users', 'display_name', 'update') as can_update_name,
       has_column_privilege('authenticated', 'public.users', 'role', 'update') as can_update_role,
       has_function_privilege('anon', 'public.request_book_reservation(uuid)', 'execute') as anon_can_reserve,
       has_function_privilege('authenticated', 'public.request_book_reservation(uuid)', 'execute') as student_can_call_reserve
   `);
   assert.equal(grants.rows[0].anon_can_read_books, false);
+  assert.equal(grants.rows[0].can_insert_books, true);
+  assert.equal(grants.rows[0].can_update_books, true);
+  assert.equal(grants.rows[0].can_delete_books, true);
+  assert.equal(grants.rows[0].can_update_copy_code, true);
+  assert.equal(grants.rows[0].can_update_copy_status, false);
   assert.equal(grants.rows[0].can_update_name, true);
   assert.equal(grants.rows[0].can_update_role, false);
   assert.equal(grants.rows[0].anon_can_reserve, false);
@@ -140,6 +150,11 @@ try {
     "insert into public.book_copies (id, book_id, copy_code) values ($1, $2, $3)",
     [fixtureCopy, fixtureBook, "SYNTH-COPY-001"],
   );
+  const eligibleBookId = "30000000-0000-4000-8000-000000000002";
+  await db.query(
+    "insert into public.books (id, title, author, category) values ($1, $2, $3, $4)",
+    [eligibleBookId, "Synthetic Eligible Book", "Synthetic Inventory Author", "Synthetic Testing"],
+  );
   pass("synthetic Auth profiles, book, and physical copy fixtures created");
 
   const signupProfile = await db.query(
@@ -158,6 +173,49 @@ try {
     db.query("update public.users set role = 'administrator' where id = $1", [fixtureIds.studentA]),
   "42501");
   pass("anonymous table access is denied; students see only their profile and cannot change roles");
+
+  await expectErrorAs("authenticated", fixtureIds.studentA, () =>
+    db.query("insert into public.books (title, author) values ('Student write attempt', 'Synthetic Author')"),
+  "42501");
+  const studentBookEdit = await asRole("authenticated", fixtureIds.studentA, () =>
+    db.query("update public.books set title = 'Student edit attempt' where id = $1 returning id", [fixtureBook]), true,
+  );
+  assert.equal(studentBookEdit.rows.length, 0);
+  const studentBookDelete = await asRole("authenticated", fixtureIds.studentA, () =>
+    db.query("delete from public.books where id = $1 returning id", [eligibleBookId]), true,
+  );
+  assert.equal(studentBookDelete.rows.length, 0);
+  await expectErrorAs("authenticated", fixtureIds.studentA, () =>
+    db.query("insert into public.book_copies (book_id, copy_code) values ($1, 'STUDENT-COPY')", [fixtureBook]),
+  "42501");
+  const studentCopyEdit = await asRole("authenticated", fixtureIds.studentA, () =>
+    db.query("update public.book_copies set copy_code = 'STUDENT-EDIT' where id = $1 returning id", [fixtureCopy]), true,
+  );
+  assert.equal(studentCopyEdit.rows.length, 0);
+  pass("students cannot insert, update, or delete book or copy inventory records");
+
+  const staffBookId = "30000000-0000-4000-8000-000000000003";
+  await asRole("authenticated", fixtureIds.librarian, async () => {
+    await db.query("insert into public.books (id, title, author, category) values ($1, 'Synthetic Staff Book', 'Synthetic Author', 'Synthetic Testing')", [staffBookId]);
+    await db.query("update public.books set title = 'Synthetic Staff Book Updated' where id = $1", [staffBookId]);
+    const { rows } = await db.query("insert into public.book_copies (book_id, copy_code) values ($1, 'SYNTH-STAFF-COPY') returning id", [staffBookId]);
+    const staffCopyId = rows[0].id;
+    await db.query("update public.book_copies set copy_code = 'SYNTH-STAFF-COPY-UPDATED' where id = $1", [staffCopyId]);
+    await db.query("delete from public.book_copies where id = $1", [staffCopyId]);
+    await db.query("delete from public.books where id = $1", [staffBookId]);
+  }, true);
+  const adminBookId = "30000000-0000-4000-8000-000000000004";
+  await asRole("authenticated", fixtureIds.administrator, () =>
+    db.query("insert into public.books (id, title, author) values ($1, 'Synthetic Admin Book', 'Synthetic Author')", [adminBookId]), true,
+  );
+  await asRole("authenticated", fixtureIds.administrator, () =>
+    db.query("delete from public.books where id = $1", [adminBookId]), true,
+  );
+  await expectConstraintWithSavepoint(
+    () => db.query("insert into public.book_copies (book_id, copy_code) values ($1, 'SYNTH-COPY-001')", [eligibleBookId]),
+    "23505",
+  );
+  pass("librarians and administrators can manage inventory; copy identifiers remain unique");
 
   await expectErrorAs("authenticated", fixtureIds.studentA, () =>
     db.query("insert into public.reservations (student_id, copy_id) values ($1, $2)", [fixtureIds.studentA, fixtureCopy]),

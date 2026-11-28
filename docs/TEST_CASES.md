@@ -39,6 +39,22 @@ Security tests must cover anonymous, student, librarian and administrator permis
 
 These checks do not establish usability with real participants, library policy approval, or completion of later catalog, reservation, loan, report, or chatbot modules.
 
+## Phase 7 catalog and inventory checks (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Librarian book create, read, edit and eligible delete | Passed | Headless Google Chrome created and edited a synthetic book, then confirmed and deleted it after its unreferenced copy was removed. |
+| Physical copy create, read, identifier edit and delete | Passed | Chrome created a copy, rejected a duplicate identifier, changed the unique code and confirmed deletion of the unreferenced test copy. |
+| Invalid book fields | Passed | Whitespace-only title and author were rejected by the server action with visible validation. |
+| Search, filters, detail and actual availability | Passed | Student catalog searched synthetic title and author, filtered category and availability, showed one database-derived available copy then zero after the staff status change, and displayed the Phase 8 reservation boundary. |
+| Safe archival and history protection | Passed | Chrome archived a synthetic book, confirmed it no longer appeared for a student, and confirmed its copy remained in librarian inventory. Isolated DB tests still reject catalog deletion when transaction history references copies. |
+| Student inventory write denial | Passed | Hosted Supabase API tests rejected student book/copy inserts, affected zero rows for attempted book/copy-code update and delete, and rejected the protected copy-status RPC. |
+| Librarian and administrator permissions | Passed | Hosted synthetic API checks passed book and copy operations for librarians and book operations for administrators; browser confirmed staff route authorization. |
+| Responsive and role boundaries | Passed | Headless Chrome found no horizontal overflow at 390×844 or desktop size; student access to librarian inventory redirected to the student dashboard. |
+| Database, Auth, static checks and production build | Passed | `npm run test:db` passed 14 isolated checks; `npm run test:auth` passed; `npm run test:catalog:access` passed five hosted groups; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. |
+
+The browser test ran against the local Next.js server and existing `library-booking-development` project with only reserved synthetic accounts and synthetic catalog rows. Temporary test rows were removed. No real library catalog, reservation, loan, return, user personal record, policy value, chatbot call, SMTP setting, or paid service was used. The additive migration is `20261129000100_staff_book_copy_code_updates`; it grants staff a column-limited copy-code update under a staff-only RLS policy and does not allow direct copy-status edits.
+
 ## Phase 4 database tests
 
 The isolated database checks run with `npm run test:db` against PGlite. Synthetic Auth/profile, book, copy, reservation, loan, and policy fixtures stay in the local test process. The suite verifies the six tables, RLS, grants, student ownership, role escalation denial, reservation conflicts, duplicate active-loan constraints, return-history preservation, policy publication visibility, and foreign-key protection; 11 grouped checks passed on 2026-11-28.
