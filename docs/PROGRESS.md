@@ -8,7 +8,7 @@ As of 2026-11-29: Phases 1–4 are completed. Phase 5 implementation is in progr
 | 2 GitHub setup | Complete | Existing private repository connected as `origin`; unrelated history preserved; `main` and `dev` pushed with upstream tracking. |
 | 3 Supabase configuration | Complete | Existing Free project confirmed; local clients and placeholder template prepared; configured URL and publishable key passed the Auth health check; no database objects created. |
 | 4 Database schema/security | Complete | Versioned six-table migration applied and tracked on the confirmed Supabase project; isolated tests and hosted security checks passed. See evidence below. |
-| 5 Authentication/authorization | In progress | Local Auth flows and route guards implemented; isolated tests pass. Hosted authenticated role tests require synthetic accounts and a server-only Secret key. |
+| 5 Authentication/authorization | In progress | Local Auth flows and route guards implemented; isolated tests pass. Draft [PR #3](https://github.com/klyex/Library-Booking-Borrowing-System/pull/3) targets `dev`. Hosted role tests need synthetic accounts; staff invitation testing also needs the optional server-only Secret key. |
 | 6 Role dashboards | Not started | No project dashboards implemented. |
 | 7 Catalog | Not started | No catalog module implemented. |
 | 8 Reservations | Not started | Pending decisions and future approval. |
