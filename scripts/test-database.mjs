@@ -285,12 +285,12 @@ try {
   );
   assert.equal(otherLoans.rows.length, 0);
   await expectErrorAs("authenticated", fixtureIds.librarian, () =>
-    db.query("select public.create_book_loan($1, $2, $3, null)", [fixtureIds.studentB, fixtureCopy, dueAt]),
+    db.query("select public.create_book_loan($1, $2, $3, null)", [fixtureIds.librarian, fixtureCopy, dueAt]),
   "23514");
   await expectErrorAs("authenticated", fixtureIds.librarian, () =>
     db.query("delete from public.borrowings where id = $1", [borrowingId]),
   "42501");
-  pass("librarian loan operation is atomic, blocks duplicate active loans, and keeps history read-only to clients");
+  pass("librarian loan operation is atomic, rejects a staff account as the borrower, blocks duplicate active loans, and keeps history read-only to clients");
 
   await expectErrorAs("authenticated", fixtureIds.studentA, () =>
     db.query("select public.admin_set_user_role($1, 'administrator')", [fixtureIds.studentA]),

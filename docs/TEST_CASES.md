@@ -122,4 +122,38 @@ Phase 5 local checks on 2026-11-29: `npm run test:db` passed 12 grouped checks; 
 
 The hosted role-check script is `npm run test:auth`. It reads only the synthetic account variables in ignored `.env.local` and refuses email addresses outside the reserved `@example.test` domain. Do not use real student accounts.
 
-The hosted role-specific sign-in, role escalation, profile visibility, session refresh and logout checks are complete. A browser journey confirmed the new administrator-managed librarian flow and role-based staff-page denial. Email invitations are deferred by user approval; the email restrictions above also affect ordinary student confirmation and password recovery to non-team addresses. Cross-student transaction isolation remains unverified; do not report it as passed.
+The hosted role-specific sign-in, role escalation, profile visibility, session refresh and logout checks are complete. A browser journey confirmed the new administrator-managed librarian flow and role-based staff-page denial. Email invitations are deferred by user approval; the email restrictions above also affect ordinary student confirmation and password recovery to non-team addresses. Phase 8 and Phase 9 now verify cross-student reservation and borrowing isolation with synthetic users.
+
+## Phase 9 borrowing and return checks (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Approved pickup, student identity and copy/reservation match | Passed | Hosted function accepted a correctly approved synthetic reservation and rejected pending pickup, another student, and a librarian profile as borrower. |
+| Due-date validation and UTC handling | Passed | Invalid past dates were rejected; a selected deadline was stored at the matching UTC instant. Test assertion compares it to the database loan time rather than assuming local and hosted clocks are identical. |
+| Duplicate, direct write and concurrent pickup | Passed | Duplicate/direct student writes were denied. Two separate staff clients raced for the same approved pickup and exactly one loan was recorded. |
+| Return and history | Passed | Hosted and browser tests rejected duplicate return, stored the return timestamp, made the copy available, and retained the borrowing row. |
+| Owner-only records and unauthorized actions | Passed | Students read only their own borrowing rows; student loan/return attempts and access to staff pages were denied. |
+| Student and staff browser workflow | Passed | Headless Chrome completed student reservation request, librarian approval, pickup/loan recording, own due-date/history views, overdue display after deadline, and return. Desktop 1365×900 and mobile 390×844 had no horizontal overflow. |
+| Regression suite | Passed | Sequential `test:db` (14 isolated checks), `test:auth`, `test:catalog:access`, `test:reservations:access`, `test:catalog:browser`, and `test:reservations:browser` passed. The browser catalog assertion now reflects the current reservation flow. |
+| Cleanup | Passed | Hosted and browser tests removed only test-owned synthetic rows and the disposable synthetic student account. No credentials or tokens were printed. |
+
+These prototype checks use synthetic accounts and records; they are not evidence of library policy approval or pilot success. Reservation expiry remains manual/unsupported; approved reservations do not expire automatically. No duration, renewal, penalty, or payment rule is configured.
+
+## Independent transaction verification template — objective 2
+
+The proposal's second specific objective is to record **100% of borrowing and return transactions processed through the pilot system by the end of Week 10**. This empty template supports later independent verification. It contains no pilot transaction, baseline, participant, or result. Obtain library/instructor approval for the counting boundary, references, and handling method before collecting data. Use participant and transaction codes only; never record student names, account IDs, or credentials.
+
+| Date/session code | Transaction type (borrow/return) | Pilot transaction code | Recorded in system? (Y/N) | Record independently matched? (Y/N) | Discrepancy/action (no personal data) |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+|  |  |  |  |  |  |
+
+Approved denominator definition: ______. Independent source and verifier: ______. A transaction is counted in the numerator only when the system record is independently matched according to the approved method.
+
+- In-scope pilot borrowing and return transactions: ______
+- Independently matched system records: ______
+- Recording rate: `(matched records ÷ in-scope transactions) × 100` = ______%
+- Proposal target: **100% by the end of Week 10**. Actual evidence/date: ______
+
+Do not fill this template until the four-week pilot schedule, library permission, participant/data handling, and course Week 17 versus proposal Week 10 timing have been resolved. Keep the separate user-satisfaction success metric separate from this objective.

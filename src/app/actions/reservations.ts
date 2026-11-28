@@ -3,6 +3,7 @@
 import "server-only";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireRole } from "@/lib/auth/authorization";
 import { createClient } from "@/lib/supabase/server";
 
@@ -21,8 +22,8 @@ function databaseError(code?: string): ReservationActionState {
   return { error: "The reservation could not be updated. Please refresh and try again." };
 }
 
-function refreshReservations() {
-  revalidatePath("/student/catalog");
+function refreshReservations(includeCatalog = true) {
+  if (includeCatalog) revalidatePath("/student/catalog");
   revalidatePath("/student/reservations");
   revalidatePath("/librarian/pending-reservations");
 }
@@ -42,10 +43,10 @@ export async function requestReservationAction(_previous: ReservationActionState
   if (!copies?.length) return { error: "No copies are currently available to request." };
 
   for (const copy of copies) {
-    const { error } = await supabase.rpc("request_book_reservation", { p_copy_id: copy.id });
+    const { data: reservationId, error } = await supabase.rpc("request_book_reservation", { p_copy_id: copy.id });
     if (!error) {
-      refreshReservations();
-      return { success: "Reservation request submitted. Its status is Requested until staff review it." };
+      refreshReservations(false);
+      redirect(`/student/catalog?reservation=${encodeURIComponent(reservationId)}`);
     }
     if (error.code !== "23514" && error.code !== "23505") return databaseError(error.code);
   }
@@ -60,7 +61,7 @@ export async function cancelReservationAction(_previous: ReservationActionState,
   const { error } = await supabase.rpc("cancel_book_reservation", { p_reservation_id: id });
   if (error) return databaseError(error.code);
   refreshReservations();
-  return { success: "Reservation cancelled. The copy is available again." };
+  redirect(`/student/reservations?cancelled=${encodeURIComponent(id)}`);
 }
 
 export async function reviewReservationAction(_previous: ReservationActionState, formData: FormData): Promise<ReservationActionState> {
@@ -74,5 +75,5 @@ export async function reviewReservationAction(_previous: ReservationActionState,
   const { error } = await supabase.rpc("review_book_reservation", { p_reservation_id: id, p_decision: decision });
   if (error) return databaseError(error.code);
   refreshReservations();
-  return { success: decision === "approved" ? "Reservation approved. It is ready for the later pickup workflow." : "Reservation declined. The copy is available again." };
+  redirect(`/librarian/pending-reservations?decision=${decision}&reservation=${encodeURIComponent(id)}`);
 }
