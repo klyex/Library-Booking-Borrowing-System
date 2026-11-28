@@ -1,6 +1,6 @@
 # Library Book Reservation and Borrowing Management System
 
-IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. Phase 5 adds Supabase student registration, sign-in/sign-out, server-checked roles, protected placeholder pages, and administrator-managed librarian accounts with forced temporary-password replacement. Email invitations remain available but deferred until an approved email delivery service is configured.
+IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. Phase 5 adds Supabase student registration, sign-in/sign-out, server-checked roles, protected pages, and administrator-managed librarian accounts with forced temporary-password replacement. Phase 6 adds responsive dashboards and role-specific navigation for students, librarians, and administrators. Upcoming module pages are clearly labeled placeholders; no operational counts or invented library rules are shown. Email invitations remain available but deferred until an approved email delivery service is configured.
 
 The approved proposal describes a web system where students search and reserve books and view loans, librarians manage copies and transactions, and administrators manage roles, policies, and reports. A Generative AI chatbot will answer questions from librarian-approved information. Proposed stack: Next.js, Supabase, Vercel, Git/GitHub, and a Generative AI API.
 

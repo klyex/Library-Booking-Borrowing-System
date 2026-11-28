@@ -1,3 +1,2 @@
-export default function LibrarianDashboardLoading() {
-  return <main className="mx-auto flex w-full max-w-5xl flex-1 px-5 py-10" role="status">Checking librarian access…</main>;
-}
+import { DashboardLoading } from "@/app/ui/dashboard-loading";
+export default function LibrarianDashboardLoading() { return <DashboardLoading label="librarian" />; }
