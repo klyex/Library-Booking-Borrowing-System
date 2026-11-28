@@ -38,10 +38,18 @@ Hosted Phase 4 checks on the verified development project confirmed all six appl
 | Unauthenticated role routes | Passed | Student, librarian, administrator and staff-account routes returned 307 to `/login`. |
 | Registration mismatch feedback | Passed | A synthetic local form attempt showed “The passwords do not match.” No Auth user was created. |
 | Signup profile role and metadata escalation | Passed in isolation | PGlite migration/test confirms the trigger creates `student` despite client metadata requesting `administrator`. |
-| Hosted profile trigger migration | Passed | Target project confirmed; migration applied and version recorded; read-only query confirmed security-definer trigger, expected metadata field, and zero profile rows. |
-| Authenticated student/librarian/administrator access, cross-user checks and session refresh | Pending | Requires human-created synthetic Auth accounts with passwords. No users currently exist in the project. |
-| Staff invitation action | Implemented; live test pending | Server-side administrator check and protected role RPC are in place. `SUPABASE_SECRET_KEY` is not configured, and no invitation was sent. |
+| Hosted profile trigger migration | Passed | Target project confirmed; migration applied and version recorded; read-only query confirmed security-definer trigger and that client metadata cannot choose the role. |
+| Anonymous profile read | Passed | Hosted `npm run test:auth` received an authorization error for an anonymous profile query. |
+| Student, librarian and administrator profile/role checks | Passed | Three reserved synthetic accounts signed in; each read its own role. Student saw only its own profile; librarian and administrator could see all three synthetic profiles. |
+| Student and librarian privilege escalation | Passed | Direct student role update and student/librarian calls to `admin_set_user_role` were rejected. |
+| Administrator role boundaries | Passed | Self-role change was rejected. An administrator assigned the librarian role to another synthetic account through `admin_set_user_role`; verified by the hosted test. The initial administrator profile was bootstrapped through the authorized project-owner SQL console. |
+| Hosted session refresh and logout | Passed | Each of the three hosted Auth sessions refreshed successfully; `getUser` confirmed signed-in state after refresh and no user after logout. |
+| Cross-student reservation/loan isolation and real concurrency | Not run | No hosted reservation/loan fixtures were created; isolated PGlite coverage remains documented under Phase 4. |
+| Unauthenticated protected pages | Passed | Local `/student`, `/librarian`, `/administrator`, and `/administrator/users` requests returned 307 to `/login`; public routes returned 200. |
+| Administrator staff invitation delivery | Attempted; failed | User approved a single reserved synthetic `.example.test` invite. The real browser form returned the invitation error and Supabase Auth had no new invite account. Supabase dashboard showed email confirmation enabled and custom SMTP disabled. Use a team-controlled test inbox or approved email sandbox before repeating; no SMTP setting was changed. |
+
+Phase 5 local checks on 2026-11-29: `npm run test:db` passed 12 grouped checks; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. Credentials were read only from ignored `.env.local` by the test script; they were not printed or logged. `.env.local` remained ignored by Git.
 
 The hosted role-check script is `npm run test:auth`. It reads only the synthetic account variables in ignored `.env.local` and refuses email addresses outside the reserved `@example.test` domain. Do not use real student accounts.
 
-These results are partial Phase 5 verification. Do not mark AUTH-01 through AUTH-03 complete until hosted role-specific sign-in, unauthorized calls, ownership isolation, logout and session behavior are tested with synthetic accounts.
+The hosted role-specific sign-in, role escalation, profile visibility, session refresh and logout checks are complete. A browser-driven production-build journey confirmed the synthetic administrator could open the staff page, a student was redirected before staff content, and logout removed access. Cross-student transaction isolation and successful staff invite delivery remain unverified; do not report them as passed.

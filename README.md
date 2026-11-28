@@ -23,7 +23,7 @@ On Windows PowerShell, create the local file with:
 Copy-Item .env.example .env.local
 ```
 
-`NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` for local confirmation links. Set the matching URL in Supabase Auth's allowed redirect URLs when email confirmation is enabled. Administrator staff invitations also require a Supabase **Secret key** in `SUPABASE_SECRET_KEY` in `.env.local`. This server-only key is optional for student sign-in and must never use a `NEXT_PUBLIC_` name, appear in the browser, or be committed. The current workspace has not configured this secret key yet, so the staff invitation action fails closed until it is added.
+`NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` for local confirmation links. Set the matching URL in Supabase Auth's allowed redirect URLs when email confirmation is enabled. Administrator staff invitations also require a Supabase **Secret key** in `SUPABASE_SECRET_KEY` in `.env.local`. This server-only key is optional for student sign-in and must never use a `NEXT_PUBLIC_` name, appear in the browser, or be committed. It is configured only in the ignored local environment for the Phase 5 prototype; do not copy it into shared files.
 
 Open http://localhost:3000. To check the project:
 
@@ -35,7 +35,7 @@ npm run test:auth
 npm run build
 ```
 
-`npm run test:auth` is an optional hosted check. It requires three disposable `@example.test` accounts and their passwords set only in the ignored `.env.local`; it never prints credentials or tokens. It is not yet runnable in this workspace because the synthetic accounts have not been created.
+`npm run test:auth` is a hosted check for three disposable `@example.test` accounts. Their passwords are kept only in the ignored `.env.local`; the script never prints credentials or tokens. Phase 5 hosted role checks passed on 2026-11-29. The staff invitation form is implemented, but delivery testing failed with a reserved `.example.test` address while custom SMTP is disabled; use a team-controlled inbox or approved email sandbox before verifying delivery. Synthetic accounts are for development only and are not real library users.
 
 The Supabase utilities use cookie-based sessions. Student self-registration always creates a student profile; librarians and administrators can only be invited by a verified administrator. Protected pages check the authenticated user and `public.users` role on the server, while the database continues enforcing RLS and protected role changes. The profile trigger ignores client-supplied roles. Development uses synthetic data. The six-table schema and Auth profile-trigger migration are versioned in `supabase/migrations/`; isolated database checks run with `npm run test:db`. Role-specific library modules and the chatbot remain for later approved phases.
 
