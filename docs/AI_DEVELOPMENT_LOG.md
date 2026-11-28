@@ -38,6 +38,18 @@ Record at least six **actual** prompts throughout the build. Coverage must inclu
 | Changes before use | Confirmed the user already created `library-booking-development`; retained publishable-only client configuration; used placeholders; added no proxy/session refresh because Auth is a later phase. Corrected `.gitignore` exception ordering so `.env.local` stays ignored and `.env.example` is trackable. |
 | Verification and evidence | `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. `git check-ignore -v .env.local` showed it ignored; `.env.example` was not ignored. The initial `/rest/v1/` request returned 401, expected for a publishable key per Supabase documentation; `/auth/v1/health` with the key returned HTTP 200. No key was printed or logged. See Phase 3 in `PROGRESS.md`. |
 
+## Record 4 — Phase 3 GitHub synchronization
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-28; Phase 3 synchronization. |
+| Tool | Codex (GPT-6). |
+| Actual prompt excerpt | “I accept the Phase 3 implementation and reported verification results.” “I authorize you to commit the Phase 3 changes, push the feature/supabase-configuration branch, and prepare a pull request into dev.” “Begin by finalizing Phase 3 synchronization.” |
+| Purpose | Verify the Phase 3 branch publication and record the actual GitHub state before requesting approval for Phase 4. |
+| Response evaluation | Human review of Phase 3 was explicitly accepted by the user. Remote history now contains PR #1's merge commit on `dev`; the remote `main` branch remains unchanged. Reviewer identity and teammate approval were not verified, so none is claimed. |
+| Changes before use | Reviewed only the Phase 3 changes, confirmed `.env.local`, references, and the retained staging directory are excluded, and found no credential-pattern matches in staged files. No secret values were printed. |
+| Verification and evidence | Local and remote feature branch point to `d5cf3042785f116344a7b1064157cf7cac8097cf`. Fetched `origin/dev` at merge commit `4071896ecbf43b2a2776388abb4c417858c5bf08`, titled `Merge pull request #1 from klyex/feature/supabase-configuration`; `origin/main` remains `155f06fe5124e16aad2d09ff1ffe94c4b52f1464`. GitHub CLI is unavailable. [PR #1](https://github.com/klyex/Library-Booking-Borrowing-System/pull/1). |
+
 For every record, capture:
 
 | Field | Record |
