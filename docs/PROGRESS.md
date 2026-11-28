@@ -11,7 +11,7 @@ As of 2026-11-29: Phases 1–8 prototype implementation is complete through rese
 | 5 Authentication/authorization | Complete (prototype) | Hosted role/session checks and browser-based administrator librarian creation, forced password replacement and role access checks passed. Email invitations are deferred. Ordinary student confirmation/recovery delivery remains a deployment limitation pending approved SMTP; no teammate review is claimed. |
 | 6 Role dashboards | Complete (prototype) | PR #4 merged into `dev` as `c6bf77e` on 2026-11-29. GitHub showed no reviews; no teammate review is claimed. |
 | 7 Catalog and inventory | Complete (prototype) | Student catalog and librarian/admin book/copy tools implemented. Hosted and isolated security tests plus headless Chrome CRUD/filter/responsive checks passed. Commit `4dd5147`; [PR #5](https://github.com/klyex/Library-Booking-Borrowing-System/pull/5) is open into `dev`; GitHub shows no reviews. |
-| 8 Reservations | Complete (prototype) | Student request/history and staff review use existing protected database functions. Hosted race/role tests and student/librarian browser workflows passed. Feature branch and PR status will be recorded after publication. |
+| 8 Reservations | Complete (prototype) | Student request/history and staff review use existing protected database functions. Hosted race/role tests and student/librarian browser workflows passed. Commit `e768887`; [PR #6](https://github.com/klyex/Library-Booking-Borrowing-System/pull/6) is open into `dev`, with no teammate review recorded. |
 | 9 Borrowing/returns | Not started | Pending decisions and future approval. |
 | 10 Administrator module | Not started | No admin features implemented. |
 | 11 Chatbot | Not started | Provider and approved policy content pending. |
@@ -52,8 +52,8 @@ As of 2026-11-29: Phases 1–8 prototype implementation is complete through rese
 - `npm run test:reservations:browser` passed student catalog request, own status/date view, confirmed cancellation, librarian queue search/status filter, confirmed approval and decline, availability after decline, and student denial of the librarian route. Mobile layout passed at 390×844; desktop queue layout passed at 1365×900. Browser-created records were removed and cleanup was verified. Local app used `localhost:3002` because another process already occupied port 3000; that process was left untouched.
 - `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Browser test harness initially used the wrong port/host, broad status-label selectors, and an unrelated fixture identifier; these were corrected. The final hosted/browser tests passed. No deployment, SMTP, policy, chatbot, loan/return, or pilot changes were made.
 - The timed evaluation template for objective 1 is added to `TEST_CASES.md`; it contains no measurements. Library rule approval, pilot permissions, and academic schedule remain pending. No user-satisfaction result is claimed. Human UI review remains pending.
-- Feature branch `feature/reservation-management`; commit and PR publication status to be recorded after publication.
-- Pull request and commit status will be recorded here after publication. No teammate review or approval is claimed.
+- Commit `e76888705341ea8064af9da88d6a9a0a5164bc3e` is on `feature/reservation-management`; [PR #6](https://github.com/klyex/Library-Booking-Borrowing-System/pull/6) is open into `dev`, has no merge conflicts, and is not merged. GitHub shows no reviews or conversation comments; no teammate review is claimed.
+- PR #6 is open and unmerged; no teammate review or approval is claimed.
 
 ## Phase 1 evidence
 
