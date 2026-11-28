@@ -60,7 +60,7 @@ Record at least six **actual** prompts throughout the build. Coverage must inclu
 | Purpose | Build the initial relational schema and enforce access and transaction boundaries while preserving the proposal scope and marking unapproved rules as prototype assumptions. |
 | Response evaluation | Human evaluation pending. The local migration suite and project checks passed; the remote migration was applied only after the named target and existing state were confirmed. |
 | Changes before use | Added the six-table migration and PGlite test script. Used synthetic local fixtures, explicit grants/RLS, secured definer functions with a fixed search path, and partial unique indexes for active conflicts. No library-policy values or real student data were added. |
-| Verification and evidence | `npm run test:db` passed 11 grouped checks; lint, TypeScript, production build, hosted catalog/grant/RLS checks and anonymous API denial passed. Details are in `PROGRESS.md`. |
+| Verification and evidence | `npm run test:db` passed 11 grouped checks; lint, TypeScript, production build, hosted catalog/grant/RLS checks and anonymous API denial passed. Commit `deb3004acd7a665901588750952613903593f017` is in the feature branch; [PR #2](https://github.com/klyex/Library-Booking-Borrowing-System/pull/2) is open into `dev`, with no review claimed. Details are in `PROGRESS.md`. |
 
 ## Record 6 — Phase 4 remote verification and migration tracking
 
