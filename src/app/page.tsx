@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { getAuthenticatedProfile, roleHome } from "@/lib/auth/authorization";
 
 export const instant = false;
 
 export default async function Home() {
+  await connection();
   const current = await getAuthenticatedProfile();
   if (current) redirect(roleHome(current.profile.role));
 
