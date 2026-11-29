@@ -250,3 +250,16 @@ Optional email reminders, downloadable reports and personalized recommendations 
 | Existing regression suites | Passed on consistent localhost origin | Assistant core/browser, `test:db` (15 checks), Auth, catalog access/browser, reservation access/browser, borrowing access/browser, administrator access/browser, `lint`, TypeScript, production build and `git diff --check` passed. |
 
 The team confirmed the dedicated `library-booking-ai` project is on Free tier with billing disabled. Official pricing lists standard text input/output for `gemini-3.5-flash-lite` as free; the successful request confirms current access, not future quota. Free-tier inputs may be used to improve Google's products. Do not send real student data. Official policy content and librarian approval are absent; do not call synthetic demo policy “official.”
+
+## System-use assistant improvement (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Verified system-use knowledge | Passed | Seven FAQ entries map to existing page labels/actions for catalog search, reservation request, cancellation, approved pickup/borrowing, return, due dates, and borrowing history. Unit cases matched each flow. Each answer distinguishes system navigation from official library policy. |
+| Gemini generated answer | Passed live | `npm run test:assistant:live` made one real Free-tier request to `gemini-3.5-flash-lite` using only the relevant system-use FAQ and question. The answer passed checks for the implemented page name and prohibited unsupported rules; answer text was withheld. |
+| FAQ fallback | Passed isolated | Unit tests simulated provider failure and an answer containing an invented loan duration/fine. Both returned the fixed verified FAQ answer and `system_usage_faq` source label. |
+| Protected route and browser behavior | Passed | `npm run test:assistant:browser` passed on the optimized production-mode local server: anonymous 401, librarian/admin denial, same-origin/body-size checks, no-policy fallback, unrelated-scope response, injection/privacy refusals, mocked FAQ label, and desktop/mobile UI. No official policies were added. |
+| Regression/build | Passed | `npm run test:assistant:core` passed 12/12; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. The browser suite did not call Gemini; the separate live test above did. |
+| Security and cost | Passed | Gemini key remains server-only; no credential/profile/transaction data is included in the system-use request. Free-tier confirmation remains required. Current official pricing lists standard text input/output for this model as Free tier; no billing was enabled. |
+
+The development-server browser attempt did not complete its sign-in flow; the same suite passed against the optimized production-mode local server. This is a test-environment limitation, not a verified product defect. Deployment verification is pending GitHub integration and Vercel build.
