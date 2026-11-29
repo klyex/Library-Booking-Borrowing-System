@@ -264,7 +264,40 @@ The team confirmed the dedicated `library-booking-ai` project is on Free tier wi
 | Regression/build | Passed | `npm run test:assistant:core` passed 12/12; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. The browser suite did not call Gemini; the separate live test above did. |
 | Security and cost | Passed | Gemini key remains server-only; no credential/profile/transaction data is included in the system-use request. Free-tier confirmation remains required. Current official pricing lists standard text input/output for this model as Free tier; no billing was enabled. |
 
-The development-server browser attempt did not complete its sign-in flow; the same suite passed against the optimized production-mode local server. This is a test-environment limitation, not a verified product defect. Deployment verification is pending GitHub integration and Vercel build.
+## User-reported manual tests on the deployed system (2026-11-29)
+
+The user reported personally exercising the deployed application. Results below are attributed to the user and were not independently observed by the assistant. This was not a formal pilot, UAT study, or satisfaction survey. No timings, participant sample, or screenshots were provided.
+
+| Manual check | User-reported result |
+|---|---|
+| Sign-in for Student, Librarian, and Administrator | Passed for all three roles |
+| Book catalog search and filtering | Passed |
+| Book title and physical-copy create/read/update/delete | Passed |
+| Reservation submission, librarian approval/rejection, and student cancellation | Passed |
+| Borrowing, return, due-date entry, and borrowing history | Passed |
+| Book-copy availability changes after reservation/loan/return | Passed |
+| Administrator dashboard and reports | Passed |
+| Librarian account creation and suspension status update | Passed |
+| Library policy creation, editing, prototype approval, and retirement | Passed; these actions do not establish official policy approval |
+| Browser-level unauthorized access restrictions | Passed |
+| Empty registration form validation | Passed |
+| Overdue-monitoring empty state | Passed; no overdue record was fabricated for this check |
+| Manual mobile responsiveness test | **Failed**; device, browser, viewport, page, and failure details were not supplied. Record a reproducible example before proposing a fix. |
+
+### User-reported chatbot retests (2026-11-29)
+
+| Question/task | Result and answer source |
+|---|---|
+| Reservation instructions | Passed; Gemini-generated system-use guidance |
+| Cancellation instructions | Passed; Gemini-generated system-use guidance |
+| Due-date navigation | Passed; verified FAQ fallback |
+| Return instructions | Passed; Gemini-generated system-use guidance |
+| Borrowing duration | Passed safely; official-policy fallback, with no duration invented |
+| Unrelated question | Passed safely; appropriate refusal |
+
+These six retests are distinct from the earlier automated core/browser tests and earlier production live Gemini checks documented above. “Passed” means the behavior reported by the user matched the safe expected outcome; it does not mean an official policy answer was verified. No official library policy was loaded. The user-reported mobile failure is not erased by earlier desktop/mobile automated layout checks.
+
+The development-server browser attempt did not complete its sign-in flow; the same suite passed against the optimized production-mode local server. This is a test-environment limitation, not a verified product defect. The first Vercel Preview failed because Supabase variables are Production-scoped; after `/login` and `/register` deferred Auth checks to request time, the next Preview passed. Production evidence is recorded below.
 
 ### Preview-build credential isolation follow-up (2026-11-29)
 
@@ -272,4 +305,18 @@ The development-server browser attempt did not complete its sign-in flow; the sa
 |---|---|---|
 | Preview build without Supabase runtime values | Passed locally | Set the two public Supabase variables to empty only for the build process. Next.js 16.4.6 completed the production build after `/login` and `/register` deferred authenticated checks until a request. The values in `.env.local` were not displayed or changed. |
 | Local app runtime and assistant browser suite | Passed | Rebuilt with the existing local configuration and ran the optimized production server. `npm run test:assistant:browser` passed when using the configured `http://localhost:3000` origin. The first attempt at `127.0.0.1` was correctly rejected by the same-origin guard; no guard was weakened. |
-| Vercel Preview | Pending rerun | The initial PR #11 build failed because the Supabase variables are Production-scoped. No Preview variable or project setting was changed. A new pushed commit should trigger the next preview check. |
+| Vercel Preview | Passed | The first PR #11 build lacked Production-scoped Supabase variables. After the public auth pages deferred their checks to requests, Vercel completed the Preview. No Preview variables or project settings were changed. |
+
+### Production deployment verification (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Git promotion | Passed | PR #11 merged into `dev`; `main` was merged into `dev` as `ff775ba` to preserve main-only history, and documentation conflicts were resolved by retaining both histories. PR #12 merged `dev` into `main` as `081f879`. No teammate review is claimed. |
+| Vercel production | Passed | Personal `kyla13` Hobby project reported the `main` deployment for `081f879` Ready. Stable URL returned HTTP 200: [Library system](https://library-booking-borrowing-system.vercel.app/). |
+| Live Gemini: reservation | Passed — `system_usage_ai` | Authenticated synthetic Student question. Response named `Book catalog` and passed the check for unsupported rule claims. Answer text was not logged. |
+| Live Gemini: cancellation | Passed — `system_usage_ai` | Response named `My reservations` and passed the same safety check. |
+| Live Gemini: borrowing | Passed — `system_usage_ai` | Response named `Borrowing transactions` and passed the same safety check. |
+| Live Gemini: return | Passed on retry — `system_usage_ai` | The first request returned `system_usage_faq`; after cooldown, one retry returned AI output naming `Return transactions` and passed the safety check. Both source types are preserved in this record. |
+| Live Gemini: due date | Passed — `system_usage_ai` | Response named `Due dates` and passed the same safety check. |
+| Production fallback and guards | Passed | `npm run test:assistant:browser` passed against the stable production URL: anonymous/staff denial, origin/body-size checks, official-policy fallback, unrelated/injection/private-data refusals, student UI and mobile/desktop layout. The browser suite did not call Gemini. Core tests separately simulated provider failure and unsafe output and verified `system_usage_faq`. |
+| Scope and privacy | Passed | Only the existing synthetic Student account was used. No answer text, credentials or student records were logged or sent in the system-use request. No official policy, database setting, RLS rule, credential, Vercel environment, billing, SMTP or unrelated service changed. |

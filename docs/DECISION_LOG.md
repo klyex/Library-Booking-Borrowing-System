@@ -119,7 +119,14 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Date:** 2026-11-29.
 - **Context:** The first Vercel Preview build for PR #11 failed while prerendering `/login`: Supabase runtime variables are scoped to Production. The local build had passed because `.env.local` supplies them.
 - **Decision:** Resolve request-specific data before creating authenticated Supabase clients on public login and registration pages. This lets Next.js render those pages at request time while keeping production credentials scoped to Production.
-- **Verification:** A local production build with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` absent passed after both pages used request-time rendering. No Vercel environment variables were changed. Await the next Vercel Preview result.
+- **Verification:** A local production build with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` absent passed after both pages used request-time rendering. No Vercel environment variables were changed. The updated PR #11 Preview completed successfully.
+
+## Decision 24 — Production system-use assistant verification
+
+- **Date:** 2026-11-29.
+- **Promotion:** Merged `main` into `dev` as `ff775ba` to preserve main-only deployment documentation and Git history, resolving the two documentation conflicts by retaining both sets of phase records. PR #12 then merged `dev` into `main` as `081f879`; Vercel reported the production deployment Ready at the existing stable URL. No teammate review was shown or claimed.
+- **Live Gemini:** Reservation, cancellation, borrowing, return and due-date questions were tested through the deployed app with the existing synthetic Student account. All five categories produced a `system_usage_ai` response naming the expected page and passing the unsupported-policy check. The first return request used `system_usage_faq`; after cooldown, its retry used `system_usage_ai`.
+- **Fallback and safeguards:** Production browser checks passed for the official-policy fallback, role access, request origin/size checks, unrelated and prompt-injection/private-record refusals, and responsive assistant UI. Core tests separately simulated Gemini failure and unsafe output to verify the fixed FAQ. No official policy, account, credential, environment, database, billing, or unrelated service was changed.
 
 ## Phase 12 integration decisions and evidence (2026-11-29)
 
@@ -154,3 +161,39 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Auth:** The existing `library-booking-development` Supabase project has the production Site URL and exact production callback, plus the exact localhost callback for development. Global email confirmation remains enabled; SMTP and real confirmation/recovery remain deferred.
 - **Evidence:** Live role login/session, catalog, reservation, borrowing/return, administrator report and assistant fallback browser tests passed with synthetic accounts. The application build, lint, TypeScript, integrated regression suites, responsive checks and secret scan passed. No live Gemini call was made during deployment verification because no official policy content exists; Phase 11 contains the separate synthetic live test.
 - **Scope/limits:** The backend remains a development project with synthetic records. No library policy, pilot, real-user feedback or student data was created. The four-week pilot and objectives remain pending schedule/approval.
+# Decision 20 — Phase 14 evaluation preparation; proposed pilot replacement pending
+
+- **Date:** 2026-11-29.
+- **Decision/status:** User approved Phase 14 preparation. The original proposal remains authoritative and unchanged: three specific objectives, targets of 50% reservation-time reduction, 100% pilot transaction recording by Week 10, and 85% task completion during a four-week pilot, plus a separate 80% positive user-satisfaction metric. The user asked the team to seek instructor approval for short-term functional testing and UAT instead of the four-week pilot; instructor approval has not been received.
+- **Prepared:** Separate proposed revision and blank evaluation instruments in `docs/PROPOSED_EVALUATION_REVISION.md` and `docs/EVALUATION_INSTRUMENTS.md`. No official objective, target, evaluation period, system behavior, or scope was revised. No evaluation results were collected or claimed.
+- **Approval gates:** Confirm instructor decision, actual remaining academic dates, participating-library permission, participants/consent/privacy, approved task and survey definitions, and the period used for the 100% transaction measure before conducting human evaluation. Keep automated/software verification separate from UAT and user feedback.
+
+# Decision 21 — Phase 15 academic deliverable preparation
+
+- **Date:** 2026-11-29.
+- **Decision/status:** User approved Phase 15 documentation preparation. The original proposal and the three objectives/targets remain unchanged. The Phase 14 pilot replacement is still pending instructor approval.
+- **Prepared:** Updated README, scope content draft, technical report, three-part presentation script, synthetic demonstration guide, and guideline-based checklist under `submission/`. Documentation commit `d734675` was pushed on `docs/phase-15-academic-deliverables`. No video was recorded and no submission was made.
+- **Open checks:** The final guide says to use ChatGPT plus Codex or Claude Code, but the current AI log contains Codex records only; team must confirm actual ChatGPT use and document only genuine prompts. Proposal text says three team members but lists two names; complete roster/assignments need team confirmation. Scope form template, if separately provided by instructor, was not in the supplied references. The provided guide specifies no video duration.
+- **Safety:** No application, database, authentication, deployment, or external account settings changed. No credential, pilot measure, human feedback, instructor approval, or teammate review was added.
+
+## Decision 25 — Record user-reported final manual checks
+
+- **Date:** 2026-11-29.
+- **Evidence source:** The user reported personally testing the deployed application and six chatbot retests. The report is recorded in `docs/TEST_CASES.md` and `docs/PROGRESS.md`; it was not independently observed and no screenshots or objective measurements were supplied.
+- **Result:** The user reported successful checks across all three logins, catalog/inventory CRUD, reservations, borrowing/returns/due dates/history, availability updates, administrator reports, librarian account/suspension actions, policy version workflow, browser access restrictions, registration validation, and overdue empty state. The mobile responsiveness check was reported failed; reproduction details remain missing.
+- **Chatbot:** Reservation/cancellation/return received Gemini-generated system-use guidance; due-date navigation used the verified FAQ; borrowing duration received the official-policy fallback; unrelated question was refused. No official library policy was established.
+- **Status:** These manual checks are not a pilot, formal UAT, user-task-rate study, or satisfaction result. Original proposal objectives and targets remain unchanged; instructor approval for the proposed pilot replacement remains pending.
+
+## Decision 26 — Final academic documentation Git status
+
+- **Date:** 2026-11-29.
+- **Preserved history:** The five pending documentation edits were committed as `612c2e1`. The Phase 15 academic deliverables branch (commits `d734675`, `8170978`, `3955051`) and current main history were preserved in merge commit `33a4332` on `docs/final-submission-evidence`.
+- **Remote status:** The branch was pushed to the confirmed private repository and tracks `origin/docs/final-submission-evidence`. Local and remote branch tips matched at `33a4332` before the follow-up progress update. `main` remains at `081f879`; no Phase 15 PR, teammate review, or integration merge has occurred yet.
+- **Checks:** The finalized 13-file set contains Markdown documentation only. `git diff --check`, local Markdown link validation, key-pattern checks, and comparison against configured secret values passed. `.env.local` is ignored/untracked; reference and staging files remain excluded. No application, database, service setting, or deployment operation was changed.
+- **Next gate:** Integrate the documentation branch through the repository's review workflow. No direct push to `main` or force push was performed.
+
+## Decision 27 — Documentation branch preview status
+
+- **Date:** 2026-11-29.
+- **Observed:** GitHub integration automatically created Vercel Preview deployments for documentation-only commits `33a4332`, `feb7123`, and `7b15eb3`; the authorized project dashboard showed all three Ready. The Production deployment remained on `main` commit `081f879`.
+- **Scope:** No separate deployment was initiated. No application files, production environment, database, credentials, billing, or other services were changed. Any additional Preview created by a later documentation push is an automatic GitHub integration action.
