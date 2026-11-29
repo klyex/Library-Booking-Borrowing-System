@@ -114,6 +114,13 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Security/cost:** Existing student authorization, server-only key, request limits, privacy filters, prompt-injection protections, no-action boundary, and Free-tier gate remain. Current official Gemini pricing lists standard text input/output for `gemini-3.5-flash-lite` as Free tier; billing remains disabled and eligibility/quotas can change.
 - **Verification:** Core (12 cases), authenticated browser suite, one live Gemini system-use response, lint, TypeScript, and production build passed. See `docs/TEST_CASES.md`; generated answer text and credentials were not logged.
 
+## Decision 23 — Keep preview builds independent of runtime credentials
+
+- **Date:** 2026-11-29.
+- **Context:** The first Vercel Preview build for PR #11 failed while prerendering `/login`: Supabase runtime variables are scoped to Production. The local build had passed because `.env.local` supplies them.
+- **Decision:** Resolve request-specific data before creating authenticated Supabase clients on public login and registration pages. This lets Next.js render those pages at request time while keeping production credentials scoped to Production.
+- **Verification:** A local production build with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` absent passed after both pages used request-time rendering. No Vercel environment variables were changed. Await the next Vercel Preview result.
+
 ## Phase 12 integration decisions and evidence (2026-11-29)
 
 - The user approved Phase 12 after accepting Phase 11. Draft PR #9 was marked ready and merged into `dev` as `cc7734ee8329a750c7954389549053c3071a0b3d`. GitHub showed no teammate review; no review or approval is claimed. Local `dev` was synchronized and `feature/testing-integration` was created from the merge commit.

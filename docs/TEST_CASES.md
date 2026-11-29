@@ -263,3 +263,11 @@ The team confirmed the dedicated `library-booking-ai` project is on Free tier wi
 | Security and cost | Passed | Gemini key remains server-only; no credential/profile/transaction data is included in the system-use request. Free-tier confirmation remains required. Current official pricing lists standard text input/output for this model as Free tier; no billing was enabled. |
 
 The development-server browser attempt did not complete its sign-in flow; the same suite passed against the optimized production-mode local server. This is a test-environment limitation, not a verified product defect. Deployment verification is pending GitHub integration and Vercel build.
+
+### Preview-build credential isolation follow-up (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Preview build without Supabase runtime values | Passed locally | Set the two public Supabase variables to empty only for the build process. Next.js 16.4.6 completed the production build after `/login` and `/register` deferred authenticated checks until a request. The values in `.env.local` were not displayed or changed. |
+| Local app runtime and assistant browser suite | Passed | Rebuilt with the existing local configuration and ran the optimized production server. `npm run test:assistant:browser` passed when using the configured `http://localhost:3000` origin. The first attempt at `127.0.0.1` was correctly rejected by the same-origin guard; no guard was weakened. |
+| Vercel Preview | Pending rerun | The initial PR #11 build failed because the Supabase variables are Production-scoped. No Preview variable or project setting was changed. A new pushed commit should trigger the next preview check. |
