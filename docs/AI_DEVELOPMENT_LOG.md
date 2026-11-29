@@ -255,3 +255,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Actual changes | Verified `kyla13`/Hobby and exact repository configuration; created `library-booking-borrowing-system`; set Production `GEMINI_FREE_TIER_CONFIRMED=yes`; prepared ignored `.env.phase13-upload` containing only the four approved Supabase/Gemini values, excluding test credentials. |
 | Verification and limitation | Vercel project creation was confirmed in the dashboard. The browser automation could not open Vercel's Import `.env` file chooser, so the four values have not been saved and no deployment has started. No Supabase Auth URL, live URL, or live verification is claimed. The exact temporary file must be removed after manual import. |
 | Safety | No environment value was displayed, printed or committed. No paid service, billing, unrelated account or project was changed. |
+
+## Record 19 — Phase 13 production deployment and verification
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 13 Deployment. |
+| Actual prompt excerpt | “Deploy the latest main branch”; “Configure the necessary Supabase Auth URLs”; “Complete production verification and demonstration preparation”; “Do not enable paid billing, expose credentials, or upload test-account environment variables.” |
+| Purpose | Complete the approved Hobby deployment using only the project repository, existing synthetic Supabase/Gemini configuration and the authorized project scope. |
+| Changes | Imported the exact repository into the `kyla13` Hobby project, added production environment values from the filtered local environment file without exposing them, set the stable production `NEXT_PUBLIC_SITE_URL`, and configured the exact Supabase Site URL/redirects. Deployed main commit `7538c96` to `https://library-booking-borrowing-system.vercel.app`. Added three clearly labeled synthetic demo catalog records/copies in the existing development project. |
+| Verification | Vercel status was Ready. Live production Auth/session/logout, catalog, reservation, borrowing/return, admin and assistant fallback browser suites passed sequentially; all test-owned transaction/catalog rows were cleaned. Production homepage and nine JS assets were scanned against protected local values with no matches. Integrated lint, TypeScript, build, regression and responsive/accessibility suites passed. |
+| Evaluation and limitations | The production assistant returned the safe fallback because no approved official policy exists; no production live Gemini call was made. The Phase 11 synthetic live-provider check remains separate. Student verification/recovery email delivery, SMTP, official policies, pilot results, satisfaction responses, instructor repo access and teammate review remain unverified/deferred. |
+| Human review | No teammate, instructor or library review is claimed. The user performed the requested Vercel file-picker import; credentials were not shared in chat. |
+| GitHub record | PR #10 merged into `dev` as `79dcddf`; `dev` promoted to `main`. Deployment documentation commit `7538c96` is pushed to `main`; no force push or branch deletion occurred. |
