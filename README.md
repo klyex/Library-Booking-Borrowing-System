@@ -47,7 +47,17 @@ npm install
 npm run dev
 ```
 
-Create `.env.local` from `.env.example` first. On Windows PowerShell, run `Copy-Item .env.example .env.local`; on macOS/Linux, run `cp .env.example .env.local`.
+Create `.env.local` only if it does not already exist, so you do not overwrite local credentials. On Windows PowerShell:
+
+```powershell
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+```
+
+On macOS/Linux:
+
+```bash
+test -e .env.local || cp .env.example .env.local
+```
 
 Replace placeholder values in the ignored `.env.local` file using the existing project configuration. Never paste values into Git, source, screenshots, logs, or chat.
 
