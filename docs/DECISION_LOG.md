@@ -150,6 +150,6 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 
 - **Date:** 2026-11-29.
 - **Decision/status:** User approved Phase 15 documentation preparation. The original proposal and the three objectives/targets remain unchanged. The Phase 14 pilot replacement is still pending instructor approval.
-- **Prepared:** Updated README, scope content draft, technical report, three-part presentation script, synthetic demonstration guide, and guideline-based checklist under `submission/`. No video was recorded and no submission was made.
+- **Prepared:** Updated README, scope content draft, technical report, three-part presentation script, synthetic demonstration guide, and guideline-based checklist under `submission/`. Documentation commit `d734675` was pushed on `docs/phase-15-academic-deliverables`. No video was recorded and no submission was made.
 - **Open checks:** The final guide says to use ChatGPT plus Codex or Claude Code, but the current AI log contains Codex records only; team must confirm actual ChatGPT use and document only genuine prompts. Proposal text says three team members but lists two names; complete roster/assignments need team confirmation. Scope form template, if separately provided by instructor, was not in the supplied references. The provided guide specifies no video duration.
 - **Safety:** No application, database, authentication, deployment, or external account settings changed. No credential, pilot measure, human feedback, instructor approval, or teammate review was added.
