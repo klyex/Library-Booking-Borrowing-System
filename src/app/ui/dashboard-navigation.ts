@@ -15,7 +15,7 @@ const navigation: Record<AppRole, DashboardModule[]> = {
     { slug: "active-borrowings", label: "Active borrowings", description: "View current loans and due dates.", href: "/student/active-borrowings", available: true },
     { slug: "borrowing-history", label: "Borrowing history", description: "Review your previous borrowing and return records.", href: "/student/borrowing-history", available: true },
     { slug: "due-dates", label: "Due dates", description: "Check the due dates recorded for your loans.", href: "/student/due-dates", available: true },
-    { slug: "library-assistant", label: "Library AI assistant", description: "Ask questions using librarian-approved information.", href: "/student/library-assistant", available: false },
+    { slug: "library-assistant", label: "Library AI assistant", description: "Ask general questions using officially approved policy information.", href: "/student/library-assistant", available: true },
   ],
   librarian: [
     { slug: "inventory", label: "Book inventory", description: "View and manage catalog records.", href: "/librarian/inventory", available: true },

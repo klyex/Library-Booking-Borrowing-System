@@ -171,3 +171,23 @@ Do not fill this template until the four-week pilot schedule, library permission
 | Regression and static checks | Passed | `test:db` (15 isolated security groups), hosted Auth/catalog/reservation/borrowing suites, existing browser workflows, `lint`, TypeScript, production build, test-script syntax and `git diff --check` passed. Tests ran sequentially with synthetic accounts/data. |
 
 These are prototype test results only. No actual library policy, account eligibility rule, human review, pilot result, or user satisfaction outcome is established.
+
+## Phase 11 Generative AI assistant checks (2026-11-29)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Provider SDK/configuration | Implemented; live request pending | Server-only `@google/genai` 3.6.1 integration targets `gemini-3.5-flash-lite`; stores no interaction, disables tools/automatic continuation, limits output and timeout. Calls are gated by a server key plus explicit Free-tier confirmation. No Gemini key is configured. |
+| Approved policy filtering | Passed in isolated test | Node tests confirm only a single unambiguous `approved` + `official` version can be selected; duplicate approved versions, provisional, retired and likely private-content fixtures are excluded. Synthetic fixtures are not inserted into product route data. |
+| Missing official policy | Passed in browser test | Hosted read found zero approved official policy records visible to the synthetic student. The authenticated product route returned the safe librarian referral and no references; no provider call occurred. |
+| Out-of-scope and prompt injection | Passed in isolated test | Unsupported questions, prompt override, account-data and action requests return a safe result without a provider call. |
+| PII and credential handling | Passed in isolated test | Test email, long numeric identifier and credential text are blocked before provider use; test data are synthetic and held in memory. |
+| Rate limit and input limits | Passed in isolated test | Per-user rolling limit and identifier-boundary cases passed. Request body, JSON type and 3–600 character limits are enforced by route. Per-process limitation is documented. |
+| Provider errors | Passed in isolated test | Quota and generic provider errors map to sanitized responses without returning provider details. No live error/quota request was sent. |
+| Authentication and role boundaries | Passed in browser test | Anonymous request returned 401; librarian and administrator requests returned 403; authenticated student route was available. Prompt injection and private-record requests returned safe refusals without references. |
+| Request boundary checks | Passed in browser test | Cross-origin request returned 403, non-JSON request returned 415, oversized request returned 413. |
+| Responsive chat workflow | Passed with mocked UI response | Student chat interface, question suggestions, simulated answer, synthetic reference display and clear-conversation action passed at 390×844 and 1365×900. The answer was explicitly labeled test-only and is not live Gemini evidence. |
+| Live Gemini request and grounded answer | Not run | No project-approved key is configured; the two existing AI Studio keys were not identified as belonging to this project. No live response is claimed. |
+| Secret exposure review | Passed local scan | No credential-pattern matches in changed files; `.env.local` is ignored; no configured Gemini key; known Supabase server secret and synthetic passwords had zero matches in built client JavaScript. |
+| Existing regression suites | Passed | Sequential `test:db` (15 checks), Auth, catalog access/browser, reservation access/browser, borrowing access/browser, administrator access/browser, `lint`, TypeScript and production build all passed. |
+
+The live request requires a team-approved Gemini API key with verified free-tier access and no billing. Free-tier inputs may be used to improve Google's products. Do not send real student data. Official policy content and librarian approval are absent; do not call synthetic demo policy “official.”

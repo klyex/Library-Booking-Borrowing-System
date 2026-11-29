@@ -200,3 +200,18 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Security and limitations | Test accounts and policy fixtures were synthetic. A test policy fixture remains in retired status and is labeled synthetic; no official content was created. RLS remained enabled. No credentials were logged. Report rows omit student IDs. Dashboard counts reflect current database rows; no activity is fabricated. Library review, human/teammate review, deployment and pilot evaluation remain pending. |
 | Human review | Pending user review. No teammate review, user feedback, library policy approval or pilot finding is claimed. |
 | GitHub record | Commit `9f13dac8c41f99fda064dcb4bf4bd34e29e004b3` is pushed to `feature/administrator-module`. [PR #8](https://github.com/klyex/Library-Booking-Borrowing-System/pull/8) is open into `dev`; GitHub shows no teammate reviews or approval. |
+
+## Record 15 — Phase 11 policy assistant integration
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 11 Generative AI Chatbot Integration. |
+| Tool | Codex (GPT-6), PowerShell/Node.js, npm, official Gemini API documentation, existing Next.js/Supabase code. |
+| Actual prompt excerpt | “Replace the Student Dashboard AI assistant placeholder with a functional chatbot”; “Generate answers grounded strictly in that policy content”; “Keep the chatbot limited to librarian-approved information”; “Do not expose student profiles, identifiers, borrowing histories, credentials, or private records to the external AI provider.” |
+| Purpose | Implement the student-only chatbot, official-policy retrieval boundary, server-side Gemini provider adapter, safe refusals and accessible responsive chat UI. |
+| Response evaluation | Human review pending. Eight isolated core tests passed. Lint and TypeScript passed. Live API request and browser checks are pending; no live response or answer quality finding is claimed. |
+| Changes before use | Verified PR #8 merge into `dev` (`50b3170`) and created `feature/generative-ai-chatbot`. Checked official model, SDK, Interactions API, `store:false`, model pricing and free-tier data terms. Installed `@google/genai` 3.6.1. Added a student-only server route and responsive assistant page; the provider receives no identity or transaction data, and has no tool access. Added `.env.example` placeholder only. |
+| Verification and evidence | `npm run test:assistant:core` passed 9 tests for official/approved version filtering, unsupported topics, injection, private/action requests, sensitive text, escaping, rate limits and sanitized quota mapping. `npm run test:assistant:browser` passed route boundaries, safe no-policy fallback and a clearly mocked UI flow. The full existing regression suite, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and local secret exposure scan passed. See `PROGRESS.md` and `TEST_CASES.md`. |
+| Credential and billing | Local and process environments contain no `GEMINI_API_KEY`. AI Studio showed two existing keys without identifying a project-specific key; none was viewed, copied, or created. No live call or billing change occurred. Provider calls and the live-test script require both a key and `GEMINI_FREE_TIER_CONFIRMED=yes`; live verification awaits the team verifying free-tier status/no billing and providing an authorized key. |
+| Human review | Pending. No teammate review, official policy approval, pilot result, user feedback or satisfaction outcome is claimed. |
+| GitHub record | Implementation is in progress on `feature/generative-ai-chatbot`; no Phase 11 commit or PR has been prepared yet. |
