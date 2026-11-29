@@ -219,15 +219,17 @@ The proposal contains **three original specific objectives** above and **one add
 
 ### Deployment readiness checklist — not yet deployed
 
-- [ ] Obtain Phase 13 approval and confirm the intended Vercel account/team, plan, project ownership, and whether the instructor/grader needs repository access. The current GitHub repository is private; grader access has not been confirmed.
-- [ ] Connect the existing GitHub repository to the intended Vercel project. Verify preview and production branches; no Vercel project/configuration exists as Phase 12 evidence.
+- [x] Phase 13 approved; the Incognito setup page was verified to show the Kyla Hobby scope, exact private GitHub repository, project name, Next.js preset and `main`. Instructor/grader repository access remains unconfirmed.
+- [ ] [x] Created `library-booking-borrowing-system` in the verified Kyla Hobby (`kyla13`) scope, connected only `klyex/Library-Booking-Borrowing-System`, and confirmed Next.js, root `./`, and production branch `main`. No deploy has run yet.
 - [ ] Add production values through the hosting secret settings only: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL`. Never commit `.env.local` or copy any secret to a `NEXT_PUBLIC_` variable.
 - [ ] Add `SUPABASE_SECRET_KEY` server-side only if the staff account-management flow is enabled. Confirm its scope and restrict use to the server-side Auth Admin operation; do not use it for browser database access.
 - [ ] For chatbot requests, add `GEMINI_API_KEY` server-side only and retain `GEMINI_FREE_TIER_CONFIRMED=yes` only while the exact provider project is confirmed Free tier with billing disabled. Verify model availability and quota at deployment time; do not enable billing.
 - [ ] Set the production Supabase Auth site URL and exact allowed callback/redirect URLs for the production domain. Preserve email confirmation. Real student confirmation and password recovery need an approved email-delivery approach; email invitation delivery is already deferred.
 - [ ] Confirm the intended Supabase project, run/review versioned migrations and explicit API grants, check RLS on all applicable tables, and use only synthetic demo data. Do not treat prototype provisional policy values as official.
-- [ ] Run `npm ci`, `npm run lint`, `npx tsc --noEmit`, relevant automated/browser tests, and `npm run build` against the production configuration without printing secrets. Check Vercel build output and preview routes.
+- [x] On integrated `main`, `npm run lint`, `npx tsc --noEmit`, sequential database/Auth/catalog/reservation/borrowing/administrator/assistant regression suites, responsive/accessibility browser checks, `npm run build`, and `git diff --check` passed. Catalog and assistant browser tests first failed with cross-origin/origin mismatch because their defaults use `127.0.0.1` while the dev server used `localhost`; both passed when rerun at `localhost:3000`. Production Vercel build/output and routes remain pending.
 - [ ] Verify the deployed app's three role boundaries, Auth redirects/email behavior, server-only secret use, chatbot safe fallback, and synthetic demonstration path before sharing the URL. No production URL or deployment test currently exists.
+
+PR #10 was merged into `dev` as `79dcddf`; `dev` was fast-forwarded to `main`, and both remote branches are synchronized at that commit. A local student-role browser check displayed all three Phase 13 synthetic catalog samples. The Vercel project is created and `GEMINI_FREE_TIER_CONFIRMED=yes` is set for Production. Supabase URL/publishable/secret and Gemini secret values are not yet imported; Supabase Auth URLs have not changed.
 
 Optional email reminders, downloadable reports and personalized recommendations remain deferred. No paid service, SMTP, Vercel deployment, pilot measurement, official policy, respondent feedback or teammate review is claimed.
 

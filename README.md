@@ -4,6 +4,10 @@ IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. The
 
 The approved proposal describes a web system where students search and reserve books and view loans, librarians manage copies and transactions, and administrators manage roles, policies, and reports. A Generative AI chatbot will answer questions from librarian-approved information. Proposed stack: Next.js, Supabase, Vercel, Git/GitHub, and a Generative AI API.
 
+## Deployment status
+
+Phase 13 is in progress. `dev` and `main` are synchronized at the Phase 12 integration commit, the personal Vercel project has been created in the verified Kyla Hobby scope for the exact repository, but no deployment URL exists yet. Production credential import is waiting for a manual file-picker action because the built-in browser does not expose the local file chooser. Use only the Kyla Hobby scope and this repository. Do not use real student data or present synthetic demonstration data as official library data. See [deployment readiness](docs/TEST_CASES.md) and [Phase 13 progress](docs/PROGRESS.md).
+
 Start with [system requirements](docs/SYSTEM_REQUIREMENTS.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md), and [pending decisions](docs/DECISION_LOG.md). [Workflow](docs/SYSTEM_WORKFLOW.md), [database design](docs/DATABASE_SCHEMA.md), [test cases](docs/TEST_CASES.md), [progress](docs/PROGRESS.md), and [AI development log](docs/AI_DEVELOPMENT_LOG.md) support future work. The [feasibility assessment](docs/FEASIBILITY_ASSESSMENT.md) explains risks and schedule uncertainty.
 
 ## Local setup

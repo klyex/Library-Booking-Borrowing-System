@@ -230,3 +230,28 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Security and limitations | Used synthetic accounts/records only. No additional live Gemini request, deployment, SMTP change, billing, real policy, real student data or pilot was performed. A non-secret scan confirmed `.env.local` is ignored/untracked, reference/staging files are untracked, and no configured credential values or credential-pattern matches occur in changed files. No teammate review, respondent feedback or pilot measure is claimed. |
 | Human review | Pending user review. No teammate approval or instructor/library approval is claimed. |
 | GitHub record | Commit `d078663` is pushed to `feature/testing-integration`. [PR #10](https://github.com/klyex/Library-Booking-Borrowing-System/pull/10) is open into `dev`; GitHub shows no reviews. No teammate review/approval or merge is claimed. |
+
+## Record 17 — Phase 13 deployment preparation (manual dashboard setup pending)
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 13 Deployment. |
+| Tool | Codex (GPT-6), PowerShell/Node.js/npm, Git/GitHub remote, Playwright/headless Chrome, available Windows computer-use interface. |
+| Actual prompt excerpt | “Review and merge PR #10 into dev”; “verify the integrated application and safely merge dev into main”; “configure the dedicated Vercel project using the existing library-specific Supabase and Gemini credentials”; “verify the live application”; “do not fabricate teammate reviews, official library policies, or pilot evaluation results.” |
+| Purpose | Integrate the approved submission-ready branch, verify all existing modules, prepare synthetic demonstration catalog data and deploy through only the approved personal Vercel project. |
+| Response evaluation | PR #10 was reviewed and merged. All selected isolated/hosted, browser, responsive/accessibility, lint, TypeScript, production build and Git checks passed after rerunning origin-sensitive browser tests against `localhost`. A student browser confirmed the synthetic catalog samples. No production deployment result is claimed: the Incognito page was readable but input actions failed and no Vercel CLI was installed. |
+| Changes before use | Fast-forwarded `dev` into `main`; both remote branches point to `79dcddf`. Added three clearly labeled synthetic demo titles/copies through authenticated Librarian access and RLS in the existing development Supabase project. Updated README, progress, plan, test checklist and decision record with the actual incomplete deployment state. |
+| Security and limitations | Local secret-value scan passed; `.env.local`, reference files and staging directory are untracked/ignored. No test passwords were sent to Vercel. No Supabase Auth URL, Vercel environment variable, project setting, domain, or billing changed. Ordinary student email confirmation/recovery and actual pilot remain limited as previously documented. |
+| Human review | No teammate, instructor, or library review is claimed. Manual Vercel and Supabase dashboard actions are pending because the available Incognito controls could not be operated. |
+| GitHub record | PR #10 is shown as merged in GitHub. `origin/dev` and `origin/main` both resolve to `79dcddf`; no force push or branch deletion occurred. |
+
+## Record 18 — Phase 13 Vercel project and credential-import handoff
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 13 Deployment. |
+| Actual prompt excerpt | “Verify that the active Vercel scope is kyla13 under the Hobby plan”; “Configure the required production environment variables directly from the ignored .env.local file without exposing credentials”; “Deploy the latest main branch.” |
+| Purpose | Resume the approved deployment using the authenticated built-in browser and only the personal project. |
+| Actual changes | Verified `kyla13`/Hobby and exact repository configuration; created `library-booking-borrowing-system`; set Production `GEMINI_FREE_TIER_CONFIRMED=yes`; prepared ignored `.env.phase13-upload` containing only the four approved Supabase/Gemini values, excluding test credentials. |
+| Verification and limitation | Vercel project creation was confirmed in the dashboard. The browser automation could not open Vercel's Import `.env` file chooser, so the four values have not been saved and no deployment has started. No Supabase Auth URL, live URL, or live verification is claimed. The exact temporary file must be removed after manual import. |
+| Safety | No environment value was displayed, printed or committed. No paid service, billing, unrelated account or project was changed. |
