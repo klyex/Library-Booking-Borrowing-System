@@ -172,6 +172,65 @@ Do not fill this template until the four-week pilot schedule, library permission
 
 These are prototype test results only. No actual library policy, account eligibility rule, human review, pilot result, or user satisfaction outcome is established.
 
+## Phase 12 integration, traceability and deployment readiness (2026-11-29)
+
+### Requirements traceability
+
+| Requirement | Implementation/evidence | Status or limitation |
+|---|---|---|
+| Specific objective 1: reduce reservation lookup/request time by at least 50% during a four-week pilot | Catalog and reservation workflows passed browser tests; blank timed-task template above is available. | **Pending evaluation.** No baseline, participant timing or pilot result exists. |
+| Specific objective 2: record 100% of pilot borrowing/return transactions by proposal Week 10 | Hosted transaction tests and the student → librarian → student → administrator synthetic workflow verified the loan, return, history and report record. Blank independent audit template above. | **Pending pilot.** Synthetic test coverage does not measure pilot completeness. |
+| Specific objective 3: at least 85% successful student/librarian task completion | Functional tests cover documented workflows. | **Pending evaluation.** No participant task sample or success rate exists. |
+| Additional success metric: at least 80% positive student/librarian satisfaction | No user survey was performed. | **Pending evaluation; separate from the three objectives.** |
+| Student, librarian and administrator roles; catalog, reservations, loans/returns, history, users/roles, policies, basic reports | Hosted database/access tests, role-specific browser suites and Phase 12 three-role transaction journey passed with synthetic records. | Prototype functionality verified; real library rules, accounts and data remain unapproved. |
+| Policy-limited Generative AI assistant | Guard/core tests and mocked browser UI passed. One earlier live Gemini request passed with an in-memory synthetic policy fixture. Product route found no official policy and safely falls back. | Live provider transport was verified; official-policy answers cannot be verified until official approved content exists. Mocked UI is not live API evidence. |
+| Academic technical requirements: authentication, relational data/FKs, RLS/access control, CRUD, responsive UI, feedback, Git history and README | Database/security suites, CRUD workflows, responsive browser tests, repository history and this README. | Prototype checks passed. A live GitHub-connected deployment is still required and has not been performed. |
+| Final submission package | AI log contains 16 actual development records covering scaffolding, frontend, database/backend, debugging/refactoring and later phases; README and project docs exist. | Live URL, pre-recorded presentation and Official Project Scope Submission remain to be completed; instructor requirements/access must be confirmed. |
+
+The proposal contains **three original specific objectives** above and **one additional user-satisfaction success metric**. The objectives and targets have not changed. The four-week pilot remains schedule-dependent: the remaining academic calendar, library permission, proposal Week 10 versus course Week 17, and participant/data-handling approval must be confirmed before planning or reporting a pilot.
+
+### Final-project grading rubric status
+
+| Rubric area | Weight | Current evidence/status |
+|---|---:|---|
+| Overall functionality and requirements | 20% | Prototype modules integrated and regression workflows passed; official rules and pilot evaluation remain pending. |
+| Next.js application development | 15% | App Router role pages, server actions and responsive UI; lint, TypeScript and production build passed. |
+| Supabase integration and data management | 15% | Six-table versioned schema, RLS, grants, Auth and hosted role/transaction checks passed with synthetic data. |
+| GitHub collaboration and version control | 10% | Visible multi-branch/PR history; PR #9 merged without a recorded teammate review. Phase 12 commit `d078663` is on `feature/testing-integration`; PR #10 is open with no review recorded. |
+| Vercel deployment and configuration | 10% | **Pending.** No Vercel project, preview or live URL is configured. |
+| AI-assisted development and prompt quality | 10% | 16 actual prompt records are documented, including requested phases/tools/evaluation/changes; human review pending. |
+| Code quality, testing and debugging | 10% | Sequential tests, interface audit, lint, TypeScript and build passed; no confirmed app defect found in Phase 12. |
+| Presentation and technical demonstration | 10% | **Pending.** Record a pre-submission video from the eventual live deployment using synthetic accounts. |
+
+### Phase 12 verification evidence
+
+| Check | Actual result |
+|---|---|
+| PR #9 integration | Draft PR #9 was marked ready and merged into `dev` as `cc7734e`; GitHub showed no review, so teammate approval is not claimed. Local `dev` was fast-forwarded and `feature/testing-integration` created from the synchronized commit. |
+| Database, Auth, catalog, reservation, loan/return, administrator and assistant regression suites | Sequential hosted/isolated checks passed: `test:db`, `test:auth`, catalog/reservation/borrowing/administrator access and browser suites, and `test:assistant:core` plus mocked assistant browser tests. Concurrent reservation and pickup tests used separate authenticated clients. Synthetic fixtures were cleaned up except the previously documented retired synthetic policy fixture. |
+| Email delivery limitation | A Phase 12 retest made one synthetic student registration request and one recovery request to reserved `@example.test` addresses. Both returned Supabase `email_address_invalid`; neither produced a usable session or delivered a message. Earlier Phase 5 evidence recorded `over_email_send_rate_limit` for a recovery attempt. These results confirm this test domain cannot demonstrate delivery; they do not establish delivery to real student mailboxes. Global confirmation stayed enabled and no SMTP was configured. |
+| Three-role end-to-end workflow | Headless Chrome completed student reservation, librarian approval and borrowing, student due-date/overdue/history views, librarian return, then administrator filtering the same returned synthetic transaction in reports. The exact test records were removed after the test. |
+| Public/role UI and accessibility scan | Headless Chrome checked 18 role pages plus home/login/registration at 1365×900 and 390×844. One main landmark and h1, labeled inputs, named visible actions/links, no horizontal overflow, and desktop keyboard focus indicators passed. Existing browser suites also checked mobile forms and workflow feedback. This is a focused project audit, not a formal WCAG conformance certification. |
+| Static/build checks | `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. The build generated all role and public routes. The three-role browser test harness initially lacked an administrator account mapping; the harness was corrected and the full workflow passed. No confirmed application defect was found in this pass. |
+| Secret/reference checks | `.env.local` is ignored and not tracked; `references/` and the Phase 1 staging directory have no tracked files; the final scan found no configured credential values or credential-pattern matches in changed files. No secret is recorded in test output or this evidence. |
+| Gemini | No additional live API call was made in Phase 12 to conserve the confirmed Free-tier quota. The Phase 11 live request is documented separately. Mocked chatbot tests passed. |
+
+**Safe classroom demonstration for registration:** use the already-created, pre-confirmed synthetic accounts in ignored `.env.local`, and do not display their passwords. Demonstrate role access and the protected administrator-managed synthetic librarian flow. If the registration screen must be shown, show its validation state without claiming that an email was sent. Do not turn off email confirmation or weaken RLS. Testing real mailbox delivery requires an approved email provider/configuration and remains deferred.
+
+### Deployment readiness checklist — not yet deployed
+
+- [ ] Obtain Phase 13 approval and confirm the intended Vercel account/team, plan, project ownership, and whether the instructor/grader needs repository access. The current GitHub repository is private; grader access has not been confirmed.
+- [ ] Connect the existing GitHub repository to the intended Vercel project. Verify preview and production branches; no Vercel project/configuration exists as Phase 12 evidence.
+- [ ] Add production values through the hosting secret settings only: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL`. Never commit `.env.local` or copy any secret to a `NEXT_PUBLIC_` variable.
+- [ ] Add `SUPABASE_SECRET_KEY` server-side only if the staff account-management flow is enabled. Confirm its scope and restrict use to the server-side Auth Admin operation; do not use it for browser database access.
+- [ ] For chatbot requests, add `GEMINI_API_KEY` server-side only and retain `GEMINI_FREE_TIER_CONFIRMED=yes` only while the exact provider project is confirmed Free tier with billing disabled. Verify model availability and quota at deployment time; do not enable billing.
+- [ ] Set the production Supabase Auth site URL and exact allowed callback/redirect URLs for the production domain. Preserve email confirmation. Real student confirmation and password recovery need an approved email-delivery approach; email invitation delivery is already deferred.
+- [ ] Confirm the intended Supabase project, run/review versioned migrations and explicit API grants, check RLS on all applicable tables, and use only synthetic demo data. Do not treat prototype provisional policy values as official.
+- [ ] Run `npm ci`, `npm run lint`, `npx tsc --noEmit`, relevant automated/browser tests, and `npm run build` against the production configuration without printing secrets. Check Vercel build output and preview routes.
+- [ ] Verify the deployed app's three role boundaries, Auth redirects/email behavior, server-only secret use, chatbot safe fallback, and synthetic demonstration path before sharing the URL. No production URL or deployment test currently exists.
+
+Optional email reminders, downloadable reports and personalized recommendations remain deferred. No paid service, SMTP, Vercel deployment, pilot measurement, official policy, respondent feedback or teammate review is claimed.
+
 ## Phase 11 Generative AI assistant checks (2026-11-29)
 
 | Check | Result | Evidence |
