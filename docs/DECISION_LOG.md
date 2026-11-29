@@ -195,5 +195,5 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 ## Decision 27 — Documentation branch preview status
 
 - **Date:** 2026-11-29.
-- **Observed:** GitHub integration automatically created Vercel Preview deployments for documentation-only commits `33a4332` and `feb7123`; the authorized project dashboard showed both Ready. The Production deployment remained on `main` commit `081f879`.
+- **Observed:** GitHub integration automatically created Vercel Preview deployments for documentation-only commits `33a4332`, `feb7123`, and `7b15eb3`; the authorized project dashboard showed all three Ready. The Production deployment remained on `main` commit `081f879`.
 - **Scope:** No separate deployment was initiated. No application files, production environment, database, credentials, billing, or other services were changed. Any additional Preview created by a later documentation push is an automatic GitHub integration action.
