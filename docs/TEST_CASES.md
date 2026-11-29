@@ -196,7 +196,7 @@ The proposal contains **three original specific objectives** above and **one add
 | Overall functionality and requirements | 20% | Prototype modules integrated and regression workflows passed; official rules and pilot evaluation remain pending. |
 | Next.js application development | 15% | App Router role pages, server actions and responsive UI; lint, TypeScript and production build passed. |
 | Supabase integration and data management | 15% | Six-table versioned schema, RLS, grants, Auth and hosted role/transaction checks passed with synthetic data. |
-| GitHub collaboration and version control | 10% | Visible multi-branch/PR history; PR #9 merged without a recorded teammate review. Phase 12 change is still on its feature branch until its PR is prepared. |
+| GitHub collaboration and version control | 10% | Visible multi-branch/PR history; PR #9 merged without a recorded teammate review. Phase 12 commit `d078663` is on `feature/testing-integration`; PR #10 is open with no review recorded. |
 | Vercel deployment and configuration | 10% | **Pending.** No Vercel project, preview or live URL is configured. |
 | AI-assisted development and prompt quality | 10% | 16 actual prompt records are documented, including requested phases/tools/evaluation/changes; human review pending. |
 | Code quality, testing and debugging | 10% | Sequential tests, interface audit, lint, TypeScript and build passed; no confirmed app defect found in Phase 12. |
