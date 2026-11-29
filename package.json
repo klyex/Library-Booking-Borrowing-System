@@ -17,9 +17,13 @@
     "test:borrowings:access": "node scripts/test-borrowing-access.mjs",
     "test:borrowings:browser": "node scripts/test-borrowing-browser.mjs",
     "test:administrator:access": "node scripts/test-administrator-access.mjs",
-    "test:administrator:browser": "node scripts/test-administrator-browser.mjs"
+    "test:administrator:browser": "node scripts/test-administrator-browser.mjs",
+    "test:assistant:core": "node --test scripts/test-assistant-core.mjs",
+    "test:assistant:browser": "node scripts/test-assistant-browser.mjs",
+    "test:assistant:live": "node scripts/test-assistant-live.mjs"
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "next": "16.4.6",
