@@ -18,16 +18,21 @@ export async function getAuthenticatedProfile() {
 
   const { data: profile, error: profileError } = await supabase
     .from("users")
-    .select("id, role, display_name")
+    .select("id, role, display_name, account_status")
     .eq("id", user.id)
     .maybeSingle();
 
   if (profileError || !profile) return null;
   if (!["student", "librarian", "administrator"].includes(profile.role)) return null;
 
+  if (profile.account_status === "suspended") {
+    redirect("/account-suspended");
+  }
+  if (profile.account_status !== "active") return null;
+
   return {
     user,
-    profile: { ...profile, role: profile.role as AppRole },
+    profile: { ...profile, role: profile.role as AppRole, account_status: "active" as const },
   };
 }
 

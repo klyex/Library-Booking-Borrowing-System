@@ -119,8 +119,12 @@ try {
       has_column_privilege('authenticated', 'public.book_copies', 'status', 'update') as can_update_copy_status,
       has_column_privilege('authenticated', 'public.users', 'display_name', 'update') as can_update_name,
       has_column_privilege('authenticated', 'public.users', 'role', 'update') as can_update_role,
+      has_column_privilege('authenticated', 'public.users', 'account_status', 'update') as can_update_account_status,
+      has_column_privilege('authenticated', 'public.library_policies', 'classification', 'update') as can_update_policy_classification,
       has_function_privilege('anon', 'public.request_book_reservation(uuid)', 'execute') as anon_can_reserve,
-      has_function_privilege('authenticated', 'public.request_book_reservation(uuid)', 'execute') as student_can_call_reserve
+      has_function_privilege('authenticated', 'public.request_book_reservation(uuid)', 'execute') as student_can_call_reserve,
+      has_function_privilege('anon', 'public.admin_set_user_status(uuid, text)', 'execute') as anon_can_manage_status,
+      has_function_privilege('authenticated', 'public.admin_set_user_status(uuid, text)', 'execute') as auth_can_manage_status
   `);
   assert.equal(grants.rows[0].anon_can_read_books, false);
   assert.equal(grants.rows[0].can_insert_books, true);
@@ -130,8 +134,12 @@ try {
   assert.equal(grants.rows[0].can_update_copy_status, false);
   assert.equal(grants.rows[0].can_update_name, true);
   assert.equal(grants.rows[0].can_update_role, false);
+  assert.equal(grants.rows[0].can_update_account_status, false);
+  assert.equal(grants.rows[0].can_update_policy_classification, false);
   assert.equal(grants.rows[0].anon_can_reserve, false);
   assert.equal(grants.rows[0].student_can_call_reserve, true);
+  assert.equal(grants.rows[0].anon_can_manage_status, false);
+  assert.equal(grants.rows[0].auth_can_manage_status, true);
   pass("explicit grants deny anonymous access and block direct role changes");
 
   for (const [name, userId] of Object.entries(fixtureIds)) {
@@ -325,14 +333,18 @@ try {
 
   const policyResult = await asRole("authenticated", fixtureIds.librarian, () =>
     db.query(
-      "insert into public.library_policies (title, content, version) values ($1, $2, 1) returning id, status, created_by",
+      "insert into public.library_policies (title, content, version) values ($1, $2, 1) returning id, status, classification, created_by",
       ["SYNTHETIC TEST ONLY", "This is a test fixture, not an official library policy."],
     ),
     true,
   );
   const policyId = policyResult.rows[0].id;
   assert.equal(policyResult.rows[0].status, "draft");
+  assert.equal(policyResult.rows[0].classification, "provisional");
   assert.equal(policyResult.rows[0].created_by, fixtureIds.librarian);
+  await asRole("authenticated", fixtureIds.administrator, () =>
+    db.query("update public.library_policies set content = $1 where id = $2", ["Edited synthetic draft; not a library policy.", policyId]), true,
+  );
   const hiddenDraft = await asRole("authenticated", fixtureIds.studentA, () =>
     db.query("select id from public.library_policies"),
   );
@@ -345,16 +357,49 @@ try {
     db.query("select status, content from public.library_policies where id = $1", [policyId]),
   );
   assert.equal(visibleApproved.rows[0].status, "approved");
-  assert.match(visibleApproved.rows[0].content, /not an official library policy/);
-  await asRole("authenticated", fixtureIds.librarian, () =>
-    db.query("update public.library_policies set content = $1 where id = $2", ["Changed synthetic text.", policyId]),
+  assert.match(visibleApproved.rows[0].content, /Edited synthetic draft/);
+  const policyClassification = await db.query("select classification from public.library_policies where id = $1", [policyId]);
+  assert.equal(policyClassification.rows[0].classification, "provisional");
+  await expectErrorAs("authenticated", fixtureIds.studentA, () =>
+    db.query("select public.set_library_policy_classification($1, 'official')", [policyId]),
+  "42501");
+  await expectErrorAs("authenticated", fixtureIds.librarian, () =>
+    db.query("select public.set_library_policy_classification($1, 'official')", [policyId]),
+  "42501");
+  await asRole("authenticated", fixtureIds.administrator, () =>
+    db.query("select public.set_library_policy_classification($1, 'official')", [policyId]),
     true,
   );
-  const hiddenChangedPolicy = await asRole("authenticated", fixtureIds.studentA, () =>
+  await expectErrorAs("authenticated", fixtureIds.librarian, () =>
+    db.query("update public.library_policies set content = $1 where id = $2", ["Changed synthetic text.", policyId]),
+  "23514");
+  await expectErrorAs("authenticated", fixtureIds.administrator, () =>
+    db.query("update public.library_policies set content = $1 where id = $2", ["Changed synthetic text.", policyId]),
+  "23514");
+  const preservedPolicy = await db.query("select status, classification, content from public.library_policies where id = $1", [policyId]);
+  assert.deepEqual(preservedPolicy.rows[0], { status: "approved", classification: "official", content: "Edited synthetic draft; not a library policy." });
+  const approvedPolicyVisibility = await asRole("authenticated", fixtureIds.studentA, () =>
     db.query("select id from public.library_policies"),
   );
-  assert.equal(hiddenChangedPolicy.rows.length, 0);
-  pass("students see only approved policy text; edits revoke approval until republished");
+  assert.equal(approvedPolicyVisibility.rows.length, 1);
+  pass("policy versions default to provisional; only administrators can mark approved text official and approved text cannot be edited in place");
+
+  await asRole("authenticated", fixtureIds.administrator, () =>
+    db.query("select public.admin_set_user_status($1, 'suspended')", [fixtureIds.studentA]), true,
+  );
+  const suspendedOwnProfile = await asRole("authenticated", fixtureIds.studentA, () => db.query("select id from public.users"));
+  const suspendedBooks = await asRole("authenticated", fixtureIds.studentA, () => db.query("select id from public.books"));
+  const suspendedLoans = await asRole("authenticated", fixtureIds.studentA, () => db.query("select id from public.borrowings"));
+  assert.equal(suspendedOwnProfile.rows.length, 1);
+  assert.equal(suspendedBooks.rows.length, 0);
+  assert.equal(suspendedLoans.rows.length, 0);
+  await expectErrorAs("authenticated", fixtureIds.studentA, () =>
+    db.query("select public.admin_set_user_status($1, 'active')", [fixtureIds.studentA]), "42501",
+  );
+  await asRole("authenticated", fixtureIds.administrator, () =>
+    db.query("select public.admin_set_user_status($1, 'active')", [fixtureIds.studentA]), true,
+  );
+  pass("suspension blocks protected database reads while preserving own profile and history; self-reactivation is denied");
 
   const historyCount = await db.query("select count(*)::int as count from public.borrowings where id = $1", [borrowingId]);
   assert.equal(historyCount.rows[0].count, 1);

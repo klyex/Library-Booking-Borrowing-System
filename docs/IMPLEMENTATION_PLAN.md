@@ -1,6 +1,6 @@
 # Implementation plan
 
-Planning only. Application implementation begins only after the user's approval. The proposal remains authoritative for scope and the final guidelines for academic requirements. Use synthetic data throughout development. Dates are pending confirmation of the course calendar; the original four-week pilot remains schedule dependent.
+This plan guides implementation after explicit approval of each phase. Work is complete through Phase 10 only; Phase 11 and later remain unapproved until the user authorizes them. The proposal remains authoritative for scope and the final guidelines for academic requirements. Use synthetic data throughout development. Dates are pending confirmation of the course calendar; the original four-week pilot remains schedule dependent.
 
 ## Development phases
 
