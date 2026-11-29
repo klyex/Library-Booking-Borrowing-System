@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { GoogleGenAI } from "@google/genai";
+import {
+  SYSTEM_USAGE_INSTRUCTION,
+  SYSTEM_USAGE_MODEL,
+  buildSystemUsageInput,
+  matchSystemUsageQuestion,
+  validateSystemUsageAnswer,
+} from "../src/lib/assistant/system-usage.mjs";
 
 if (existsSync(".env.local")) {
   for (const line of readFileSync(".env.local", "utf8").split(/\r?\n/)) {
@@ -18,21 +25,23 @@ if (!key || process.env.GEMINI_FREE_TIER_CONFIRMED !== "yes") {
   process.stderr.write("NOT RUN: Add a project-approved Gemini key and confirm its project is on the Free tier with billing disabled.\n");
   process.exitCode = 2;
 } else {
-  const fixture = "SYNTHETIC TEST FIXTURE ONLY (not an official library policy): In this fictional test, the imaginary book pickup point is called Blue Table.";
+  const question = "How do I search for a book by its author?";
+  const usage = matchSystemUsageQuestion(question);
+  assert.ok(usage, "The live system-use question must match a verified application FAQ.");
   const client = new GoogleGenAI({ apiKey: key });
   try {
     const interaction = await client.interactions.create({
-      model: "gemini-3.5-flash-lite",
-      system_instruction: "This is a live integration test using synthetic text only, not a library policy. Answer only from the clearly labeled fixture. State that the answer is a test fixture. Do not add any real library rule.",
-      input: `Synthetic fixture:\n${fixture}\n\nQuestion: What is the fictional pickup point called?`,
+      model: SYSTEM_USAGE_MODEL,
+      system_instruction: SYSTEM_USAGE_INSTRUCTION,
+      input: buildSystemUsageInput(question, usage),
       store: false,
       automatic_continuation: false,
-      generation_config: { max_output_tokens: 80, temperature: 0 },
+      generation_config: { max_output_tokens: 120, temperature: 0.1 },
     }, { timeout_ms: 20_000, retries: { strategy: "none" } });
     const answer = typeof interaction.output_text === "string" ? interaction.output_text : "";
-    assert.match(answer, /Blue Table/i, "Live response should use the synthetic fixture fact.");
-    assert.match(answer, /test|synthetic|fictional/i, "Live response must identify the answer as a test fixture.");
-    process.stdout.write("PASS live Gemini request used only an in-memory synthetic fixture; response was grounded and labeled as test-only. Response text withheld.\n");
+    const safeAnswer = validateSystemUsageAnswer(answer, usage);
+    assert.ok(safeAnswer, "Live response must stay within verified system-use guidance and include the actual page name.");
+    process.stdout.write(`PASS live Gemini request used ${SYSTEM_USAGE_MODEL} and synthetic-free verified system-use content; a grounded answer passed the safety gate. Generated text withheld.\n`);
   } catch (error) {
     const status = Number(error?.status ?? error?.statusCode ?? error?.code);
     process.stderr.write(`FAIL live Gemini request; safe provider status: ${Number.isFinite(status) ? status : "unavailable"}. No key or response text was printed.\n`);
