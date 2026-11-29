@@ -1,6 +1,6 @@
 # Implementation plan
 
-This plan guides implementation after explicit approval of each phase. Phases 1–13 are complete for the prototype. Phase 13 deployed and verified the integrated application in the authorized personal Vercel Hobby project. Phase 14 remains gated by explicit approval. The proposal remains authoritative for scope and the final guidelines for academic requirements. Use synthetic data throughout development. Dates are pending confirmation of the course calendar; the original four-week pilot remains schedule dependent.
+Phases 1–13 are complete for the demonstration prototype. Phase 14 evaluation preparation and Phase 15 academic-deliverables preparation have user approval and are documented complete; actual instructor approval, pilot/UAT, recording, and final course submission remain pending. The submitted proposal remains authoritative for scope and the final guidelines for academic requirements. Use synthetic data throughout development. Dates are pending confirmation of the course calendar; the original four-week pilot remains official unless the instructor approves a change.
 
 ## Development phases
 

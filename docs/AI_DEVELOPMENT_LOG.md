@@ -1,6 +1,18 @@
 # AI assisted development log
 
-Record at least six **actual** prompts throughout the build. Coverage must include scaffolding, frontend, backend/database, and debugging/refactoring. Use ChatGPT and at least one of Codex or Claude Code. Do not reconstruct or invent prompts after the fact.
+Record at least six **actual** prompts throughout the build. Coverage must include scaffolding, frontend, backend/database, and debugging/refactoring. The provided final-project guide asks for ChatGPT plus at least one of Codex or Claude Code. Existing records below identify Codex; they do not establish ChatGPT use. The team must add an actual ChatGPT record only if that interaction occurred, or complete and document a genuine ChatGPT task. Do not reconstruct or invent prompts after the fact.
+
+## Record 20 — Evaluation preparation documents
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 14 Evaluation Preparation. |
+| Tool | Codex (GPT-6). |
+| Actual prompt excerpt | “Prepare a separate proposed revision document” with original/proposed objectives and procedures, justification, expected metrics; “Prepare evaluation instruments” and “blank data collection templates and appropriate calculation formulas”; “Organize existing automated, browser, database, security, integration, and deployment testing evidence separately from human-user evaluation.” |
+| Purpose | Prepare reviewable, blank evaluation materials while preserving the official proposal until instructor approval. |
+| Response evaluation | Human review pending. The draft was checked against the submitted proposal's three specific objectives, separate satisfaction target, and the final guide's evaluation-independent submission requirements. No measurement or user evidence was generated. |
+| Changes before use | Kept all original target percentages and labeled timeframe changes as proposals pending approval; made formulas conditional on valid actual observations; left all collection fields blank. |
+| Verification and evidence | Compared the created documents against exact proposal text and the final-project guidelines. `git diff --check` passed after removing one trailing space. See the Phase 14 progress record and the two blank evaluation documents. |
 
 ## Record 1 — Project scaffolding
 
@@ -250,10 +262,12 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Field | Record |
 |---|---|
 | Date and phase | 2026-11-29; Phase 13 Deployment. |
+| Tool | Codex (GPT-6), PowerShell, Git, and the authorized built-in browser. |
 | Actual prompt excerpt | “Verify that the active Vercel scope is kyla13 under the Hobby plan”; “Configure the required production environment variables directly from the ignored .env.local file without exposing credentials”; “Deploy the latest main branch.” |
 | Purpose | Resume the approved deployment using the authenticated built-in browser and only the personal project. |
-| Actual changes | Verified `kyla13`/Hobby and exact repository configuration; created `library-booking-borrowing-system`; set Production `GEMINI_FREE_TIER_CONFIRMED=yes`; prepared ignored `.env.phase13-upload` containing only the four approved Supabase/Gemini values, excluding test credentials. |
-| Verification and limitation | Vercel project creation was confirmed in the dashboard. The browser automation could not open Vercel's Import `.env` file chooser, so the four values have not been saved and no deployment has started. No Supabase Auth URL, live URL, or live verification is claimed. The exact temporary file must be removed after manual import. |
+| Response evaluation | Partially correct at this point: the project was created, but browser automation could not operate the import file chooser. The user then manually completed the import, and the later Record 19 documents the actual deployment. |
+| Changes before use | Used only the approved `kyla13` project and exact repository. Prepared a filtered temporary environment file that excluded synthetic test-account credentials; no secret value was displayed or committed. |
+| Verification and evidence | Dashboard showed the project and production variable names; the attempted file-picker operation was blocked. The user later confirmed import, and production evidence is in Record 19 and `PROGRESS.md`. |
 | Safety | No environment value was displayed, printed or committed. No paid service, billing, unrelated account or project was changed. |
 
 ## Record 19 — Phase 13 production deployment and verification
@@ -261,10 +275,24 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Field | Record |
 |---|---|
 | Date and phase | 2026-11-29; Phase 13 Deployment. |
+| Tool | Codex (GPT-6), PowerShell/Node.js, Git/GitHub, Vercel and Supabase dashboards, and browser testing tools. |
 | Actual prompt excerpt | “Deploy the latest main branch”; “Configure the necessary Supabase Auth URLs”; “Complete production verification and demonstration preparation”; “Do not enable paid billing, expose credentials, or upload test-account environment variables.” |
 | Purpose | Complete the approved Hobby deployment using only the project repository, existing synthetic Supabase/Gemini configuration and the authorized project scope. |
-| Changes | Imported the exact repository into the `kyla13` Hobby project, added production environment values from the filtered local environment file without exposing them, set the stable production `NEXT_PUBLIC_SITE_URL`, and configured the exact Supabase Site URL/redirects. Deployed main commit `7538c96` to `https://library-booking-borrowing-system.vercel.app`. Added three clearly labeled synthetic demo catalog records/copies in the existing development project. |
-| Verification | Vercel status was Ready. Live production Auth/session/logout, catalog, reservation, borrowing/return, admin and assistant fallback browser suites passed sequentially; all test-owned transaction/catalog rows were cleaned. Production homepage and nine JS assets were scanned against protected local values with no matches. Integrated lint, TypeScript, build, regression and responsive/accessibility suites passed. |
-| Evaluation and limitations | The production assistant returned the safe fallback because no approved official policy exists; no production live Gemini call was made. The Phase 11 synthetic live-provider check remains separate. Student verification/recovery email delivery, SMTP, official policies, pilot results, satisfaction responses, instructor repo access and teammate review remain unverified/deferred. |
+| Response evaluation | The user accepted Phase 13 as complete for the deployed demonstration prototype. Production checks passed as recorded below; limitations remain explicit. |
+| Changes before use | Used only the authorized repository, personal Hobby project, existing Supabase project and synthetic demo data. Excluded test-account passwords from Vercel. No paid service or unrelated project was used. |
+| Verification and evidence | Vercel status was Ready. Live production Auth/session/logout, catalog, reservation, borrowing/return, admin and assistant fallback browser suites passed sequentially; test-owned records were cleaned. Production homepage and nine JS assets were scanned against protected local values with no matches. Integrated lint, TypeScript, build, regression and responsive/accessibility suites passed. |
+| Limitations | Production assistant returned the safe fallback because no approved official policy exists; no production live Gemini call was made. The Phase 11 synthetic live-provider check is separate. Email delivery, SMTP, official policies, pilot results, satisfaction responses and human reviews remain unverified/deferred. |
 | Human review | No teammate, instructor or library review is claimed. The user performed the requested Vercel file-picker import; credentials were not shared in chat. |
 | GitHub record | PR #10 merged into `dev` as `79dcddf`; `dev` promoted to `main`. Deployment documentation commit `7538c96` is pushed to `main`; no force push or branch deletion occurred. |
+
+## Record 21 — Phase 15 academic deliverable preparation
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 15 Academic Deliverables. |
+| Tool | Codex (GPT-6), PowerShell, and the authorized browser used to review the final-project guide. |
+| Actual prompt excerpt | “Prepare a concise final technical report”; “Prepare a complete prerecorded presentation script using simple English”; “Prepare a step-by-step demonstration guide for all three roles”; “Prepare a checklist based strictly on the actual final project guidelines.” |
+| Purpose | Prepare reviewable final documentation from the actual proposal, course guide, and recorded implementation evidence without changing app behavior or inventing research results. |
+| Response evaluation | Human review pending. The submission guide's visible requirements were mapped to checklist rows. The guide specifies the order of presentation content but no video duration. The proposal names two proponents while describing a three-member team; roster confirmation remains pending. The current AI log records Codex use but no ChatGPT interaction. |
+| Changes before use | Preserved the original proposal and all three objectives/targets; kept the Phase 14 pilot replacement separate and pending; used only documented system evidence and left recording/submission tasks incomplete. |
+| Verification and evidence | Documentation links, requirement statuses, and evidence references were reviewed. The credential-pattern scan found no credential-like values in changed documents; `.env.local` is ignored and reference files remain untracked. `git diff --check` passed. No application tests or external configuration were changed. |

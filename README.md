@@ -1,77 +1,102 @@
 # Library Book Reservation and Borrowing Management System
 
-IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. The prototype includes Supabase authentication and server-checked roles, responsive student/librarian/administrator dashboards, the catalog/inventory, reservations, borrowing/returns, administrator user/policy/report workflows, and a student AI assistant limited to approved official policy text. Phase 12 integration and responsive/accessibility checks are recorded in [test cases and deployment readiness](docs/TEST_CASES.md). Reservation and transaction rules remain provisional prototype assumptions, not official library policies. Approved reservations do not expire automatically. Email invitations remain deferred until an approved email service is configured.
+A web application for students to search and reserve books and view their borrowing records, and for library staff to manage inventory and transactions. The student AI assistant is limited to librarian-approved library information. This deployed version is a demonstration prototype using synthetic catalog records; it is not ready for real student records or operation under official library rules.
 
-The approved proposal describes a web system where students search and reserve books and view loans, librarians manage copies and transactions, and administrators manage roles, policies, and reports. A Generative AI chatbot will answer questions from librarian-approved information. Proposed stack: Next.js, Supabase, Vercel, Git/GitHub, and a Generative AI API.
+## Project objectives
 
-## Deployment status
+The submitted proposal has one general objective and **three specific objectives**:
 
-Phase 13 production deployment is available at [library-booking-borrowing-system.vercel.app](https://library-booking-borrowing-system.vercel.app). It uses the Vercel Hobby project in the `kyla13` scope and the existing `library-booking-development` Supabase project. The database contains synthetic demonstration catalog records only; it is not ready for real library or student records. Supabase email confirmation/recovery delivery remains unavailable without approved SMTP. No official library policies or pilot results are claimed. See [deployment readiness](docs/TEST_CASES.md) and [Phase 13 progress](docs/PROGRESS.md).
+1. Reduce the average time to check availability and submit a reservation by at least **50%** against the observed manual process during a **four-week pilot**.
+2. Digitally record **100%** of borrowing and return transactions processed through the pilot system by the end of **Week 10**.
+3. Achieve at least **85%** successful task completion among participating students and librarians during the four-week pilot.
 
-Start with [system requirements](docs/SYSTEM_REQUIREMENTS.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md), and [pending decisions](docs/DECISION_LOG.md). [Workflow](docs/SYSTEM_WORKFLOW.md), [database design](docs/DATABASE_SCHEMA.md), [test cases](docs/TEST_CASES.md), [progress](docs/PROGRESS.md), and [AI development log](docs/AI_DEVELOPMENT_LOG.md) support future work. The [feasibility assessment](docs/FEASIBILITY_ASSESSMENT.md) explains risks and schedule uncertainty.
+The proposal also defines a separate success metric of at least **80% positive user-satisfaction feedback**. None of these outcomes has been measured. The team's proposed replacement of the four-week pilot with short-term functional testing and UAT is pending instructor approval. See [the separate proposal draft](docs/PROPOSED_EVALUATION_REVISION.md) and [blank evaluation forms](docs/EVALUATION_INSTRUMENTS.md).
+
+## Users and features
+
+- **Student:** self-registration, book search and filters, book details and copy availability, reservations and status, active borrowings, due dates, borrowing history, and the library AI assistant.
+- **Librarian:** book and physical-copy inventory, reservation review, pickup/borrowing records, returns, and overdue records.
+- **Administrator:** user and role management, secure librarian-account creation, library-policy version management, and basic database-backed reports.
+
+Email reminders, downloadable reports, and personalized recommendations are optional and deferred. Reservation expiry is not automatic. Staff enter due dates; reservation and borrowing rules in the prototype are provisional technical decisions, not official library policies.
+
+## Team information
+
+The submitted proposal describes a three-member team with these roles: Project Lead and System Analyst; Full-Stack Developer; UI/UX Designer and Quality Assurance Tester. Its title page lists two proponents while the team section describes three members. Confirm the complete roster and role assignments before submission. Names from the reference document are not republished here, and no role-to-person assignment is inferred.
+
+## Technology and architecture
+
+- Next.js App Router, TypeScript, Tailwind CSS, ESLint
+- Supabase PostgreSQL, Auth, and Row Level Security
+- Vercel deployment
+- Git and GitHub
+- Generative AI API; the prototype uses Gemini through a server-only route, subject to Free-tier limits
+
+Users access the Next.js application in a web browser. Next.js server operations authenticate requests and use the signed-in user's Supabase session; PostgreSQL constraints, protected functions, grants, and RLS enforce data access. The AI route sends only bounded library questions and eligible approved policy excerpts to Gemini. It sends no student profile, identifier, credential, or borrowing/reservation history. Since no officially approved policy content is available, the deployed assistant uses a safe staff-referral fallback. See [database design](docs/DATABASE_SCHEMA.md) and [system workflow](docs/SYSTEM_WORKFLOW.md).
+
+## Database structure
+
+The six application tables are `users`, `books`, `book_copies`, `reservations`, `borrowings`, and `library_policies`. Supabase Auth identities are separate. Profiles link to Auth users; copies link to titles; reservations and loans link students to copies; loans can reference reservations and staff; policy versions record their creator/approver. Foreign keys and protected operations preserve transaction history. See [database schema and security](docs/DATABASE_SCHEMA.md).
 
 ## Local setup
 
-Requires Node.js 20.9 or newer and npm. From the project root:
+Requires Node.js 20.9 or newer and npm. From the repository root:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Before using the app, create `.env.local` from `.env.example` and replace the Supabase URL and **publishable** key with values from the existing `library-booking-development` project. The template contains placeholders only, and `.env.local` is ignored by Git. Keep these values out of chat and source files.
+Create `.env.local` from `.env.example` first. On Windows PowerShell, run `Copy-Item .env.example .env.local`; on macOS/Linux, run `cp .env.example .env.local`.
 
-On Windows PowerShell, create the local file with:
+Replace placeholder values in the ignored `.env.local` file using the existing project configuration. Never paste values into Git, source, screenshots, logs, or chat.
 
-```powershell
-Copy-Item .env.example .env.local
-```
+| Variable | Use |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (browser-visible) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key (browser-visible) |
+| `NEXT_PUBLIC_SITE_URL` | Local or deployed application base URL |
+| `SUPABASE_SECRET_KEY` | Server-only Auth Admin operations; never expose to browser |
+| `GEMINI_API_KEY` | Optional server-only AI provider key |
+| `GEMINI_FREE_TIER_CONFIRMED` | Set to `yes` only after confirming the provider project is Free tier and billing is off |
 
-`NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000` for local confirmation links. Set the matching URL in Supabase Auth's allowed redirect URLs when email confirmation is enabled. Administrator-managed librarian creation, password-flag updates, and the retained email invitation action require a Supabase **Secret key** in `SUPABASE_SECRET_KEY` in `.env.local`. The AI assistant uses the optional server-only `GEMINI_API_KEY` and requires `GEMINI_FREE_TIER_CONFIRMED=yes` after confirming the provider project is on Free tier with billing disabled. The team confirmed the dedicated `library-booking-ai` project is on Free tier with no paid billing. Official Gemini pricing lists standard text input and output for `gemini-3.5-flash-lite` as free; one live synthetic-fixture request passed. This confirms the configured key can make a request now, not future quota or availability. Do not enable billing. Never use a `NEXT_PUBLIC_` prefix, paste keys into source, logs or chat, or commit them. Free-tier requests may be used to improve Google's products, so the server sends only a bounded general question and short approved policy text, never account identifiers, credentials, profiles, or transaction records. No official library policy is currently supplied, so the product safely refers students to library staff rather than answering from synthetic data.
+`PHASE5_*` environment names in `.env.example` support disposable synthetic tests only. Do not add their passwords to deployment settings. Use the existing synthetic accounts through the secure team-held local environment.
 
-Open http://localhost:3000. To check the project:
+## Verification summary
+
+Recorded software evidence is in [test cases and deployment readiness](docs/TEST_CASES.md) and [progress](docs/PROGRESS.md). The documented checks include isolated database/RLS tests, hosted role and transaction checks, browser workflows for all three roles, responsive/accessibility checks, lint, TypeScript, production build, and production deployment verification. Phase 13 reported hosted suites passing with synthetic accounts: catalog (12 checks), reservations (5), borrowing/return (8), administrator (9), and assistant (8); a 15-group isolated database suite also passed. These are software checks, not human UAT.
+
+The assistant has mock/browser checks and one separate successful live Gemini request using only a synthetic demonstration-policy fixture. No live model call was made for production verification. The production assistant returned its safe fallback because approved official policies are absent. No human UAT, pilot, baseline, satisfaction result, or instructor approval is claimed.
+
+Run standard checks locally:
 
 ```bash
 npm run lint
 npx tsc --noEmit
 npm run test:db
-npm run test:auth
-npm run test:auth-email-limits
-npm run test:catalog:access
-npm run test:catalog:browser
-npm run test:reservations:access
-npm run test:reservations:browser
-npm run test:borrowings:access
-npm run test:borrowings:browser
-npm run test:administrator:access
-npm run test:administrator:browser
-npm run test:assistant:core
-npm run test:assistant:browser
-npm run test:interface:accessibility
-npm run test:assistant:live
 npm run build
 ```
 
-Administrator browser checks use `PHASE10_TEST_BASE_URL` when the local app is not on port 3000. They require the local server and existing synthetic accounts in ignored `.env.local`. They verify admin-only account/policy workflows, report filters, dashboard totals, role denial and mobile layout; they use synthetic data only. `npm run test:administrator:access` checks hosted role, suspension, last-active-admin and policy boundaries. A clearly labeled synthetic policy test record is retained in retired status.
+The complete synthetic hosted/browser suite and required environment are documented in `docs/TEST_CASES.md`. Some browser suites require the local app and role-specific synthetic credentials in ignored `.env.local`. Avoid unnecessary live Gemini requests because they consume free-tier quota.
 
-`npm run test:auth` is a hosted check for the three approved disposable `@example.test` accounts. Their passwords are kept only in ignored `.env.local`; the script never prints credentials or tokens. `npm run test:auth-email-limits` makes one synthetic sign-up request and one password-recovery request. It requires `RUN_SYNTHETIC_EMAIL_LIMIT_TESTS=yes`, may create an unconfirmed synthetic user if Auth accepts the address, and prints only error codes and non-secret outcomes.
+The course guide asks teams to use ChatGPT plus Codex or Claude Code. The current prompt log documents Codex interactions but contains no verified ChatGPT prompt record. The team must add genuine ChatGPT evidence if it exists, or complete and document an actual ChatGPT task before claiming that part of the requirement is met.
 
-`npm run test:assistant:core` runs isolated guard/filter/rate-limit tests. `npm run test:assistant:browser` requires the local app and synthetic accounts; it checks route access and uses a clearly labeled mocked answer for the visual chat workflow. `npm run test:interface:accessibility` requires the local app and synthetic accounts; it checks public and role pages at desktop/mobile widths, labels, navigation names, landmarks, horizontal overflow and keyboard focus indicators. `npm run test:assistant:live` makes one real Gemini API request using only a short in-memory synthetic fixture. It was run successfully with the team's confirmed Free-tier key; do not rerun unnecessarily because live requests use quota. The script withholds response text and never uses real library or student data. Free-tier content may be used to improve Google's products.
+## Links
 
-`npm run test:catalog:access` verifies hosted catalog and inventory permissions using the synthetic accounts. It creates and deletes only clearly labeled synthetic test rows. `npm run test:catalog:browser` walks through the catalog and inventory interface in headless Google Chrome; start `npm run dev` first and set `PHASE7_TEST_BASE_URL` if the app uses a different local port. The browser test uses the same synthetic accounts, removes its own temporary records, and never prints credentials. Do not run either test against real library data.
+- GitHub repository: [klyex/Library-Booking-Borrowing-System](https://github.com/klyex/Library-Booking-Borrowing-System) (private; instructor access must be granted by the repository owner).
+- Live demonstration: [library-booking-borrowing-system.vercel.app](https://library-booking-borrowing-system.vercel.app).
 
-The proposal requires secure registration and login, administrator role management, and librarian/administrator management functions; it does **not** require email-based staff invitations. Students self-register with the student role. Only a verified administrator can create a librarian account through the server-only Supabase Auth Admin API. The generated temporary password is shown once to that administrator, and the librarian must prove it and replace it before protected pages open. This prototype confirms only that administrator-created Auth account; it does not turn off global email confirmation. The real-library identity check and private credential handoff still need library approval.
+## Known limitations
 
-The existing project's default Supabase email service remains enabled with global email confirmation on and custom SMTP off. Supabase documents that the default service sends only to organization team addresses and currently allows two Auth emails per hour project-wide while confirmation is on ([hosted email-flow limits](https://supabase.com/docs/guides/auth/testing-auth-flows), [password email requirements](https://supabase.com/docs/guides/auth/passwords)). Those limits apply to student registration confirmations and password-recovery messages too. In hosted synthetic checks, the `.example.test` registration attempt returned `email_address_invalid`; password recovery returned `over_email_send_rate_limit`. No email delivery was verified, and no recovery screen is implemented yet. A real non-team mailbox cannot receive student confirmation or recovery mail until the team configures an approved provider. No SMTP service was configured. See the actual evidence in [TEST_CASES](docs/TEST_CASES.md) and [PROGRESS](docs/PROGRESS.md).
+- The Supabase project and records are for development/demo use and contain synthetic data only.
+- No officially approved library policies are loaded; the AI assistant safely refers users to staff.
+- Default Supabase email service did not demonstrate student confirmation or password-recovery delivery to external addresses. SMTP remains deferred; use only the existing synthetic accounts for the demonstration.
+- Reservation expiry is not automatic; library procedures, participant permission, and account eligibility are not confirmed.
+- The four-week pilot and original evaluation targets remain official until instructor approval. No baseline, UAT, pilot transactions, or user-satisfaction data has been collected.
+- Downloadable reports and other proposal-identified optional features remain deferred.
 
-Protected pages check the authenticated user, active account status and `public.users` role on the server, while the database continues enforcing RLS and protected role changes. The profile trigger ignores client-supplied roles. Development uses synthetic data. The six-table schema and additive permission/transaction migrations are versioned in `supabase/migrations/`; isolated database checks run with `npm run test:db`. Staff enter loan deadlines; no official borrowing duration, renewal, fine or payment rule is assumed. Administrators can manage user roles/status and versioned policy records, and view database-backed reports. Only explicitly library-approved policy content may be marked official; chatbot answers require both approved status and official classification. No official policy content is supplied yet, so the assistant returns a safe fallback until approved content and an authorized provider key exist. The test suite separates mocked interface tests from a live provider test.
+## Project documentation
 
-## Verification commands
+Start with [system requirements](docs/SYSTEM_REQUIREMENTS.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md), [workflow](docs/SYSTEM_WORKFLOW.md), [database schema](docs/DATABASE_SCHEMA.md), [test cases](docs/TEST_CASES.md), [progress](docs/PROGRESS.md), [decisions](docs/DECISION_LOG.md), [AI-assisted development log](docs/AI_DEVELOPMENT_LOG.md), and [feasibility assessment](docs/FEASIBILITY_ASSESSMENT.md). Academic submission drafts and the presentation/demo guides are under [`submission/`](submission/).
 
-Run database, authentication, catalog, reservation, borrowing and administrator checks with the commands above. Browser walkthroughs require the local development server and existing synthetic accounts in `.env.local`. If port 3000 is busy, use another port and set the matching `PHASE7_TEST_BASE_URL`, `PHASE8_TEST_BASE_URL`, `PHASE9_TEST_BASE_URL`, or `PHASE10_TEST_BASE_URL` before running its browser command. Test scripts use only synthetic records; administrator policy fixtures are retained retired. Never print or commit environment credentials.
-
-## Team Git workflow
-
-The local repository has `main` for stable work and `dev` for integration, both connected to the confirmed private GitHub repository. Use `feature/<short-task>` branches for individual tasks. Open a pull request from each feature branch to `dev`, request a teammate review, and merge tested changes. Promote reviewed, integrated work from `dev` to `main` when it is ready. Keep commits small and describe their actual changes.
-
-The repository slug is `Library-Booking-Borrowing-System`. The `references/` folder is excluded because the submitted proposal contains student names. Do not upload those source documents unless the team has reviewed them and approved their inclusion.
+The submitted proposal and course reference documents contain personal/reference information and remain excluded from Git. Preserve the original files; do not upload them to the repository.
