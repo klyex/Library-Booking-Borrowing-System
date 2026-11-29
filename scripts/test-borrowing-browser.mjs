@@ -19,6 +19,7 @@ const cleanupKey = process.env.SUPABASE_SECRET_KEY;
 const accounts = {
   student: [process.env.PHASE5_STUDENT_EMAIL, process.env.PHASE5_STUDENT_PASSWORD],
   librarian: [process.env.PHASE5_LIBRARIAN_EMAIL, process.env.PHASE5_LIBRARIAN_PASSWORD],
+  administrator: [process.env.PHASE5_ADMIN_EMAIL, process.env.PHASE5_ADMIN_PASSWORD],
 };
 assert.ok(url && key && cleanupKey && Object.values(accounts).flat().every(Boolean), "Configure existing synthetic accounts and server-only cleanup key in ignored .env.local.");
 assert.ok(Object.values(accounts).every(([email]) => email.endsWith("@example.test")), "Only reserved synthetic accounts may be used.");
@@ -191,6 +192,15 @@ try {
   const historySize = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, inner: window.innerWidth }));
   assert.ok(historySize.width <= historySize.inner, "Student return history overflows mobile viewport.");
   pass("student sees the completed return in own history at mobile width");
+
+  await page.setViewportSize({ width: 1365, height: 900 });
+  await login("administrator");
+  await page.goto(`${base}/administrator/reports?status=returned&q=${encodeURIComponent(title)}`);
+  await page.getByRole("heading", { name: "System reports" }).waitFor();
+  const adminReportRow = page.getByRole("row").filter({ hasText: title }).first();
+  await adminReportRow.waitFor();
+  await adminReportRow.getByText("Returned", { exact: true }).waitFor();
+  pass("administrator can verify the same synthetic borrowing/return record in the filtered report");
 } finally {
   if (!created.borrowingIds.length && created.copyIds.length) {
     const { data } = await cleanupClient.from("borrowings").select("id").in("copy_id", created.copyIds);

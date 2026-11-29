@@ -1,6 +1,6 @@
 # Library Book Reservation and Borrowing Management System
 
-IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. Phases 5–10 add Supabase authentication and server-checked roles, responsive dashboards, the live catalog/inventory, reservations, borrowing/returns, and administrator user, policy-version and report workflows. Phase 11 adds a student-facing AI assistant route that can answer only from approved, official policy text. Reservation and transaction rules remain provisional prototype assumptions, not official library policies. Approved reservations do not expire automatically. Email invitations remain deferred until an approved email service is configured.
+IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. The prototype includes Supabase authentication and server-checked roles, responsive student/librarian/administrator dashboards, the catalog/inventory, reservations, borrowing/returns, administrator user/policy/report workflows, and a student AI assistant limited to approved official policy text. Phase 12 integration and responsive/accessibility checks are recorded in [test cases and deployment readiness](docs/TEST_CASES.md). Reservation and transaction rules remain provisional prototype assumptions, not official library policies. Approved reservations do not expire automatically. Email invitations remain deferred until an approved email service is configured.
 
 The approved proposal describes a web system where students search and reserve books and view loans, librarians manage copies and transactions, and administrators manage roles, policies, and reports. A Generative AI chatbot will answer questions from librarian-approved information. Proposed stack: Next.js, Supabase, Vercel, Git/GitHub, and a Generative AI API.
 
@@ -43,6 +43,7 @@ npm run test:administrator:access
 npm run test:administrator:browser
 npm run test:assistant:core
 npm run test:assistant:browser
+npm run test:interface:accessibility
 npm run test:assistant:live
 npm run build
 ```
@@ -51,7 +52,7 @@ Administrator browser checks use `PHASE10_TEST_BASE_URL` when the local app is n
 
 `npm run test:auth` is a hosted check for the three approved disposable `@example.test` accounts. Their passwords are kept only in ignored `.env.local`; the script never prints credentials or tokens. `npm run test:auth-email-limits` makes one synthetic sign-up request and one password-recovery request. It requires `RUN_SYNTHETIC_EMAIL_LIMIT_TESTS=yes`, may create an unconfirmed synthetic user if Auth accepts the address, and prints only error codes and non-secret outcomes.
 
-`npm run test:assistant:core` runs isolated guard/filter/rate-limit tests. `npm run test:assistant:browser` requires the local app and synthetic accounts; it checks route access and uses a clearly labeled mocked answer for the visual chat workflow. `npm run test:assistant:live` makes one real Gemini API request using only a short in-memory synthetic fixture. It was run successfully with the team's confirmed Free-tier key. The script withholds response text and never uses real library or student data. Free-tier content may be used to improve Google's products.
+`npm run test:assistant:core` runs isolated guard/filter/rate-limit tests. `npm run test:assistant:browser` requires the local app and synthetic accounts; it checks route access and uses a clearly labeled mocked answer for the visual chat workflow. `npm run test:interface:accessibility` requires the local app and synthetic accounts; it checks public and role pages at desktop/mobile widths, labels, navigation names, landmarks, horizontal overflow and keyboard focus indicators. `npm run test:assistant:live` makes one real Gemini API request using only a short in-memory synthetic fixture. It was run successfully with the team's confirmed Free-tier key; do not rerun unnecessarily because live requests use quota. The script withholds response text and never uses real library or student data. Free-tier content may be used to improve Google's products.
 
 `npm run test:catalog:access` verifies hosted catalog and inventory permissions using the synthetic accounts. It creates and deletes only clearly labeled synthetic test rows. `npm run test:catalog:browser` walks through the catalog and inventory interface in headless Google Chrome; start `npm run dev` first and set `PHASE7_TEST_BASE_URL` if the app uses a different local port. The browser test uses the same synthetic accounts, removes its own temporary records, and never prints credentials. Do not run either test against real library data.
 
