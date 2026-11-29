@@ -191,3 +191,9 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Remote status:** The branch was pushed to the confirmed private repository and tracks `origin/docs/final-submission-evidence`. Local and remote branch tips matched at `33a4332` before the follow-up progress update. `main` remains at `081f879`; no Phase 15 PR, teammate review, or integration merge has occurred yet.
 - **Checks:** The finalized 13-file set contains Markdown documentation only. `git diff --check`, local Markdown link validation, key-pattern checks, and comparison against configured secret values passed. `.env.local` is ignored/untracked; reference and staging files remain excluded. No application, database, service setting, or deployment operation was changed.
 - **Next gate:** Integrate the documentation branch through the repository's review workflow. No direct push to `main` or force push was performed.
+
+## Decision 27 — Documentation branch preview status
+
+- **Date:** 2026-11-29.
+- **Observed:** GitHub integration automatically created Vercel Preview deployments for documentation-only commits `33a4332` and `feb7123`; the authorized project dashboard showed both Ready. The Production deployment remained on `main` commit `081f879`.
+- **Scope:** No separate deployment was initiated. No application files, production environment, database, credentials, billing, or other services were changed. Any additional Preview created by a later documentation push is an automatic GitHub integration action.

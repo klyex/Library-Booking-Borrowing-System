@@ -177,6 +177,7 @@ The user reported personally testing the deployed application as an actual user.
 - The merge includes README, requirements/plan/evaluation/decision/progress/test/AI logs, and the final technical report, presentation script, instructor demo guide, scope draft, and submission checklist. It changes Markdown only.
 - Pushed `docs/final-submission-evidence` to the confirmed private GitHub repository; merge commit `33a4332` preserves both histories. This progress/decision/AI-log synchronization is a follow-up documentation-only update on that branch. `main` remains at `081f879`; Phase 15 is not yet integrated into `main`. No PR, teammate review, or merge approval is claimed here.
 - `git diff --check` and local Markdown link-target checks passed. The staged set contained 13 Markdown files only. Secret-pattern and comparison scans found no credentials; `.env.local` is ignored and untracked, and references/staging files are untracked. Application, database, production settings, and deployment were not modified.
+- GitHub integration automatically created Vercel Preview deployments for documentation commits `33a4332` and `feb7123`; both were shown **Ready** in the authorized personal project. Production remained at commit `081f879`; no production deployment was triggered and no separate deployment was started.
 
 ## Phase 11 evidence (2026-11-29)
 
