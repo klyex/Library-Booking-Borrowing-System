@@ -1,8 +1,9 @@
 import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
-import { evaluateQuestion, createRateLimiter, mapProviderError } from "@/lib/assistant/core.mjs";
-import { generatePolicyAnswer } from "@/lib/assistant/gemini";
+import { ASSISTANT_FALLBACK, ASSISTANT_SCOPE_MESSAGE, evaluateQuestion, createRateLimiter, mapProviderError } from "@/lib/assistant/core.mjs";
+import { answerWithSystemUsageFaq, isLibraryPolicyQuestion, SYSTEM_USAGE_SCOPE_MESSAGE } from "@/lib/assistant/system-usage.mjs";
+import { generatePolicyAnswer, generateSystemUsageAnswer } from "@/lib/assistant/gemini";
 
 const allowRequest = createRateLimiter({ limit: 8, windowMs: 60_000 });
 const JSON_HEADERS = { "Cache-Control": "no-store", "Content-Type": "application/json; charset=utf-8" };
@@ -41,6 +42,21 @@ export async function POST(request: Request) {
     }
     if (!allowRequest(user.id)) return json({ error: "You have reached the assistant request limit. Please wait a minute and try again." }, 429);
 
+    const initialEvaluation = evaluateQuestion(question, []);
+    if (initialEvaluation.kind === "invalid") return json({ error: "Enter a question between 3 and 600 characters." }, 400);
+    if (["private", "injection", "restricted"].includes(initialEvaluation.kind)) {
+      return json({ answer: ASSISTANT_SCOPE_MESSAGE, references: [], sourceType: "scope" });
+    }
+
+    if (initialEvaluation.kind === "usage") {
+      const response = await answerWithSystemUsageFaq(question, initialEvaluation.usage, generateSystemUsageAnswer);
+      return json({ ...response, references: [] });
+    }
+
+    if (!isLibraryPolicyQuestion(question)) {
+      return json({ answer: SYSTEM_USAGE_SCOPE_MESSAGE, references: [], sourceType: "scope" });
+    }
+
     const { data: policies, error: policyError } = await supabase.from("library_policies")
       .select("title,content,version,status,classification")
       .eq("status", "approved").eq("classification", "official")
@@ -50,10 +66,10 @@ export async function POST(request: Request) {
     const evaluation = evaluateQuestion(question, policies ?? []);
     if (evaluation.kind === "invalid") return json({ error: "Enter a question between 3 and 600 characters." }, 400);
     if (["private", "injection", "restricted"].includes(evaluation.kind)) {
-      return json({ answer: "I can answer general library questions using officially approved policy information. I cannot look up private account details or perform library transactions. Please use the relevant dashboard page or contact library staff.", references: [] });
+      return json({ answer: ASSISTANT_SCOPE_MESSAGE, references: [], sourceType: "scope" });
     }
     if (evaluation.kind !== "answer" || evaluation.sources.length === 0) {
-      return json({ answer: "I couldn't find an officially approved library policy that answers that. Please contact library staff for current guidance.", references: [] });
+      return json({ answer: ASSISTANT_FALLBACK, references: [], sourceType: "official_policy_fallback" });
     }
     if (!process.env.GEMINI_API_KEY || process.env.GEMINI_FREE_TIER_CONFIRMED !== "yes") {
       return json({ error: "The AI assistant is not configured for approved free-tier use yet. Please contact the project team or library staff." }, 503);
@@ -61,7 +77,7 @@ export async function POST(request: Request) {
 
     const answer = await generatePolicyAnswer(question, evaluation.sources);
     if (!answer || answer.length > 2500) return json({ answer: "I couldn't prepare a reliable answer from the approved policy excerpts. Please contact library staff for current guidance.", references: [] });
-    return json({ answer, references: evaluation.sources.map(({ title, version }) => ({ title, version })) });
+    return json({ answer, references: evaluation.sources.map(({ title, version }) => ({ title, version })), sourceType: "official_policy_ai" });
   } catch (error) {
     const kind = mapProviderError(error);
     if (kind === "quota") return json({ error: "The AI assistant has reached its current provider limit. Please try again later or contact library staff." }, 429);

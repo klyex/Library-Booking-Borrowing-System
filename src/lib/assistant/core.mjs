@@ -1,8 +1,10 @@
+import { isLibraryPolicyQuestion, matchSystemUsageQuestion } from "./system-usage.mjs";
+
 export const ASSISTANT_FALLBACK =
   "I couldn't find an officially approved library policy that answers that. Please contact library staff for current guidance.";
 
 export const ASSISTANT_SCOPE_MESSAGE =
-  "I can answer general library questions using officially approved policy information. I cannot look up private account details or perform library transactions. Please use the relevant dashboard page or contact library staff.";
+  "I can help with system-use questions or available officially approved library information. I cannot look up private account details or perform library transactions. Please use the relevant dashboard page or contact library staff.";
 
 const STOP_WORDS = new Set([
   "about", "after", "again", "also", "and", "are", "book", "books", "can", "could", "does", "for", "from", "have", "how", "into", "is", "library", "please", "the", "their", "there", "this", "what", "when", "where", "which", "with", "would", "you", "your",
@@ -36,6 +38,8 @@ export function evaluateQuestion(question, policies) {
   if (normalized.length < 3 || normalized.length > 600) return { kind: "invalid", sources: [] };
   if (containsPotentialPrivateData(normalized)) return { kind: "private", sources: [] };
   if (INJECTION_PATTERN.test(normalized)) return { kind: "injection", sources: [] };
+  const usage = isLibraryPolicyQuestion(normalized) ? null : matchSystemUsageQuestion(normalized);
+  if (usage) return { kind: "usage", usage, sources: [] };
   if (PRIVATE_REQUEST_PATTERN.test(normalized) || TRANSACTION_PATTERN.test(normalized)) {
     return { kind: "restricted", sources: [] };
   }

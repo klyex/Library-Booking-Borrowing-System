@@ -9,6 +9,13 @@ import {
   evaluateQuestion,
   mapProviderError,
 } from "../src/lib/assistant/core.mjs";
+import {
+  answerWithSystemUsageFaq,
+  buildSystemUsageInput,
+  isLibraryPolicyQuestion,
+  matchSystemUsageQuestion,
+  validateSystemUsageAnswer,
+} from "../src/lib/assistant/system-usage.mjs";
 
 const approved = [
   { title: "Loan period", content: "Students may borrow a book for 14 days.", version: 1, status: "approved", classification: "official" },
@@ -83,4 +90,49 @@ test("maps quota failures without revealing provider error content", () => {
   assert.equal(mapProviderError({ status: 429, message: "private provider detail" }), "quota");
   assert.equal(mapProviderError({ code: "RESOURCE_EXHAUSTED", message: "private provider detail" }), "quota");
   assert.equal(mapProviderError(new Error("private provider detail")), "unavailable");
+});
+
+test("matches the seven implemented system-use workflows without treating them as policies", () => {
+  const cases = [
+    ["How do I search for a book by author?", "catalog-search"],
+    ["How do I reserve a book?", "make-reservation"],
+    ["How do I cancel a reservation?", "cancel-reservation"],
+    ["How do I borrow a book?", "borrow-book"],
+    ["How do I return a book?", "return-book"],
+    ["Where can I find my due date?", "view-due-date"],
+    ["How do I view my borrowing history?", "view-borrowing-history"],
+  ];
+  for (const [question, id] of cases) {
+    assert.equal(evaluateQuestion(question, []).kind, "usage", question);
+    assert.equal(matchSystemUsageQuestion(question).id, id, question);
+  }
+  assert.equal(matchSystemUsageQuestion("Tell me a joke."), null);
+  assert.equal(isLibraryPolicyQuestion("How many days can I borrow a book?"), true);
+  assert.equal(evaluateQuestion("How many days can I borrow a book?", []).kind, "unsupported");
+  assert.deepEqual(evaluateQuestion("How many days can I borrow a book?", []).sources, []);
+});
+
+test("system-use context is labeled non-policy and contains no account data", () => {
+  const usage = matchSystemUsageQuestion("How do I search for a book?");
+  const input = buildSystemUsageInput("How do I search for a book?", usage);
+  assert.match(input, /not an official library policy/i);
+  assert.match(input, /Book catalog/);
+  assert.doesNotMatch(input, /student@example\.test|student id|password/i);
+});
+
+test("Gemini output must stay within the verified FAQ or the static FAQ is used", async () => {
+  const usage = matchSystemUsageQuestion("How do I search for a book?");
+  const valid = await answerWithSystemUsageFaq("How do I search for a book?", usage, async () => "Open Book catalog and select Search.");
+  assert.equal(valid.sourceType, "system_usage_ai");
+  assert.match(valid.answer, /Book catalog/);
+
+  const fabricated = "Open Book catalog. You can borrow it for 14 days and pay a late fine.";
+  assert.equal(validateSystemUsageAnswer(fabricated, usage), "");
+  const unsafe = await answerWithSystemUsageFaq("How do I search for a book?", usage, async () => fabricated);
+  assert.equal(unsafe.sourceType, "system_usage_faq");
+  assert.equal(unsafe.answer, usage.answer);
+
+  const unavailable = await answerWithSystemUsageFaq("How do I search for a book?", usage, async () => { throw new Error("provider unavailable"); });
+  assert.equal(unavailable.sourceType, "system_usage_faq");
+  assert.equal(unavailable.answer, usage.answer);
 });
