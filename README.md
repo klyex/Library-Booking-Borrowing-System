@@ -4,6 +4,10 @@ IT415 project using Next.js App Router, TypeScript, Tailwind CSS and ESLint. The
 
 The approved proposal describes a web system where students search and reserve books and view loans, librarians manage copies and transactions, and administrators manage roles, policies, and reports. A Generative AI chatbot will answer questions from librarian-approved information. Proposed stack: Next.js, Supabase, Vercel, Git/GitHub, and a Generative AI API.
 
+## Deployment status
+
+Phase 13 production deployment is available at [library-booking-borrowing-system.vercel.app](https://library-booking-borrowing-system.vercel.app). It uses the Vercel Hobby project in the `kyla13` scope and the existing `library-booking-development` Supabase project. The database contains synthetic demonstration catalog records only; it is not ready for real library or student records. Supabase email confirmation/recovery delivery remains unavailable without approved SMTP. No official library policies or pilot results are claimed. See [deployment readiness](docs/TEST_CASES.md) and [Phase 13 progress](docs/PROGRESS.md).
+
 Start with [system requirements](docs/SYSTEM_REQUIREMENTS.md), [implementation plan](docs/IMPLEMENTATION_PLAN.md), and [pending decisions](docs/DECISION_LOG.md). [Workflow](docs/SYSTEM_WORKFLOW.md), [database design](docs/DATABASE_SCHEMA.md), [test cases](docs/TEST_CASES.md), [progress](docs/PROGRESS.md), and [AI development log](docs/AI_DEVELOPMENT_LOG.md) support future work. The [feasibility assessment](docs/FEASIBILITY_ASSESSMENT.md) explains risks and schedule uncertainty.
 
 ## Local setup

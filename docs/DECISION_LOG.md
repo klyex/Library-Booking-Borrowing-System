@@ -128,3 +128,29 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - The Phase 12 signup and recovery checks to reserved synthetic `.example.test` addresses returned `email_address_invalid`. Earlier Phase 5 recovery checking returned `over_email_send_rate_limit`. No delivery to a real mailbox has been demonstrated. Keep confirmation and RLS intact. Classroom demonstration uses pre-confirmed synthetic accounts with credentials kept private; SMTP remains deferred.
 - Phase 12 added a repeatable desktop/mobile route and keyboard focus audit, plus requirements/deployment checklists in `TEST_CASES.md`. The original three objectives and separate satisfaction metric remain unchanged and unmeasured. The four-week pilot depends on schedule reconciliation and library/instructor approval. Phase 13 deployment has not been authorized or attempted.
 - Sequential regression/browser results, lint, TypeScript, production build and a secret/reference exclusion scan are recorded for this phase. Commit `d078663` is pushed on `feature/testing-integration`; [PR #10](https://github.com/klyex/Library-Booking-Borrowing-System/pull/10) is open into `dev`. GitHub shows no reviews. No teammate review/approval or merge, pilot, satisfaction outcome, official policy, live deployment or paid service is claimed.
+
+## Decision 17 — Phase 13 approval and production branch promotion
+
+- **Date:** 2026-11-29.
+- **Decision:** User approved Phase 13 deployment. PR #10 was integrated into `dev`; after integrated checks passed, `dev` was fast-forwarded to `main` and pushed. Both branches are synchronized at `79dcddf`.
+- **Verified target:** The open Vercel Incognito setup page showed the authorized personal Kyla Hobby scope, the exact Library-Booking-Borrowing-System GitHub repository, project name, Next.js framework, root `./`, and `main` production branch. No Vercel project was created and no deploy button was clicked because UI input was unavailable.
+- **Pending:** Manual Vercel project/environment setup and Supabase Auth Site URL/redirect configuration. Use only synthetic credentials/data; never upload the `PHASE5_*` test passwords. Do not use the unrelated Chrome Vercel session.
+- **Data:** Three `SYNTHETIC DEMO` books and copies were added through the authenticated Librarian RLS workflow in `library-booking-development`; they are not library-approved catalog or policy data.
+- **Security:** `.env.local` remains ignored/untracked; tracked files contain no values from configured Supabase/Gemini keys or synthetic passwords. No paid services, billing, SMTP, or unrelated accounts were changed.
+
+## Decision 18 — Manual import required for production secrets
+
+- **Date:** 2026-11-29.
+- **Verified:** The signed-in built-in browser is scoped to `kyla13`; Vercel shows the Hobby plan. Created only the project `library-booking-borrowing-system` for the authorized repository, `main`, Next.js and root `./`.
+- **Configuration:** `GEMINI_FREE_TIER_CONFIRMED=yes` is saved in Production. Vercel's `.env` import button did not expose a local file chooser in the browser tool. The ignored `.env.phase13-upload` file was prepared from `.env.local` with only Supabase URL, publishable key, server-only secret key and Gemini key. No test-account variables are included.
+- **Pending:** User must choose `.env.phase13-upload` using the Vercel Import `.env` control and save the four values to Production. Then deploy `main`, set production `NEXT_PUBLIC_SITE_URL` to the assigned URL, configure exact Supabase Auth URLs, and run live checks. Delete only the exact temporary upload file after confirming the import.
+- **Guardrails:** No secret value was displayed or committed. No DNSC/FacultyWise/Firebase resource, unrelated repository, domain, SMTP service or paid feature was changed.
+
+## Decision 19 — Phase 13 production deployment verified
+
+- **Date:** 2026-11-29.
+- **Deployment:** `https://library-booking-borrowing-system.vercel.app` in the personal `kyla13` Hobby scope, connected to the exact private project repository and production `main` branch. Vercel reported deployment Ready for commit `7538c96`.
+- **Production configuration:** Six required variables are set for Production; server credentials are secret-typed, and no test-account variables were uploaded. The temporary filtered env upload file was removed after verifying the configured names. No paid Vercel/Gemini service was enabled.
+- **Auth:** The existing `library-booking-development` Supabase project has the production Site URL and exact production callback, plus the exact localhost callback for development. Global email confirmation remains enabled; SMTP and real confirmation/recovery remain deferred.
+- **Evidence:** Live role login/session, catalog, reservation, borrowing/return, administrator report and assistant fallback browser tests passed with synthetic accounts. The application build, lint, TypeScript, integrated regression suites, responsive checks and secret scan passed. No live Gemini call was made during deployment verification because no official policy content exists; Phase 11 contains the separate synthetic live test.
+- **Scope/limits:** The backend remains a development project with synthetic records. No library policy, pilot, real-user feedback or student data was created. The four-week pilot and objectives remain pending schedule/approval.
