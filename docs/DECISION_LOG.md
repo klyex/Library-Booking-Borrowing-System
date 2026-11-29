@@ -183,3 +183,11 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Result:** The user reported successful checks across all three logins, catalog/inventory CRUD, reservations, borrowing/returns/due dates/history, availability updates, administrator reports, librarian account/suspension actions, policy version workflow, browser access restrictions, registration validation, and overdue empty state. The mobile responsiveness check was reported failed; reproduction details remain missing.
 - **Chatbot:** Reservation/cancellation/return received Gemini-generated system-use guidance; due-date navigation used the verified FAQ; borrowing duration received the official-policy fallback; unrelated question was refused. No official library policy was established.
 - **Status:** These manual checks are not a pilot, formal UAT, user-task-rate study, or satisfaction result. Original proposal objectives and targets remain unchanged; instructor approval for the proposed pilot replacement remains pending.
+
+## Decision 26 — Final academic documentation Git status
+
+- **Date:** 2026-11-29.
+- **Preserved history:** The five pending documentation edits were committed as `612c2e1`. The Phase 15 academic deliverables branch (commits `d734675`, `8170978`, `3955051`) and current main history were preserved in merge commit `33a4332` on `docs/final-submission-evidence`.
+- **Remote status:** The branch was pushed to the confirmed private repository and tracks `origin/docs/final-submission-evidence`. Local and remote branch tips matched at `33a4332` before the follow-up progress update. `main` remains at `081f879`; no Phase 15 PR, teammate review, or integration merge has occurred yet.
+- **Checks:** The finalized 13-file set contains Markdown documentation only. `git diff --check`, local Markdown link validation, key-pattern checks, and comparison against configured secret values passed. `.env.local` is ignored/untracked; reference and staging files remain excluded. No application, database, service setting, or deployment operation was changed.
+- **Next gate:** Integrate the documentation branch through the repository's review workflow. No direct push to `main` or force push was performed.

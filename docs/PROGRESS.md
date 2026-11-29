@@ -1,6 +1,6 @@
 # Progress
 
-As of 2026-11-29: Phases 1–15 preparation is complete for the deployed demonstration prototype and final documentation. The user manually exercised the deployed application on this date; these are user-reported manual checks, not a formal pilot or UAT study. Development and hosted tests used synthetic accounts and records. No academic objective or user-satisfaction metric has been measured. Instructor approval for replacing the original four-week pilot remains pending.
+As of 2026-11-29: Phases 1–15 preparation is complete for the deployed demonstration prototype and final documentation. Final documentation is pushed on `docs/final-submission-evidence`; integration into `main` remains pending. The user manually exercised the deployed application on this date; these are user-reported manual checks, not a formal pilot or UAT study. Development and hosted tests used synthetic accounts and records. No academic objective or user-satisfaction metric has been measured. Instructor approval for replacing the original four-week pilot remains pending.
 
 | Phase | Status | Evidence / next gate |
 |---|---|---|
@@ -18,7 +18,7 @@ As of 2026-11-29: Phases 1–15 preparation is complete for the deployed demonst
 | 12 Continuous tests/integration | Complete | Sequential regression evidence, three-role end-to-end workflow, desktop/mobile interface audit, traceability and deployment-readiness checklists recorded. See Phase 12 evidence below. |
 | 13 Deployment checks/deployment | Complete for demonstration prototype | User accepted Phase 13; production deployment is Ready at https://library-booking-borrowing-system.vercel.app under the authorized personal Hobby project. Synthetic-role and workflow checks are recorded below. |
 | 14 Evaluation preparation | Preparation complete; evaluation pending | Separate proposed revision and blank instruments are prepared. Four-week pilot remains official pending instructor approval; schedule, library permission, participants, baseline, UAT, and satisfaction results remain unconfirmed/uncollected. |
-| 15 Academic deliverables/presentation | Documentation complete; course submission pending | README, scope content draft, technical report, three-speaker script, instructor demonstration guide, checklist, and final manual/chatbot test evidence are prepared. ChatGPT evidence, official form, roster, instructor repo access, video recording, and course submission remain manual/pending. |
+| 15 Academic deliverables/presentation | Documentation prepared and pushed; main integration/course submission pending | README, scope content draft, technical report, three-speaker script, instructor demonstration guide, checklist, and final manual/chatbot test evidence are on `docs/final-submission-evidence` at `33a4332`. ChatGPT evidence, instructor review, official form, roster, instructor repo access, video recording, main integration, and course submission remain pending. |
 
 ## Phase 14 preparation evidence (2026-11-29)
 
@@ -170,6 +170,13 @@ The user reported personally testing the deployed application as an actual user.
 - Reported failed: manual mobile-responsiveness test. The exact device, browser, viewport, affected page, and visible failure were not supplied; the issue remains a known limitation and needs a recorded reproduction before any app change.
 - The user also reported six chatbot retests: reservation and cancellation guidance were Gemini-generated; due-date navigation used the verified FAQ fallback; return guidance was Gemini-generated; borrowing-duration question returned the official-policy fallback; unrelated question was appropriately refused. These are user-reported chatbot outcomes, separate from automated and earlier live Gemini checks. No answer is presented as an official library rule.
 - No objective measurement, pilot transaction sample, respondent count, UAT score, satisfaction response, or instructor approval was produced by these manual checks. The four-week pilot and original targets remain unchanged pending approval.
+
+## Final documentation and GitHub state (2026-11-29)
+
+- Finalized the five pending documentation edits in commit `612c2e1`, then merged the three-commit `docs/phase-15-academic-deliverables` history into the documentation branch with merge commit `33a4332`. The merge preserves `origin/main` history and the Phase 15 commits.
+- The merge includes README, requirements/plan/evaluation/decision/progress/test/AI logs, and the final technical report, presentation script, instructor demo guide, scope draft, and submission checklist. It changes Markdown only.
+- Pushed `docs/final-submission-evidence` to the confirmed private GitHub repository; merge commit `33a4332` preserves both histories. This progress/decision/AI-log synchronization is a follow-up documentation-only update on that branch. `main` remains at `081f879`; Phase 15 is not yet integrated into `main`. No PR, teammate review, or merge approval is claimed here.
+- `git diff --check` and local Markdown link-target checks passed. The staged set contained 13 Markdown files only. Secret-pattern and comparison scans found no credentials; `.env.local` is ignored and untracked, and references/staging files are untracked. Application, database, production settings, and deployment were not modified.
 
 ## Phase 11 evidence (2026-11-29)
 
