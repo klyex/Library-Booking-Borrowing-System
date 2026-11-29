@@ -285,3 +285,34 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Production Gemini verification | Passed for five workflow topics | Using only the synthetic Student account, live production questions about reservation, cancellation, borrowing, returns, and due dates returned `system_usage_ai` responses that included the expected page and no unsupported rule. The first return call used the fixed FAQ fallback; a later retry returned `system_usage_ai`. Generated text was withheld from logs. |
 | Production fallback and security verification | Passed | The production assistant browser suite verified the official-policy staff fallback, unrelated/prompt-injection/private-record denials, role boundary, same-origin/request-size checks, and responsive UI. Core tests separately verified the system-use FAQ fallback for simulated provider failure and unsafe output. No library policy was added. |
 | Final limitations | No teammate review, official library policy, user acceptance result, pilot measurement, or feedback is claimed. Billing, credentials, Vercel environment settings, database/RLS, SMTP and unrelated services were not changed. |
+
+## Record 21 — Evaluation preparation documents
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 14 Evaluation Preparation. |
+| Tool | Codex. |
+| Actual prompt excerpt | “Prepare a separate proposed revision document” with original/proposed objectives and procedures, justification, expected metrics; “Prepare evaluation instruments” and “blank data collection templates and appropriate calculation formulas”; “Organize existing automated, browser, database, security, integration, and deployment testing evidence separately from human-user evaluation.” |
+| Purpose and evaluation | Prepare reviewable blank evaluation material while preserving the original proposal until instructor approval. The draft was checked against its three specific objectives, separate satisfaction target, and final-project deliverables. No measurement or evaluation evidence was generated. |
+| Changes and verification | Prepared `docs/PROPOSED_EVALUATION_REVISION.md` and `docs/EVALUATION_INSTRUMENTS.md`. Original objectives and targets remain unchanged; instructor approval is pending. This record reflects the genuine prompt excerpt retained in the Phase 15 documentation branch. |
+
+## Record 22 — Academic deliverables preparation
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-11-29; Phase 15 Academic Deliverables. |
+| Tool | Codex. |
+| Actual prompt excerpt | “Prepare a concise final technical report”; “Prepare a complete prerecorded presentation script using simple English”; “Prepare a step-by-step demonstration guide for all three roles”; “Prepare a checklist based strictly on the actual final project guidelines.” |
+| Purpose and evaluation | Prepare drafts that reflect the submitted proposal and final project guide without claiming that a video or official submission occurred. The final objectives, roles, scope, and stack remain unchanged. |
+| Changes and verification | Prepared the technical report, presentation script, instructor demonstration guide, scope submission draft, and checklist under `submission/`. Video recording, official form submission, team roster confirmation, and instructor repository access remain pending. The actual prompt excerpt is retained in the Phase 15 branch history. |
+
+## Record 23 — Final manual evidence and documentation synchronization
+
+| Field | Record |
+|---|---|
+| Date | 2026-11-29. |
+| Tool | Codex. |
+| Actual user prompt excerpt | “Document my actual manual testing conducted on November 29, 2026”; record the six chatbot retests; “Review the ChatGPT and Codex development documentation. Use genuine conversation evidence only and flag any missing evidence requiring manual completion”; integrate outstanding Phase 15 documentation using the established Git workflow. |
+| Purpose | Align final documentation with the user's reported deployed-system checks and the latest production assistant behavior without changing application or service configuration. |
+| Evaluation and changes | User reported the listed role/module tests and six chatbot outcomes. These are attributed to the user and were not independently observed. The mobile test was reported failed; details needed to reproduce it are absent. ChatGPT use is not evidenced in the available Codex conversation/project log, so no ChatGPT prompt was added. The final set contains documentation only; `git diff --cached --check` and a local Markdown link-target scan passed. A safe credential scan found no key-pattern or configured secret-value matches in the Markdown; `.env.local`, references, and the staging directory are untracked/ignored. Application tests/build were not rerun because no application files changed. |
+| Remaining manual evidence | Team must add a genuine ChatGPT interaction only if one exists (or complete and log an actual task); capture mobile failure device/browser/viewport/page and reproduction; complete official scope form, video, instructor repository access, and any instructor approval or evaluation only when actually obtained. |

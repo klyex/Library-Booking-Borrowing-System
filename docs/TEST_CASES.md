@@ -264,6 +264,39 @@ The team confirmed the dedicated `library-booking-ai` project is on Free tier wi
 | Regression/build | Passed | `npm run test:assistant:core` passed 12/12; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. The browser suite did not call Gemini; the separate live test above did. |
 | Security and cost | Passed | Gemini key remains server-only; no credential/profile/transaction data is included in the system-use request. Free-tier confirmation remains required. Current official pricing lists standard text input/output for this model as Free tier; no billing was enabled. |
 
+## User-reported manual tests on the deployed system (2026-11-29)
+
+The user reported personally exercising the deployed application. Results below are attributed to the user and were not independently observed by the assistant. This was not a formal pilot, UAT study, or satisfaction survey. No timings, participant sample, or screenshots were provided.
+
+| Manual check | User-reported result |
+|---|---|
+| Sign-in for Student, Librarian, and Administrator | Passed for all three roles |
+| Book catalog search and filtering | Passed |
+| Book title and physical-copy create/read/update/delete | Passed |
+| Reservation submission, librarian approval/rejection, and student cancellation | Passed |
+| Borrowing, return, due-date entry, and borrowing history | Passed |
+| Book-copy availability changes after reservation/loan/return | Passed |
+| Administrator dashboard and reports | Passed |
+| Librarian account creation and suspension status update | Passed |
+| Library policy creation, editing, prototype approval, and retirement | Passed; these actions do not establish official policy approval |
+| Browser-level unauthorized access restrictions | Passed |
+| Empty registration form validation | Passed |
+| Overdue-monitoring empty state | Passed; no overdue record was fabricated for this check |
+| Manual mobile responsiveness test | **Failed**; device, browser, viewport, page, and failure details were not supplied. Record a reproducible example before proposing a fix. |
+
+### User-reported chatbot retests (2026-11-29)
+
+| Question/task | Result and answer source |
+|---|---|
+| Reservation instructions | Passed; Gemini-generated system-use guidance |
+| Cancellation instructions | Passed; Gemini-generated system-use guidance |
+| Due-date navigation | Passed; verified FAQ fallback |
+| Return instructions | Passed; Gemini-generated system-use guidance |
+| Borrowing duration | Passed safely; official-policy fallback, with no duration invented |
+| Unrelated question | Passed safely; appropriate refusal |
+
+These six retests are distinct from the earlier automated core/browser tests and earlier production live Gemini checks documented above. “Passed” means the behavior reported by the user matched the safe expected outcome; it does not mean an official policy answer was verified. No official library policy was loaded. The user-reported mobile failure is not erased by earlier desktop/mobile automated layout checks.
+
 The development-server browser attempt did not complete its sign-in flow; the same suite passed against the optimized production-mode local server. This is a test-environment limitation, not a verified product defect. The first Vercel Preview failed because Supabase variables are Production-scoped; after `/login` and `/register` deferred Auth checks to request time, the next Preview passed. Production evidence is recorded below.
 
 ### Preview-build credential isolation follow-up (2026-11-29)
