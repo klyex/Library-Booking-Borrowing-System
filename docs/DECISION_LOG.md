@@ -119,7 +119,14 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Date:** 2026-11-29.
 - **Context:** The first Vercel Preview build for PR #11 failed while prerendering `/login`: Supabase runtime variables are scoped to Production. The local build had passed because `.env.local` supplies them.
 - **Decision:** Resolve request-specific data before creating authenticated Supabase clients on public login and registration pages. This lets Next.js render those pages at request time while keeping production credentials scoped to Production.
-- **Verification:** A local production build with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` absent passed after both pages used request-time rendering. No Vercel environment variables were changed. Await the next Vercel Preview result.
+- **Verification:** A local production build with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` absent passed after both pages used request-time rendering. No Vercel environment variables were changed. The updated PR #11 Preview completed successfully.
+
+## Decision 24 — Production system-use assistant verification
+
+- **Date:** 2026-11-29.
+- **Promotion:** Merged `main` into `dev` as `ff775ba` to preserve main-only deployment documentation and Git history, resolving the two documentation conflicts by retaining both sets of phase records. PR #12 then merged `dev` into `main` as `081f879`; Vercel reported the production deployment Ready at the existing stable URL. No teammate review was shown or claimed.
+- **Live Gemini:** Reservation, cancellation, borrowing, return and due-date questions were tested through the deployed app with the existing synthetic Student account. All five categories produced a `system_usage_ai` response naming the expected page and passing the unsupported-policy check. The first return request used `system_usage_faq`; after cooldown, its retry used `system_usage_ai`.
+- **Fallback and safeguards:** Production browser checks passed for the official-policy fallback, role access, request origin/size checks, unrelated and prompt-injection/private-record refusals, and responsive assistant UI. Core tests separately simulated Gemini failure and unsafe output to verify the fixed FAQ. No official policy, account, credential, environment, database, billing, or unrelated service was changed.
 
 ## Phase 12 integration decisions and evidence (2026-11-29)
 
