@@ -127,7 +127,7 @@ try {
 
   for (const result of results) process.stdout.write(`PASS ${result}\n`);
   process.stdout.write(`POLICY_FIXTURE_COUNT ${policies?.length ?? 0}\n`);
-  process.stdout.write("LIVE_GEMINI_CALL NOT RUN: no key configured; mock UI response is not live verification.\n");
+  process.stdout.write("LIVE_GEMINI_CALL NOT RUN by this mocked UI suite; run test:assistant:live for the separate live provider check.\n");
 } finally {
   await client.auth.signOut();
   await context.close();
