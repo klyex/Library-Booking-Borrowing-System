@@ -345,3 +345,17 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run test:interface:accessibility` passed. The new regression script covers 24 route/viewport combinations with visible action contrast, one h1 and no horizontal overflow. Keyboard focus rings, touch-sized default controls, hover/active states, disabled submit styling, password visibility/value retention, and the existing role/accessibility route checks passed. |
 | Security and limits | Only public-page CSS/markup and progress logs changed. Authentication actions, role redirects, Supabase, RLS, Gemini, dashboards, accounts, production settings and records were untouched. This is a browser contrast verification, not a formal WCAG certification. |
 | Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |
+
+## Record 26 — Final public-page refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-03; Phase 1.2 Final Public Pages Refinement. |
+| Tool | Codex, PowerShell, Next.js 16.4.6, npm, TypeScript, ESLint, and Playwright with installed Google Chrome. |
+| Actual prompt excerpt | “Optimize the vertical spacing of the login and registration layouts, particularly on shorter desktop viewports such as 1366 × 768”; add helpful display-name/email placeholders; verify mismatch feedback, navigation links, corrected contrast, production indicator absence, mobile responsiveness, keyboard accessibility and authentication regression. |
+| Purpose | Make the existing public authentication pages more comfortable at shorter desktop heights without redesigning the approved layout or changing authentication behavior. |
+| Changes | Reduced auth panel/content padding and form gaps while retaining 48px controls and natural scrolling. Added `Alex Morgan` and `student@example.com` placeholders to visible fields. No server action, validation, role redirect, database, RLS, dashboard or Gemini code changed. |
+| Evaluation | At 1366×768, registration document height reduced from 1,114px to 1,026px. At 390×844, registration remained unclipped with natural scrolling. Browser verification confirmed `The passwords do not match.` appears visibly before submission, password toggle value retention, `/`, `/login`, `/register` link targets, and no Next.js development indicator in the production-mode build. |
+| Verification | `npm run test:public:contrast` passed 24 checks; the accessibility suite passed all 18 role pages and 3 public pages after one transient rerun; `npm run test:auth` passed all anonymous and three-role checks; lint, TypeScript and production build passed. |
+| Security and limits | Only public-page spacing, placeholders and documentation changed. No credentials or external services were accessed or modified. Screenshots are in the Git-ignored `tmp/public-pages-phase-1-2-*.png` set. This remains a browser verification, not a formal WCAG certification. |
+| Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |

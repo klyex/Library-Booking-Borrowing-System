@@ -30,7 +30,7 @@ export function AuthLayout({
           <p className="relative z-10 text-xs text-blue-200">A simple way to use Library Desk.</p>
         </aside>
 
-        <section className="flex min-w-0 flex-col p-5 sm:p-8 lg:p-10 xl:p-14">
+        <section className="flex min-w-0 flex-col p-4 sm:p-6 lg:p-8 xl:p-10">
           <div className="flex items-center justify-between gap-4 lg:justify-end">
             <div className="lg:hidden"><LibraryMark compact /></div>
             <Link href="/" className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-library-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue motion-reduce:transition-none">
@@ -38,11 +38,11 @@ export function AuthLayout({
               Back to home
             </Link>
           </div>
-          <div className="mx-auto my-auto w-full max-w-md py-8 sm:py-10">
+          <div className="mx-auto my-auto w-full max-w-md py-5 sm:py-6 lg:py-4 xl:py-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-library-blue">{eyebrow}</p>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-library-navy sm:text-4xl">{title}</h1>
-            <p className="mt-3 text-base leading-7 text-slate-600">{description}</p>
-            <div className="mt-8">{children}</div>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-library-navy sm:text-4xl">{title}</h1>
+            <p className="mt-2 text-base leading-7 text-slate-600">{description}</p>
+            <div className="mt-5">{children}</div>
           </div>
           <p className="text-center text-xs text-slate-500 lg:text-left">Library Book Reservation and Borrowing Management System</p>
         </section>

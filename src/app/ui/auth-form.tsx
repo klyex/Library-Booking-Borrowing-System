@@ -18,9 +18,9 @@ function Feedback({ state, pending }: { state: AuthFormState; pending: boolean }
 }
 
 function Field({
-  id, label, type = "text", autoComplete, icon,
+  id, label, type = "text", autoComplete, icon, placeholder,
 }: {
-  id: string; label: string; type?: "text" | "email"; autoComplete?: string; icon: "person" | "email";
+  id: string; label: string; type?: "text" | "email"; autoComplete?: string; icon: "person" | "email"; placeholder?: string;
 }) {
   return (
     <div className="grid min-w-0 gap-2">
@@ -33,7 +33,7 @@ function Field({
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c.7-3.3 3.1-5 7-5s6.3 1.7 7 5" /></svg>
           )}
         </span>
-        <input id={id} name={id} type={type} required autoComplete={autoComplete} className="min-h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-3 text-base text-slate-950 shadow-sm outline-none transition focus:border-library-blue focus:ring-4 focus:ring-blue-100 motion-reduce:transition-none" />
+        <input id={id} name={id} type={type} required autoComplete={autoComplete} placeholder={placeholder} className="min-h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-3 text-base text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-library-blue focus:ring-4 focus:ring-blue-100 motion-reduce:transition-none" />
       </div>
     </div>
   );
@@ -42,9 +42,9 @@ function Field({
 export function LoginForm({ message }: { message?: string }) {
   const [state, action, pending] = useActionState(loginAction, initialState);
   return (
-    <form action={action} className="grid gap-5" aria-busy={pending}>
+    <form action={action} className="grid gap-4 sm:gap-5" aria-busy={pending}>
       {message ? <p role="status" className="rounded-md bg-blue-50 p-3 text-sm text-blue-950">{message}</p> : null}
-      <Field id="email" label="Email address" type="email" autoComplete="email" icon="email" />
+      <Field id="email" label="Email address" type="email" autoComplete="email" icon="email" placeholder="student@example.com" />
       <PasswordInput id="password" label="Password" autoComplete="current-password" />
       <Feedback state={state} pending={pending} />
       <button type="submit" disabled={pending} className="public-primary-button w-full px-4 py-3">
@@ -58,18 +58,18 @@ export function LoginForm({ message }: { message?: string }) {
 export function RegistrationForm() {
   const [state, action, pending] = useActionState(registerAction, initialState);
   return (
-    <form action={action} className="grid gap-4" aria-busy={pending}>
-      <Field id="displayName" label="Display name" autoComplete="name" icon="person" />
-      <Field id="email" label="Student email" type="email" autoComplete="email" icon="email" />
+    <form action={action} className="grid gap-3 sm:gap-4" aria-busy={pending}>
+      <Field id="displayName" label="Display name" autoComplete="name" icon="person" placeholder="Alex Morgan" />
+      <Field id="email" label="Student email" type="email" autoComplete="email" icon="email" placeholder="student@example.com" />
       <PasswordInput id="password" label="Password" autoComplete="new-password" minLength={8} />
-      <p className="-mt-2 text-xs leading-5 text-slate-500">Use at least 8 characters.</p>
+      <p className="-mt-1 text-xs leading-5 text-slate-500">Use at least 8 characters.</p>
       <PasswordInput id="confirmPassword" label="Confirm password" autoComplete="new-password" minLength={8} />
       <p className="text-xs leading-5 text-slate-500">Only student accounts can register here. Email confirmation is required before sign-in.</p>
       <Feedback state={state} pending={pending} />
-      <button type="submit" disabled={pending} className="public-primary-button mt-1 w-full px-4 py-3">
+      <button type="submit" disabled={pending} className="public-primary-button w-full px-4 py-3">
         {pending ? "Creating account…" : "Create student account"}
       </button>
-      <p className="pt-1 text-center text-sm text-slate-600">Already registered? <Link className="font-semibold text-library-blue underline decoration-blue-200 underline-offset-4 hover:text-library-navy" href="/login">Sign in</Link></p>
+      <p className="text-center text-sm text-slate-600">Already registered? <Link className="font-semibold text-library-blue underline decoration-blue-200 underline-offset-4 hover:text-library-navy" href="/login">Sign in</Link></p>
     </form>
   );
 }

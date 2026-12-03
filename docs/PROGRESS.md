@@ -224,6 +224,15 @@ The user reported personally testing the deployed application as an actual user.
 - Added the repeatable `npm run test:public:contrast` regression check (`scripts/test-public-pages-contrast.mjs`), which passed all 24 route/viewport checks against the optimized local server.
 - `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run test:interface:accessibility` passed. No authentication, database, RLS, Gemini, dashboard or production configuration changed. No merge, push or deployment was performed.
 
+## Public-page final refinement (Phase 1.2; 2026-12-03)
+
+- Tightened only the public authentication layout rhythm: reduced panel/content padding and vertical gaps at desktop sizes, retained 48px controls, and preserved natural scrolling when the registration form exceeds a short viewport. At 1366×768, registration document height reduced from 1,114px to 1,026px; mobile registration remained unclipped with natural scrolling at 390×844.
+- Added example placeholders to visible display-name and email fields (`Alex Morgan`, `student@example.com`). Labels, autocomplete, password validation and independent visibility controls remain unchanged.
+- Verified server-side mismatch feedback in the browser: `The passwords do not match.` appears visibly below the form guidance before the submit action, without creating an account. Public links were inspected and resolve to `/`, `/login`, and `/register` as intended.
+- Production-mode browser inspection found no Next.js development indicator or development text. Existing corrected button colors and contrast remained intact.
+- `npm run test:public:contrast` passed 24 route/viewport checks; `npm run test:interface:accessibility` passed all 18 role pages and 3 public pages after one transient rerun; `npm run test:auth` passed anonymous denial and all three synthetic roles' visibility, role-boundary, session-refresh and logout checks. `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed.
+- Screenshots are saved in the Git-ignored `tmp/public-pages-phase-1-2-*.png` set. No database, RLS, authorization, dashboard, Gemini, production configuration, push, merge or deployment changed.
+
 ## Public-page redesign baseline
 
 - Started `feat/public-pages-redesign` from `main` at `59b5605`. Updated only the landing, login and registration UI plus shared public components, password control, local illustration and design tokens. Existing server auth actions, student-only registration, role redirects, dashboards, database and production settings were left in place.
