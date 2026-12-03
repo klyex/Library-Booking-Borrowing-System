@@ -215,6 +215,16 @@ The user reported personally testing the deployed application as an actual user.
 
 ## Public-page redesign (user-authorized feature branch; 2026-12-03)
 
+## Public-page contrast fixes (Phase 1.1; 2026-12-03)
+
+- Root-cause analysis: public action styles were repeated utility bundles without a shared default-state contract. The reported deployed defect was not reproducible in the rebuilt local production app, but this structure could allow a CSS-generation or cascade mismatch to remove the background while leaving white text. No `!important` override was needed.
+- Added explicit shared public action classes in `src/app/globals.css` for primary, secondary and footer CTA states. Header, hero, login, registration and footer actions now have visible default backgrounds, readable text, hover/active behavior, keyboard focus rings, disabled states and reduced-motion handling. The footer CTA is gold-on-navy and the AI feature icon uses a higher-contrast amber treatment.
+- Production browser audit passed at 320, 375, 390, 440, 768, 1024, 1440 and 1920 pixels for `/`, `/login` and `/register` (24 route/viewport checks). No horizontal overflow or clipped content was observed. Screenshots were captured with the pointer away from controls in `tmp/public-pages-redesign-phase-1-1-*.png` (Git-ignored).
+- Computed contrast checks passed: primary white-on-blue `5.17:1`, secondary navy-on-white `14.69:1`, and footer CTA navy-on-gold `6.67:1`. Keyboard focus rings, mobile default states, password visibility/value retention, and disabled submit styling were verified.
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run test:interface:accessibility` passed. No authentication, database, RLS, Gemini, dashboard or production configuration changed. No merge, push or deployment was performed.
+
+## Public-page redesign baseline
+
 - Started `feat/public-pages-redesign` from `main` at `59b5605`. Updated only the landing, login and registration UI plus shared public components, password control, local illustration and design tokens. Existing server auth actions, student-only registration, role redirects, dashboards, database and production settings were left in place.
 - Desktop/mobile baseline screenshots were captured read-only from the deployed site. The redesign now has branded landing/auth layouts, four feature cards, three workflow steps, responsive navigation/footer, and independent show/hide controls for login and both registration passwords. Registration still states student-only access and the existing eight-character minimum.
 - `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. `npm run test:interface:accessibility` passed for all 18 authenticated role pages and 3 public pages, including desktop/mobile layout and desktop keyboard focus. An additional Playwright run passed 21 public route/viewport combinations at 320, 375, 390, 768, 1024, 1440 and 1920 pixels with no horizontal overflow, one page heading and labeled controls. Empty-form validation, mismatch feedback, password toggle independence/value retention/no-submit behavior, and no uncaught page errors passed.

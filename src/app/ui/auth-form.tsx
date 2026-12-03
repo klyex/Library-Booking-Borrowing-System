@@ -47,7 +47,7 @@ export function LoginForm({ message }: { message?: string }) {
       <Field id="email" label="Email address" type="email" autoComplete="email" icon="email" />
       <PasswordInput id="password" label="Password" autoComplete="current-password" />
       <Feedback state={state} pending={pending} />
-      <button type="submit" disabled={pending} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-library-blue px-4 py-3 font-bold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-navy disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none">
+      <button type="submit" disabled={pending} className="public-primary-button w-full px-4 py-3">
         {pending ? "Signing in…" : "Sign in"}
       </button>
       <p className="text-center text-sm text-slate-600">New student? <Link className="font-semibold text-library-blue underline decoration-blue-200 underline-offset-4 hover:text-library-navy" href="/register">Create an account</Link></p>
@@ -66,7 +66,7 @@ export function RegistrationForm() {
       <PasswordInput id="confirmPassword" label="Confirm password" autoComplete="new-password" minLength={8} />
       <p className="text-xs leading-5 text-slate-500">Only student accounts can register here. Email confirmation is required before sign-in.</p>
       <Feedback state={state} pending={pending} />
-      <button type="submit" disabled={pending} className="mt-1 inline-flex min-h-12 items-center justify-center rounded-xl bg-library-blue px-4 py-3 font-bold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-navy disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none">
+      <button type="submit" disabled={pending} className="public-primary-button mt-1 w-full px-4 py-3">
         {pending ? "Creating account…" : "Create student account"}
       </button>
       <p className="pt-1 text-center text-sm text-slate-600">Already registered? <Link className="font-semibold text-library-blue underline decoration-blue-200 underline-offset-4 hover:text-library-navy" href="/login">Sign in</Link></p>

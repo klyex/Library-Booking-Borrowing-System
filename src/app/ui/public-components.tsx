@@ -27,7 +27,7 @@ export function PublicHeader() {
         <LibraryMark compact />
         <nav aria-label="Main navigation" className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link href="/login" className="min-h-11 rounded-xl px-3 py-2.5 text-sm font-semibold text-library-navy transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue motion-reduce:transition-none sm:px-4">Sign in</Link>
-          <Link href="/register" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-library-blue px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-navy motion-reduce:transition-none sm:px-5">Get started</Link>
+          <Link href="/register" className="public-primary-button px-3 py-2.5 text-sm sm:px-5">Get started</Link>
         </nav>
       </div>
     </header>
