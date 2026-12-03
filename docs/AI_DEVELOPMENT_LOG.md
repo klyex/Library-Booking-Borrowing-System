@@ -359,3 +359,17 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run test:public:contrast` passed 24 checks; the accessibility suite passed all 18 role pages and 3 public pages after one transient rerun; `npm run test:auth` passed all anonymous and three-role checks; lint, TypeScript and production build passed. |
 | Security and limits | Only public-page spacing, placeholders and documentation changed. No credentials or external services were accessed or modified. Screenshots are in the Git-ignored `tmp/public-pages-phase-1-2-*.png` set. This remains a browser verification, not a formal WCAG certification. |
 | Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |
+
+## Record 27 — Final visual refinement and mobile branding
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-03; Phase 1.3 Final Visual Refinement and Mobile Branding. |
+| Actual prompt excerpt | “Replace the cartoon illustration with high-quality, realistic library photography”; remove the floating hero card and decorative circles; use complementary authentication imagery; keep the complete `Library Desk` wordmark readable at 320–440px; preserve authentication and corrected contrast behavior; “Do not push, merge, or deploy.” |
+| Purpose | Move the public pages from a generic illustration to a professional academic-library visual direction without changing layout behavior or application functionality. |
+| Image source and license | Selected Wikimedia Commons file “Academic City University library bookshelf aisle interior” by Afrank4436. The local 1,280×720 derivative is stored as `public/academic-library-interior.jpg` under CC BY-SA 4.0. Source and attribution are recorded in `docs/PUBLIC_IMAGE_ATTRIBUTION.md`; the image is explicitly not claimed to depict DNSC. |
+| Changes | Updated the landing and auth layouts to use responsive `next/image` photography, removed the hero overlap card and decorative circles, removed the unused cartoon SVG, and tightened mobile header spacing/type without reducing touch targets. No authentication action, role redirect, database, RLS, dashboard or Gemini code changed. |
+| Evaluation | Rendered checks passed at 320, 375, 390 and 440px for `/`, `/login` and `/register`: full `Library Desk` wordmark visible, no horizontal overflow, and no Next.js development indicator. Desktop screenshots were captured at 1,440px; mobile screenshots at 320px and 375px. |
+| Verification | `npm run test:public:contrast` passed 24 checks; `npm run test:interface:accessibility` passed all 18 role pages and 3 public pages on a localhost-bound production server; `npm run test:auth`, lint, TypeScript and production build passed. |
+| Security and limits | Only public assets/layouts and documentation changed. The photograph license requires attribution and ShareAlike; the attribution file is included. No credentials, external settings, database records or production deployment were changed. |
+| Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |

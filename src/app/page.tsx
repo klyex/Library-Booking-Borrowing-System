@@ -45,14 +45,8 @@ export default async function Home() {
               <p className="mt-4 text-sm text-slate-500">Student self-registration · Staff accounts are administrator-managed</p>
             </div>
             <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
-              <div className="absolute -left-5 top-8 hidden h-32 w-32 rounded-full border-2 border-library-gold/40 sm:block" aria-hidden="true" />
-              <div className="absolute -bottom-5 right-6 hidden h-24 w-24 rounded-full bg-blue-100 sm:block" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-3 shadow-[0_28px_80px_-36px_rgba(23,37,84,0.35)] sm:p-4">
-                <Image src="/library-reading.svg" alt="A student reading beside a library bookshelf" width={720} height={500} priority className="h-auto w-full rounded-[1.5rem]" />
-                <div className="absolute bottom-7 left-7 right-7 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/95 p-3 shadow-lg backdrop-blur-sm sm:bottom-9 sm:left-9 sm:right-9 sm:p-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-800" aria-hidden="true"><FeatureIcon kind="book" /></span>
-                  <span className="min-w-0"><span className="block font-semibold text-library-navy">Your next read is closer</span><span className="mt-0.5 block text-sm text-slate-600">Browse the catalog from one place.</span></span>
-                </div>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-slate-100 shadow-[0_28px_80px_-36px_rgba(23,37,84,0.35)]">
+                <Image src="/academic-library-interior.jpg" alt="Interior of an academic library with bookshelves" width={1280} height={720} priority className="h-full w-full object-cover" sizes="(min-width: 1024px) 46vw, 100vw" />
               </div>
             </div>
           </div>

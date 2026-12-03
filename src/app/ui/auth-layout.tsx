@@ -18,14 +18,14 @@ export function AuthLayout({
     <main className="min-h-screen bg-library-offwhite px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto grid min-h-[calc(100svh-2.5rem)] w-full max-w-6xl overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_24px_80px_-40px_rgba(23,37,84,0.38)] sm:min-h-[calc(100svh-4rem)] lg:grid-cols-[0.92fr_1.08fr]">
         <aside className="relative hidden min-h-full flex-col overflow-hidden bg-library-navy p-10 text-white lg:flex xl:p-12">
-          <div className="absolute -right-20 -top-20 size-72 rounded-full border border-white/10" aria-hidden="true" />
-          <div className="absolute -bottom-20 -left-20 size-72 rounded-full border border-white/10" aria-hidden="true" />
           <div className="relative z-10"><LibraryMark light /></div>
           <div className="relative z-10 my-auto py-12">
             <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amber-200"><span className="size-2 rounded-full bg-library-gold" aria-hidden="true" />A more connected library</p>
             <h2 className="max-w-md text-4xl font-semibold leading-tight tracking-tight xl:text-5xl">Make room for your next great read.</h2>
             <p className="mt-5 max-w-md text-base leading-7 text-blue-100">Find books, follow your reservations, and keep your borrowing activity close at hand.</p>
-            <Image src="/library-reading.svg" width={620} height={440} alt="Illustration of a student reading beside a library bookshelf" className="mt-10 h-auto w-full max-w-lg rounded-3xl border border-white/15 bg-white/5 p-3" priority />
+            <div className="relative mt-8 aspect-[16/10] w-full max-w-lg overflow-hidden rounded-3xl border border-white/20 bg-white/10">
+              <Image src="/academic-library-interior.jpg" width={1280} height={720} alt="Interior of an academic library with bookshelves" className="h-full w-full object-cover" priority sizes="(min-width: 1280px) 430px, 40vw" />
+            </div>
           </div>
           <p className="relative z-10 text-xs text-blue-200">A simple way to use Library Desk.</p>
         </aside>

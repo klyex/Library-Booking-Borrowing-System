@@ -233,6 +233,14 @@ The user reported personally testing the deployed application as an actual user.
 - `npm run test:public:contrast` passed 24 route/viewport checks; `npm run test:interface:accessibility` passed all 18 role pages and 3 public pages after one transient rerun; `npm run test:auth` passed anonymous denial and all three synthetic roles' visibility, role-boundary, session-refresh and logout checks. `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed.
 - Screenshots are saved in the Git-ignored `tmp/public-pages-phase-1-2-*.png` set. No database, RLS, authorization, dashboard, Gemini, production configuration, push, merge or deployment changed.
 
+## Public-page visual refinement and mobile branding (Phase 1.3; 2026-12-03)
+
+- Replaced the cartoon illustration with `public/academic-library-interior.jpg`, a locally stored 1,280×720 Wikimedia Commons derivative by Afrank4436 under CC BY-SA 4.0. Attribution and source/license details are recorded in `docs/PUBLIC_IMAGE_ATTRIBUTION.md`. The image is described as a generic academic-library interior and is not presented as DNSC.
+- Simplified the landing hero to a clean rounded image container, removed the overlapping “Your next read is closer” card and decorative circles, and used the same responsive photo crop in the desktop authentication panel. Mobile auth remains form-focused with the imagery hidden.
+- Tightened public header spacing and typography so the complete `Library Desk` wordmark remains visible at 320, 375, 390 and 440px with no horizontal overflow. Touch targets remain at least 44px high.
+- Rendered checks passed for all 12 public route/width combinations at those mobile widths; production-mode pages showed no Next.js development indicator. The existing `npm run test:public:contrast` passed 24 route/viewport checks, `npm run test:interface:accessibility` passed all 18 role pages and 3 public pages using a localhost-bound server, and `npm run test:auth` passed all three synthetic roles and anonymous denial.
+- `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. No authentication logic, role permissions, database, RLS, Gemini, dashboard, production setting, push, merge or deployment changed.
+
 ## Public-page redesign baseline
 
 - Started `feat/public-pages-redesign` from `main` at `59b5605`. Updated only the landing, login and registration UI plus shared public components, password control, local illustration and design tokens. Existing server auth actions, student-only registration, role redirects, dashboards, database and production settings were left in place.
