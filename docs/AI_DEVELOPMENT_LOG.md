@@ -373,3 +373,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run test:public:contrast` passed 24 checks; `npm run test:interface:accessibility` passed all 18 role pages and 3 public pages on a localhost-bound production server; `npm run test:auth`, lint, TypeScript and production build passed. |
 | Security and limits | Only public assets/layouts and documentation changed. The photograph license requires attribution and ShareAlike; the attribution file is included. No credentials, external settings, database records or production deployment were changed. |
 | Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |
+
+## Record 28 — Student dashboard overview and shared navigation redesign
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-03; Phase 2.1 Student Dashboard Overview and Shared Navigation Redesign. |
+| Tool | Codex, PowerShell, Next.js 16.4.6, npm, TypeScript, ESLint and Playwright with installed Google Chrome. |
+| Actual prompt excerpt | “Redesign only the Student Dashboard Overview `/student`, student sidebar, student top header/account controls, responsive student nav”; use real authenticated student counts; add loading/empty/error states; preserve business/auth/database/Gemini behavior; test 320–1920px layouts and keyboard/mobile navigation; “Do not push, merge, or deploy.” |
+| Purpose | Replace the student prototype workspace shell with a focused, responsive Library Desk overview while isolating the new styling from librarian and administrator pages. |
+| Changes | Added `src/app/ui/student-dashboard-shell.tsx` for the student-only responsive shell and navigation, `src/lib/student/data.ts` for read-only authenticated-student summary counts, and a student branch in `src/app/ui/role-landing.tsx`. Updated `src/app/student/page.tsx` to pass the authenticated profile ID. No database, policy, auth action, RLS, role permission, business workflow or provider code changed. |
+| Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:public:contrast`, `npm run test:interface:accessibility` and `npm run test:auth` passed. Focused Playwright verification used the existing synthetic student without printing credentials: all requested widths had no horizontal overflow; the 390px drawer opened with an accessible dialog and focused close control; Escape closed it; screenshots were saved outside Git in the Windows temporary directory. The accessibility regression also covered existing librarian, administrator and public routes. |
+| Human review | Not performed. A real-user evaluation and formal WCAG audit remain pending. Existing zero-state data was displayed as zero/“No matching records”; no synthetic rows were inserted or modified. |
+| Git/deployment | Changes remain local on `feat/public-pages-redesign`. No push, merge, PR or deployment was performed. Manual review is required before Phase 2.2. |

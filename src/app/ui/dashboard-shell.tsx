@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { AppRole } from "@/lib/auth/authorization";
 import { LogoutButton } from "@/app/ui/logout-button";
 import { modulesForRole, roleLabel, type DashboardModule } from "@/app/ui/dashboard-navigation";
+import { StudentDashboardShell } from "@/app/ui/student-dashboard-shell";
 
 function Brand() {
   return (
@@ -36,6 +37,9 @@ function Sidebar({ role, activeSlug }: { role: AppRole; activeSlug?: string }) {
 }
 
 export function DashboardShell({ role, displayName, activeSlug, children }: { role: AppRole; displayName: string | null; activeSlug?: string; children: React.ReactNode }) {
+  if (role === "student") {
+    return <StudentDashboardShell displayName={displayName} activeSlug={activeSlug}>{children}</StudentDashboardShell>;
+  }
   const initials = displayName?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || roleLabel[role][0];
   return <div className="min-h-screen bg-[#f6f8f7] text-slate-900 lg:flex">
     <Sidebar role={role} activeSlug={activeSlug} />
