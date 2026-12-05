@@ -616,6 +616,8 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Git/deployment | PR #23 merged hotfix → `dev` as `64760e1c81a193cff4adffd5ccc64f471f13ae5b`; PR #24 merged `dev` → `main` as `9ebdad032896e0c830221eb4dc3daf32859565ef`. Vercel reported Ready for deployment `CjiS2RvXj2brMNS6zgaghAzdEEe2`. |
 | Evidence and limits | Sanitized screenshots are in ignored `tmp/logout-hotfix-production-2026-12-06/`. No temporary accounts or records were created. No passwords, tokens or secrets were printed. Formal screen-reader, physical-device, UAT, pilot and official-policy validation remain pending. |
 
+Follow-up evidence: a separate production Playwright check switched Student → Librarian → Administrator in one browser context. Each role reached its own dashboard/profile identity only after the prior confirmed logout. This was an additional manual regression check and was not presented as user acceptance testing.
+
 ## Record 54 — Account settings and secure password change
 
 | Field | Record |

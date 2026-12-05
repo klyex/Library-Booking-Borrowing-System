@@ -396,3 +396,5 @@ Owner-reported registration confirmation on 2026-11-29 remains distinct from the
 | Data/security scope | Passed | No passwords, tokens or secrets were printed. No temporary accounts or data rows were created for this check; existing synthetic accounts were used only for authentication. Legitimate records, transaction history, RLS and external settings were preserved. |
 
 Evidence screenshots are in ignored `tmp/logout-hotfix-production-2026-12-06/`. This is targeted regression evidence, not a formal screen-reader, physical-device, UAT or pilot evaluation.
+
+An additional production browser check switched Student → Librarian → Administrator in one context. Each sign-in showed the expected role identity after the prior confirmed logout; no previous role or account remained active.
