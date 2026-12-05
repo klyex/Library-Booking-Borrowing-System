@@ -197,3 +197,10 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Date:** 2026-11-29.
 - **Observed:** GitHub integration automatically created Vercel Preview deployments for documentation-only commits `33a4332`, `feb7123`, and `7b15eb3`; the authorized project dashboard showed all three Ready. The Production deployment remained on `main` commit `081f879`.
 - **Scope:** No separate deployment was initiated. No application files, production environment, database, credentials, billing, or other services were changed. Any additional Preview created by a later documentation push is an automatic GitHub integration action.
+
+# Decision 28 — Account settings and password change (prototype)
+
+- **Date/status:** 2026-12-06; implemented locally after explicit user request. No push, merge or deployment was authorized in this task.
+- **Handling:** All three roles use protected `/account-settings` for read-only display name/email/role details and password changes. The existing administrator-created temporary librarian flow remains on `/change-password` and shares the accessible form controls and validation while retaining the trusted `must_change_password` gate.
+- **Security:** Current-password verification occurs server-side through a non-persisting Auth client; password values are never stored or logged; successful changes sign out all sessions before redirecting to login. No schema, RLS, role, transaction or external-service setting changed.
+- **Evidence/limits:** Synthetic browser checks passed for all roles, invalid/reused/mismatched passwords, successful change, re-authentication and temporary librarian replacement. Screenshots are in ignored `tmp/account-settings-2026-12-06/`. Owner-reported student registration confirmation from 2026-11-29 is retained as user evidence only; SMTP/password-recovery/staff-invitation delivery and formal human evaluation remain pending.
