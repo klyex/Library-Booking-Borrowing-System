@@ -18,8 +18,9 @@ function parseBook(formData: FormData): { book?: { title: string; author: string
   const author = field(formData, "author");
   const category = field(formData, "category");
   if (!title || !author) return { error: "Title and author are required." };
+  if (!category) return { error: "Please select or add a category." };
   if (category.length > 100) return { error: "Category must be 100 characters or fewer." };
-  return { book: { title, author, category: category || null } };
+  return { book: { title, author, category } };
 }
 
 async function canonicalCategory(supabase: Awaited<ReturnType<typeof staffClient>>, category: string | null) {

@@ -624,3 +624,14 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | Before/after hosted checks preserved all three IDs and history counts: 1/1/0, 1/5/2 and 1/1/0 for copies/reservations/borrowings respectively. Browser verification confirmed the staff combobox and student filter contain all 15 predefined categories, omit `Demonstration - Synthetic` and the deleted custom test category, and still show the three demonstration books. |
 | Scope and security | No schema, application code, permissions, RLS, authentication, transaction logic, Gemini or external-service setting changed. No records other than the three requested category assignments were modified. |
 | Git | Evidence remains local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 48 — Mandatory book categories
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; require Category in Add Book and Edit Book without changing existing records or schema. |
+| Pre-change audit | Hosted inspection found 3 books and 0 null, empty, or whitespace-only category values. No data changes were needed before implementation. |
+| Changes | Added the required `*` label, HTML required state, trimmed client-side custom validity and the exact message `Please select or add a category.` in `src/app/ui/category-combobox.tsx`. Added matching server-side trimmed validation in `src/app/actions/catalog.ts`. Updated the catalog browser harness so its title/author validation setup supplies a valid category. |
+| Verification | Focused browser checks confirmed client and server validation for both Add and Edit. Catalog browser passed 12/12; interface accessibility, public contrast, lint, TypeScript and production build passed. Existing predefined/custom category and duplicate prevention behavior was preserved. |
+| Limitation and security | `books.category` remains nullable for direct database/API clients because no migration was authorized; application Add/Edit actions enforce the requirement. No existing data, permissions, RLS, transaction logic, or external service changed. |
+| Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |

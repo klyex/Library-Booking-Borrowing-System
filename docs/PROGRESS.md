@@ -434,3 +434,11 @@ The user reported personally testing the deployed application as an actual user.
 - IDs, titles, synthetic prefixes, physical copies and transaction history were preserved. Before/after counts remained: Stories (1 copy, 1 reservation, 0 borrowings), Computers (1 copy, 5 reservations, 2 borrowings), Community History (1 copy, 1 reservation, 0 borrowings).
 - Hosted production-browser verification confirmed `Demonstration - Synthetic` and the deleted custom test category are absent from both staff and student category controls. All 15 predefined categories remain present, the three demonstration books remain visible, and no legitimate custom category was changed.
 - No schema, code, permission, RLS or interface changes were made. No push, merge or deployment occurred.
+
+## Mandatory book categories — 2026-12-05
+
+- Audited the hosted `books` table before changing behavior: 3 books were present and 0 had null, empty, or whitespace-only categories. No data correction was required.
+- `src/app/ui/category-combobox.tsx` now marks Category as required, shows the same `*` indicator used for other mandatory fields, and reports `Please select or add a category.` for empty or whitespace-only input through browser validation. Existing predefined, searchable, custom, sorting and duplicate-canonicalization behavior remains unchanged.
+- `src/app/actions/catalog.ts` now rejects trimmed-empty categories server-side with the same concise message for both Add Book and Edit Book. The existing catalog browser harness was updated to provide a valid category when testing unrelated title/author validation and archive creation.
+- Focused browser verification confirmed the client validation message and server-side message for both Add and Edit flows. `npm run test:catalog:browser` passed all 12 checks; interface accessibility, public contrast, ESLint, TypeScript and production build checks passed.
+- Database limitation: `books.category` remains nullable at the database level for backward compatibility and because no schema change was requested. Application Add/Edit paths enforce the requirement; direct SQL/API clients with sufficient database privileges could still write null values. Existing records were preserved.

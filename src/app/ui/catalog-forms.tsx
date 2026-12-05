@@ -31,7 +31,7 @@ export function BookForm({ book, categories = [] }: { book?: { id: string; title
     {book ? <input type="hidden" name="id" value={book.id} /> : null}
     <label className="text-sm font-semibold text-slate-700">Title<input className={inputClass} name="title" required maxLength={200} defaultValue={book?.title ?? ""} /></label>
     <label className="text-sm font-semibold text-slate-700">Author<input className={inputClass} name="author" required maxLength={200} defaultValue={book?.author ?? ""} /></label>
-    <label htmlFor={book ? `category-${book.id}` : "category-new"} className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span className="font-normal text-slate-500">(optional)</span><CategoryCombobox id={book ? `category-${book.id}` : "category-new"} name="category" value={book?.category} categories={categories} /></label>
+    <label htmlFor={book ? `category-${book.id}` : "category-new"} className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span aria-hidden="true" className="text-rose-700">*</span><CategoryCombobox id={book ? `category-${book.id}` : "category-new"} name="category" value={book?.category} categories={categories} /></label>
     <div className="sm:col-span-2"><button type="submit" className={buttonClass} disabled={pending}>{pending ? "Saving…" : book ? "Save changes" : "Add book"}</button><Feedback state={state} /></div>
   </form>;
 }

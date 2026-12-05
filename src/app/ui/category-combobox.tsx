@@ -9,6 +9,8 @@ type CategoryComboboxProps = {
   categories: string[];
 };
 
+export const CATEGORY_REQUIRED_MESSAGE = "Please select or add a category.";
+
 export function CategoryCombobox({ name, id, value = "", categories }: CategoryComboboxProps) {
   const [inputValue, setInputValue] = useState(value ?? "");
   const [open, setOpen] = useState(false);
@@ -52,6 +54,8 @@ export function CategoryCombobox({ name, id, value = "", categories }: CategoryC
       name={name}
       value={inputValue}
       maxLength={100}
+      required
+      aria-required="true"
       autoComplete="off"
       role="combobox"
       aria-autocomplete="list"
@@ -59,8 +63,12 @@ export function CategoryCombobox({ name, id, value = "", categories }: CategoryC
       aria-expanded={open}
       onChange={(event) => {
         setInputValue(event.target.value);
+        event.currentTarget.setCustomValidity(event.target.value.trim() ? "" : CATEGORY_REQUIRED_MESSAGE);
         setOpen(true);
         setActiveIndex(-1);
+      }}
+      onInvalid={(event) => {
+        if (!event.currentTarget.value.trim()) event.currentTarget.setCustomValidity(CATEGORY_REQUIRED_MESSAGE);
       }}
       onFocus={() => setOpen(true)}
       onKeyDown={handleKeyDown}

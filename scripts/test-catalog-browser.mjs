@@ -95,6 +95,7 @@ try {
   let bookForm = bookEntryForm();
   await bookForm.getByLabel("Title").fill("   ");
   await bookForm.getByLabel("Author").fill("   ");
+  await bookForm.getByLabel(/Category/).fill("Synthetic Testing");
   await bookForm.getByRole("button", { name: "Add book" }).click();
   await page.getByRole("alert").filter({ hasText: "Title and author are required." }).waitFor({ timeout: 15_000 });
   await bookForm.getByLabel("Title").fill(firstTitle);
@@ -188,6 +189,7 @@ try {
   bookForm = bookEntryForm();
   await bookForm.getByLabel("Title").fill(archiveTitle);
   await bookForm.getByLabel("Author").fill(author);
+  await bookForm.getByLabel(/Category/).fill("Synthetic Testing");
   await bookForm.getByRole("button", { name: "Add book" }).click();
   await waitForStatus("Book added to the inventory.");
   await page.goto(`${base}/librarian/physical-copies`);
