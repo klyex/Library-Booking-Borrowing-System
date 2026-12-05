@@ -591,3 +591,15 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | Focused synthetic browser test passed custom category creation, trimming, edit persistence, case-insensitive duplicate reuse, student-filter visibility and 390px layout; test rows were removed. `npm run test:catalog:browser`, `npm run test:catalog:access`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, lint, TypeScript and production build passed. |
 | Limitations and security | Existing category variants are not rewritten; future values reuse an existing canonical value. No schema, migration, RLS, authentication, transaction, policy, Gemini or external-service change was made. No credentials were printed or committed. |
 | Git | Work remains local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 45 — Predefined category starter options
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; confirm and improve category option sources without changing the database schema. |
+| Actual prompt excerpt | “Confirm whether the Category dropdown includes predefined starter categories”; if it relies only on book records, add common academic/library categories, merge with database categories, deduplicate case-insensitively and sort alphabetically; preserve custom categories and student filtering. |
+| Finding | The previous implementation used only categories present in existing `books` rows. Custom categories disappeared after the last assigned book was deleted or reassigned because no category registry table exists. |
+| Changes | Added `src/lib/catalog/categories.ts` with the requested 15 starter categories and a shared case-insensitive merge/sort helper. Applied it to librarian Add/Edit forms and student catalog filters. Normalized student filter comparison so existing case variants remain selectable without rewriting records. |
+| Verification | `npm run test:catalog:browser` passed all 12 catalog/inventory checks; `npm run test:catalog:access`, interface accessibility, public contrast, lint, TypeScript and production build passed. Existing synthetic test rows were cleaned up. |
+| Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
+| Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |

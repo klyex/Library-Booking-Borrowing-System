@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/authorization";
 import { availableCopyCount, getCatalogBooks } from "@/lib/catalog/data";
+import { mergeCategories } from "@/lib/catalog/categories";
 import { createClient } from "@/lib/supabase/server";
 import { DashboardShell } from "@/app/ui/dashboard-shell";
 import { RequestReservationForm } from "@/app/ui/reservation-forms";
@@ -25,15 +26,10 @@ export default async function StudentCatalogPage({ searchParams }: { searchParam
   const category = params.category ?? "";
   const availability = params.availability === "available" || params.availability === "unavailable" ? params.availability : "";
   const { books, error } = await getCatalogBooks();
-  const categoryMap = new Map<string, string>();
-  for (const value of books.map((book) => book.category?.trim()).filter((item): item is string => Boolean(item))) {
-    const key = value.toLocaleLowerCase();
-    if (!categoryMap.has(key)) categoryMap.set(key, value);
-  }
-  const categories = [...categoryMap.values()].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+  const categories = mergeCategories(books.map((book) => book.category));
   const filtered = books.filter((book) => {
     const matchesText = !query || `${book.title} ${book.author}`.toLocaleLowerCase().includes(query.toLocaleLowerCase());
-    const matchesCategory = !category || book.category === category;
+    const matchesCategory = !category || book.category?.trim().toLocaleLowerCase() === category.trim().toLocaleLowerCase();
     const hasCopies = availableCopyCount(book) > 0;
     const matchesAvailability = !availability || (availability === "available" ? hasCopies : !hasCopies);
     return matchesText && matchesCategory && matchesAvailability;

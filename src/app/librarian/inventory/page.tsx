@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { requireRole } from "@/lib/auth/authorization";
 import { availableCopyCount, getCatalogBooks } from "@/lib/catalog/data";
+import { mergeCategories } from "@/lib/catalog/categories";
 import { DashboardShell } from "@/app/ui/dashboard-shell";
 import { BookArchiveForm, BookForm, DeleteEmptyBookForm } from "@/app/ui/catalog-forms";
 
@@ -11,7 +12,7 @@ export default async function LibrarianInventoryPage() {
   await connection();
   const { profile } = await requireRole(["librarian", "administrator"]);
   const { books, error } = await getCatalogBooks(true);
-  const categories = [...new Set(books.map((book) => book.category?.trim()).filter((category): category is string => Boolean(category)))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+  const categories = mergeCategories(books.map((book) => book.category));
   return <DashboardShell role={profile.role} displayName={profile.display_name} activeSlug="inventory">
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-library-blue">Collection management</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">Book inventory</h1><p className="mt-2 text-sm leading-6 text-slate-600">Manage catalog records and archive items while keeping linked history.</p></div><Link href="/librarian/physical-copies" className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue">Manage physical copies</Link></div>
     {error ? <div role="alert" className="mb-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900">{error}</div> : null}
