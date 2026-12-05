@@ -122,9 +122,9 @@ try {
     if (state === "overdue") request = request.is("returned_at", null).lt("due_at", new Date().toISOString());
     const { count, error } = await request;
     assert.equal(error, null);
-    const card = page.locator("article").filter({ hasText: label }).first();
-    await card.waitFor();
-    assert.match(await card.innerText(), new RegExp(`\\b${count ?? 0}\\b`), `Dashboard total mismatch for ${label}.`);
+    const metric = page.getByText(label, { exact: true }).first().locator("..");
+    await metric.waitFor();
+    assert.match(await metric.innerText(), new RegExp(`\\b${count ?? 0}\\b`), `Dashboard total mismatch for ${label}.`);
   }
   pass("administrator dashboard figures match direct exact database counts for every displayed metric");
 
