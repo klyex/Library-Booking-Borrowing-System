@@ -579,3 +579,15 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | Passed lint, TypeScript, production build, interface accessibility (18 protected + 3 public), public contrast (24), assistant core (12/12), reservation browser and administrator browser suites. The latest Auth and borrowing browser runs were blocked by hosted Supabase `AuthRetryableFetchError: fetch failed`; catalog timed out after the same hosted Auth interruption while waiting for the existing detail heading. These limitations are recorded honestly; no results were fabricated. |
 | Security and scope | No credentials, tokens, personal records, database rows, external services or paid services were changed. Synthetic/test data remained subject to existing cleanup. No formal screen-reader, physical-device or UAT result is claimed. |
 | Git | Changes are local and unpushed on `feat/public-pages-redesign`; no merge, deployment or teammate review occurred. |
+
+## Record 44 — Searchable and creatable book categories
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; improve Category selection in librarian Add Book and Edit catalog record forms. |
+| Actual prompt excerpt | “Replace the existing category input with a searchable, creatable dropdown”; include existing categories alphabetically, allow `+ Add new category`, trim whitespace, prevent case-insensitive duplicates, persist new categories, and reflect them in student filters without unnecessary schema changes. |
+| Inspection | The existing schema stores `books.category` as nullable text and already derives student filter options from catalog rows. No category registry table existed, so the existing architecture was retained. |
+| Changes | Added `src/app/ui/category-combobox.tsx` with accessible combobox/listbox behavior, keyboard navigation, sorted options and a custom-category option. Passed database-derived categories into `BookForm` for Add/Edit. Added server-side trimming and canonicalization against existing book categories in `src/app/actions/catalog.ts`; preserved existing records and permissions. Student catalog options now deduplicate case-insensitively and sort with base sensitivity. Explicit submit types preserve server-action submission behavior. |
+| Verification | Focused synthetic browser test passed custom category creation, trimming, edit persistence, case-insensitive duplicate reuse, student-filter visibility and 390px layout; test rows were removed. `npm run test:catalog:browser`, `npm run test:catalog:access`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, lint, TypeScript and production build passed. |
+| Limitations and security | Existing category variants are not rewritten; future values reuse an existing canonical value. No schema, migration, RLS, authentication, transaction, policy, Gemini or external-service change was made. No credentials were printed or committed. |
+| Git | Work remains local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |

@@ -25,7 +25,12 @@ export default async function StudentCatalogPage({ searchParams }: { searchParam
   const category = params.category ?? "";
   const availability = params.availability === "available" || params.availability === "unavailable" ? params.availability : "";
   const { books, error } = await getCatalogBooks();
-  const categories = [...new Set(books.map((book) => book.category).filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b));
+  const categoryMap = new Map<string, string>();
+  for (const value of books.map((book) => book.category?.trim()).filter((item): item is string => Boolean(item))) {
+    const key = value.toLocaleLowerCase();
+    if (!categoryMap.has(key)) categoryMap.set(key, value);
+  }
+  const categories = [...categoryMap.values()].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
   const filtered = books.filter((book) => {
     const matchesText = !query || `${book.title} ${book.author}`.toLocaleLowerCase().includes(query.toLocaleLowerCase());
     const matchesCategory = !category || book.category === category;

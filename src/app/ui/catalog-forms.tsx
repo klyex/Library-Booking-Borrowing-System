@@ -13,6 +13,7 @@ import {
   type CatalogActionState,
 } from "@/app/actions/catalog";
 import { useConfirmSubmit } from "@/app/ui/confirmation-dialog";
+import { CategoryCombobox } from "@/app/ui/category-combobox";
 
 const initialState: CatalogActionState = {};
 const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
@@ -23,15 +24,15 @@ function Feedback({ state }: { state: CatalogActionState }) {
   return <p role={state.error ? "alert" : "status"} className={`mt-3 rounded-lg px-3 py-2 text-sm ${state.error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{state.error ?? state.success}</p>;
 }
 
-export function BookForm({ book }: { book?: { id: string; title: string; author: string; category: string | null } }) {
+export function BookForm({ book, categories = [] }: { book?: { id: string; title: string; author: string; category: string | null }; categories?: string[] }) {
   const action = book ? updateBookAction : createBookAction;
   const [state, formAction, pending] = useActionState(action, initialState);
   return <form action={formAction} className="grid gap-4 sm:grid-cols-2">
     {book ? <input type="hidden" name="id" value={book.id} /> : null}
     <label className="text-sm font-semibold text-slate-700">Title<input className={inputClass} name="title" required maxLength={200} defaultValue={book?.title ?? ""} /></label>
     <label className="text-sm font-semibold text-slate-700">Author<input className={inputClass} name="author" required maxLength={200} defaultValue={book?.author ?? ""} /></label>
-    <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span className="font-normal text-slate-500">(optional)</span><input className={inputClass} name="category" maxLength={100} defaultValue={book?.category ?? ""} /></label>
-    <div className="sm:col-span-2"><button className={buttonClass} disabled={pending}>{pending ? "Saving…" : book ? "Save changes" : "Add book"}</button><Feedback state={state} /></div>
+    <label htmlFor={book ? `category-${book.id}` : "category-new"} className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span className="font-normal text-slate-500">(optional)</span><CategoryCombobox id={book ? `category-${book.id}` : "category-new"} name="category" value={book?.category} categories={categories} /></label>
+    <div className="sm:col-span-2"><button type="submit" className={buttonClass} disabled={pending}>{pending ? "Saving…" : book ? "Save changes" : "Add book"}</button><Feedback state={state} /></div>
   </form>;
 }
 
