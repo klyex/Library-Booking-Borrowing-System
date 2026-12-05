@@ -5,7 +5,7 @@ import { cancelReservationAction, requestReservationAction, reviewReservationAct
 import { useConfirmSubmit } from "@/app/ui/confirmation-dialog";
 
 const initialState: ReservationActionState = {};
-const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-teal-800 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:opacity-60";
+const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-library-blue px-4 py-2 text-sm font-semibold text-white hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue disabled:opacity-60";
 const requestButtonClass = "inline-flex min-h-10 items-center justify-center rounded-xl bg-library-blue px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue disabled:opacity-60";
 
 function Feedback({ state }: { state: ReservationActionState }) {
@@ -30,7 +30,7 @@ export function CancelReservationForm({ reservationId, status }: { reservationId
   if (status !== "requested" && status !== "approved") return <Feedback state={state} />;
   return <><form action={action} onSubmit={(event) => confirmation.request(event, { title: "Cancel reservation?", description: "Your reservation will be cancelled, and the physical copy will become available to other students.", cancelLabel: "Keep reservation", confirmLabel: "Cancel reservation", variant: "destructive" })} className="mt-3">
     <input type="hidden" name="reservationId" value={reservationId} />
-    <button className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" disabled={pending}>{pending ? "Cancelling…" : "Cancel reservation"}</button>
+    <button className="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue" disabled={pending}>{pending ? "Cancelling…" : "Cancel reservation"}</button>
     <Feedback state={state} />
   </form>{confirmation.dialog}</>;
 }

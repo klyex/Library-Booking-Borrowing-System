@@ -15,8 +15,8 @@ import {
 import { useConfirmSubmit } from "@/app/ui/confirmation-dialog";
 
 const initialState: CatalogActionState = {};
-const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
-const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-teal-800 px-4 text-sm font-semibold text-white hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
+const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
+const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-library-blue px-4 text-sm font-semibold text-white hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
 
 function Feedback({ state }: { state: CatalogActionState }) {
   if (!state.error && !state.success) return null;

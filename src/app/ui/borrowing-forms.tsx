@@ -5,8 +5,8 @@ import { createBookLoanAction, returnBookLoanAction, type BorrowingActionState }
 import { useConfirmSubmit } from "@/app/ui/confirmation-dialog";
 
 const initialState: BorrowingActionState = {};
-const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
-const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-teal-800 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:opacity-60";
+const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
+const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-library-blue px-4 py-2 text-sm font-semibold text-white hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue disabled:opacity-60";
 
 function Feedback({ state }: { state: BorrowingActionState }) {
   if (!state.error && !state.success) return null;
@@ -33,7 +33,7 @@ export function ReturnForm({ borrowingId, title }: { borrowingId: string; title:
   const confirmation = useConfirmSubmit();
   return <><form action={formAction} onSubmit={(event) => confirmation.request(event, { title: "Record this return?", description: `Record the return of “${title}”. The borrowing history will remain available.`, cancelLabel: "Keep loan open", confirmLabel: "Record return", variant: "primary", context: title })}>
     <input type="hidden" name="borrowingId" value={borrowingId} />
-    <button className="min-h-10 rounded-lg border border-teal-800 px-3 text-sm font-semibold text-teal-900 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" disabled={pending}>{pending ? "Recording…" : "Record return"}</button>
+    <button className="min-h-10 rounded-lg border border-library-blue px-3 text-sm font-semibold text-library-blue hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue" disabled={pending}>{pending ? "Recording…" : "Record return"}</button>
     <Feedback state={state} />
   </form>{confirmation.dialog}</>;
 }
