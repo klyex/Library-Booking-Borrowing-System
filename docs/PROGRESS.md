@@ -455,6 +455,12 @@ The user reported personally testing the deployed application as an actual user.
 - A production-browser form check also confirmed native empty login and registration validation, an invalid synthetic credential error state, and the clear registration mismatch message `The passwords do not match.` No account was created.
 - Remaining limits: browser borrowing/return workflow evidence is incomplete until Supabase Auth connectivity is stable; formal screen-reader, physical-device, UAT, pilot and institutional-policy validation remain unperformed. The nullable `books.category` column still permits nulls for privileged direct writes even though application Add/Edit paths require a category. Verdict: **CONDITIONALLY READY** for deployment review, pending the hosted Auth/browser borrowing rerun and manual accessibility/evaluation evidence. No deployment was initiated.
 
+### QA blocker resolution (2026-12-06)
+
+- Bounded diagnostics reached the configured Supabase Auth health endpoint three times with HTTP 200 responses. Five direct synthetic student sign-ins also succeeded. The repeated browser borrowing failures were isolated to Node's default DNS/IPv6 resolution path while two Supabase Auth clients were active in one test process.
+- Reran `test-borrowing-browser.mjs` with `NODE_OPTIONS=--dns-result-order=ipv4first` and the canonical `PHASE9_TEST_BASE_URL=http://localhost:3000`. The complete browser workflow passed: reservation, librarian approval, pickup/loan creation, due date, overdue identification, return, restored availability, history and administrator report visibility. Exact test-owned records were removed.
+- No application, database, RLS, authentication or external-service change was required. The test-environment command is documented for repeatability. With the browser borrowing blocker resolved, the prototype remains conditionally ready because formal screen-reader, physical-device, UAT, pilot and institutional-policy validation are still pending.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.
