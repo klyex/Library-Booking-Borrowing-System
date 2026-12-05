@@ -448,3 +448,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run test:catalog:access`, `npm run test:catalog:browser`, `npm run test:public:contrast`, `npm run test:interface:accessibility`, `npm run test:auth`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. No browser console/page errors were observed. Screenshots are in `tmp/phase-2-2/`. |
 | Security and scope | Existing server-side reservation validation, Supabase RLS, availability calculation, role protection and synthetic-data safeguards were preserved. No credentials were printed or stored. |
 | Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |
+
+## Record 34 — Student Catalog and Book Details UI refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.2.1 Student Catalog and Book Details UI Refinement. |
+| Actual prompt excerpt | “Reduce oversized mobile book titles”; compact cards and details spacing; add clear filters; preserve reservation behavior; inspect the account chevron; verify normal/long, available/unavailable, empty/no-results and error states across 320–1920px; “Do not push, merge, deploy, or proceed to Phase 2.3.” |
+| Purpose | Address visual review feedback without changing catalog queries, reservation transactions, authentication, RLS, policies or Gemini behavior. |
+| Changes | Updated the student catalog and book-details presentation, added a shared reservation notice option for cards, and replaced the text chevron with an accessible SVG icon. Search/filter behavior and server actions were preserved. |
+| Evaluation | Synthetic long-content records wrapped naturally. Available and unavailable states, combined filters, Clear filters, details navigation, successful reservation, unavailable blocking, keyboard focus and all requested widths passed. Temporary fixtures were cleaned up and no `P221` test records remain. |
+| Verification | `npm run test:catalog:browser`, catalog access checks, public contrast, interface accessibility, Auth regression, lint, TypeScript and production build passed. No browser console/page or hydration errors were observed. Screenshots are in `tmp/phase-2-2-1/`. |
+| Security and scope | No credentials were printed or stored. No database schema, authentication, authorization, RLS, policy, transaction or Gemini code changed. |
+| Human review and Git | Human visual approval remains pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |

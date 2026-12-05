@@ -12,12 +12,12 @@ function Feedback({ state }: { state: ReservationActionState }) {
   return <p role={state.error ? "alert" : "status"} className={`mt-2 rounded-lg px-3 py-2 text-sm ${state.error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{state.error ?? state.success}</p>;
 }
 
-export function RequestReservationForm({ bookId, className = "" }: { bookId: string; className?: string }) {
+export function RequestReservationForm({ bookId, className = "", showNotice = true }: { bookId: string; className?: string; showNotice?: boolean }) {
   const [state, action, pending] = useActionState(requestReservationAction, initialState);
   return <form action={action} className="min-w-0">
     <input type="hidden" name="bookId" value={bookId} />
     <button className={`${requestButtonClass} ${className}`} disabled={pending}>{pending ? "Requesting…" : "Request an available copy"}</button>
-    <p className="mt-2 text-xs leading-5 text-slate-500">Prototype workflow: one available physical copy is assigned to this request. Staff review it before pickup.</p>
+    {showNotice ? <p className="mt-2 text-xs leading-5 text-slate-500">Prototype workflow: one available physical copy is assigned to this request. Staff review it before pickup.</p> : null}
     <Feedback state={state} />
   </form>;
 }
