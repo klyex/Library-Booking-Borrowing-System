@@ -618,6 +618,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Data integrity | The three intentional `SYNTHETIC DEMO` books remain categorized as Computer Science, History and Fiction. IDs, copies and linked reservation/borrowing history were preserved; temporary QA records were cleaned by their suites. No credentials or personal student records were printed. |
 | Limitations and verdict | Browser borrowing/return evidence is now complete with the documented IPv4-first test command. Formal screen-reader, physical-device, UAT, pilot and institutional-policy validation remain unperformed. `books.category` remains nullable for privileged direct writes; application Add/Edit validation is enforced. Overall verdict: **CONDITIONALLY READY** for deployment review. No push, merge or deployment occurred. |
 
+## Record 51 — Final authenticated responsive verification and release handoff
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; final authorized responsive verification and GitHub/Vercel release preparation. |
+| Verification | Three synthetic roles visited all 18 protected routes at six widths (108 checks). No horizontal overflow, console errors or Next.js development indicators were observed. Sixteen representative authenticated screenshots are in ignored `tmp/final-release-authenticated-2026-12-06/`. |
+| GitHub status | Secret/debug/diff checks passed. `feat/public-pages-redesign` was pushed to `origin/feat/public-pages-redesign`. `dev` and `main` were not modified. |
+| External-operation limitation | The computer-use browser could not determine the current Chrome URL with sufficient confidence. To preserve project/account isolation, no GitHub PR submission, merge, Vercel setting change or deployment was attempted. The PR comparison link is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`. |
+| Scope and evidence | No application, database, RLS, Auth, SMTP, API key, billing or unrelated project setting changed. Human manual review, physical-device testing, formal screen-reader testing, UAT, pilot evaluation and institutional-policy validation remain distinct and incomplete. |
+
 ## Record 49 — Consistent required book fields
 
 | Field | Record |

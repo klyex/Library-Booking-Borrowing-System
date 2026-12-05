@@ -463,6 +463,11 @@ The user reported personally testing the deployed application as an actual user.
 - No application, database, RLS, authentication or external-service change was required. The test-environment command is documented for repeatability. With the browser borrowing blocker resolved, the prototype remains conditionally ready because formal screen-reader, physical-device, UAT, pilot and institutional-policy validation are still pending.
 - Production smoke screenshots for the public landing, login and registration pages at 390px and 1440px are stored in ignored `tmp/final-qa-2026-12-06/`. They contain no credentials or personal records.
 
+### Final authenticated release verification (2026-12-06)
+
+- Using the three existing synthetic accounts, a production-mode local browser sweep visited all 18 protected Student, Librarian and Administrator routes at 320, 375, 390, 768, 1024 and 1440px: 108 route/viewport checks passed. No horizontal overflow, console errors or development indicators were detected. Representative authenticated screenshots (16 files) are stored in ignored `tmp/final-release-authenticated-2026-12-06/`.
+- The feature branch was pushed to `origin/feat/public-pages-redesign` after secret, debug and diff checks. The computer-use browser could not safely determine the current Chrome URL, so no GitHub pull request, merge, Vercel configuration change or deployment was attempted. Shared `dev` and `main` remain unchanged.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.
