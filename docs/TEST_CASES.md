@@ -332,3 +332,14 @@ The development-server browser attempt did not complete its sign-in flow; the sa
 | Production smoke check | Passed | `https://library-booking-borrowing-system.vercel.app/`, `/login` and `/register` returned HTTP 200 with no Next.js development indicators in the HTML. |
 | Screenshot evidence | Captured | Ignored `tmp/final-qa-2026-12-06/` contains public landing, login and registration screenshots at 390px and 1440px. |
 | Release readiness | Conditionally ready | Prototype deployment evidence is complete. Formal screen-reader, physical-device, UAT, pilot and institutional-policy validation remain pending; actual institutional adoption is not approved. |
+
+### Final GitHub and production release (2026-12-06)
+
+| Check | Result | Evidence |
+|---|---|---|
+| GitHub PR integration | Passed | PR [#15](https://github.com/klyex/Library-Booking-Borrowing-System/pull/15) merged `feat/public-pages-redesign` → `dev` as `712f7cd`; PR [#16](https://github.com/klyex/Library-Booking-Borrowing-System/pull/16) merged `dev` → `main` as `150d9c6`. |
+| Vercel deployment | Passed | Existing personal project reported Ready for main commit `150d9c6`: [deployment](https://vercel.com/kyla13/library-booking-borrowing-system/FpqwQBiVoLKdMnYPVwsAXbCHuVEh). |
+| Production catalog/reservations/admin/assistant | Passed | Production browser suites passed catalog (12), reservation (5), administrator (9), and assistant authorization/fallback checks. |
+| Production borrowing and return | Passed | Isolated UI smoke workflow passed reservation, approval, pickup, due date, overdue, return, restored availability, history and report verification; test rows were removed. |
+| Production Gemini | Passed | One authenticated production request returned `system_usage_ai` for a system-use question; answer text was not logged, and unsupported policy claims were absent. |
+| Production evidence | Captured | Six representative Student, Librarian and Administrator desktop/mobile screenshots are in ignored `tmp/final-production-2026-12-06/`. |
