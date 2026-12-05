@@ -626,6 +626,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | Production-mode Chrome checks passed for all three synthetic roles at 320/375/390/768/1024/1440px, including no overflow, no page errors, no development indicator, profile-menu containment and Catalog active-state preservation. Lint, TypeScript, build, Auth, interface accessibility, contrast and diff checks passed. |
 | Security and Git | Password actions, session invalidation, role authorization, Supabase integration and temporary librarian flow were not modified. No credentials were logged. Work remains local and unpushed on `feature/account-settings-password-change`. |
 
+## Record 56 — Shared profile dropdown refinement
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; align Account settings and Sign out in the shared profile dropdown without changing authentication behavior. |
+| Actual prompt excerpt | “Display Account settings as a full-width menu item with a Settings icon and neutral text; display Sign out as a full-width menu item with a LogOut icon and subtle red text; preserve Escape, outside-click dismissal and sign-out behavior.” |
+| Changes | Added a shared menu variant to `src/app/ui/logout-button.tsx` and replaced the shell’s native details interaction with one controlled profile menu in `src/app/ui/student-dashboard-shell.tsx`. Added shared icon rows, dividers, focus/hover states, keyboard Escape and outside-click dismissal. |
+| Evaluation | Production-mode Chrome checks passed for all three synthetic roles at desktop/mobile widths, including menu alignment, viewport containment, long-name wrapping, Escape, outside-click dismissal, sign-out confirmation cancellation and no overflow/page errors/development indicator. Auth, accessibility, contrast, lint, TypeScript, build and diff checks passed. |
+| Security and Git | Logout remains the existing server action and confirmation flow; no credentials or records were touched. Work remains local and unpushed on `feature/account-settings-password-change`. |
+
 ## Record 50 — Final comprehensive QA and pre-deployment verification
 
 | Field | Record |

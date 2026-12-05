@@ -498,6 +498,14 @@ The user reported personally testing the deployed application as an actual user.
 - `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Existing password verification, validation, session invalidation and temporary librarian workflows were not changed.
 - Work remains local on `feature/account-settings-password-change`; no push, merge or deployment occurred.
 
+## Profile dropdown UI refinement — 2026-12-06
+
+- Refined the shared profile menu in `src/app/ui/student-dashboard-shell.tsx` for all roles. Account settings is now a neutral full-width menu row with a Settings icon; Sign out is a full-width subtle-red row with a LogOut icon. Both use consistent touch targets, spacing, hover and focus styles with a compact divider and shadow.
+- Updated `src/app/ui/logout-button.tsx` with a menu variant while preserving the existing confirmation dialog and server logout action used elsewhere.
+- Replaced the native details-only interaction with controlled shared menu behavior that supports keyboard Escape, outside-click dismissal, focusable menu items, long-name wrapping and mobile viewport containment. No account, password, session, authorization, database or external-service behavior changed.
+- Production-mode Chrome checks passed for Student, Librarian and Administrator at desktop and mobile widths. Menu rows, icon/action alignment, viewport bounds, Escape, outside-click dismissal, sign-out confirmation cancellation, anonymous denial, no overflow, no page errors and no development indicator were verified. Screenshots are in ignored `tmp/profile-menu-ui-2026-12-06/`.
+- `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Work remains local and unpushed on `feature/account-settings-password-change`.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.

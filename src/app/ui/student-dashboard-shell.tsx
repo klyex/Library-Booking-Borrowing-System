@@ -53,7 +53,10 @@ export function AccountInitials({ displayName, role }: { displayName: string | n
 
 export function WorkspaceDashboardShell({ role, displayName, activeSlug, pageTitle: pageTitleOverride, children }: WorkspaceShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const profileButtonRef = useRef<HTMLButtonElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
   const pageTitle = pageTitleOverride ?? (activeSlug ? moduleForRole(role, activeSlug)?.label ?? `${roleLabel[role]} workspace` : "Overview");
 
   useEffect(() => {
@@ -69,6 +72,26 @@ export function WorkspaceDashboardShell({ role, displayName, activeSlug, pageTit
       document.body.style.overflow = "";
     };
   }, [drawerOpen]);
+
+  useEffect(() => {
+    if (!profileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setProfileOpen(false);
+        profileButtonRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) setProfileOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [profileOpen]);
 
   const navigationId = `${role}-mobile-nav`;
   return <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
@@ -87,7 +110,7 @@ export function WorkspaceDashboardShell({ role, displayName, activeSlug, pageTit
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex min-h-[68px] max-w-[1440px] items-center justify-between gap-3 px-4 py-2 sm:min-h-[72px] sm:px-7 sm:py-0 lg:px-10">
           <div className="flex min-w-0 items-center gap-3"><button type="button" aria-expanded={drawerOpen} aria-controls={navigationId} aria-label={`Open ${roleLabel[role].toLowerCase()} navigation`} onClick={() => setDrawerOpen(true)} className="grid size-11 shrink-0 place-items-center rounded-xl border border-slate-300 text-library-navy hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue lg:hidden"><span aria-hidden="true" className="text-xl">☰</span></button><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.16em] text-library-blue">{roleLabel[role]}</p><p className="truncate text-sm font-semibold text-slate-800">{pageTitle}</p></div></div>
-          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3"><div className="hidden min-w-0 items-center gap-2 sm:flex sm:text-right"><AccountInitials displayName={displayName} role={role} /><div className="min-w-0 max-w-64"><p data-testid={`${role}-account-name`} className="break-words text-sm font-semibold leading-5 text-slate-900">{displayName || roleLabel[role]}</p><p className="text-xs text-slate-500">{roleLabel[role]}</p></div></div><details className="group relative"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue"><span className="sm:hidden"><AccountInitials displayName={displayName} role={role} /></span><span className="sr-only">Account menu for {displayName || roleLabel[role]}</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-4 text-slate-500"><path d="m5 7.5 5 5 5-5" /></svg></summary><div className="absolute right-0 top-12 z-30 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-slate-200 bg-white p-4 shadow-xl"><p data-testid={`${role}-account-dropdown-name`} className="break-words text-sm font-semibold">{displayName || roleLabel[role]}</p><p className="mt-1 text-xs text-slate-500">{roleLabel[role]} account</p><Link href="/account-settings" className="mt-3 block rounded-lg px-3 py-2 text-sm font-semibold text-library-blue hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue">Account settings</Link><div className="my-3 border-t border-slate-100" /><LogoutButton /></div></details></div>
+          <div className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3"><div className="hidden min-w-0 items-center gap-2 sm:flex sm:text-right"><AccountInitials displayName={displayName} role={role} /><div className="min-w-0 max-w-64"><p data-testid={`${role}-account-name`} className="break-words text-sm font-semibold leading-5 text-slate-900">{displayName || roleLabel[role]}</p><p className="text-xs text-slate-500">{roleLabel[role]}</p></div></div><div ref={profileMenuRef} className="relative"><button ref={profileButtonRef} type="button" aria-expanded={profileOpen} aria-controls={`${role}-account-menu`} onClick={() => setProfileOpen((open) => !open)} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue"><span className="sm:hidden"><AccountInitials displayName={displayName} role={role} /></span><span className="sr-only">Account menu for {displayName || roleLabel[role]}</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`size-4 text-slate-500 transition-transform ${profileOpen ? "rotate-180" : ""}`}><path d="m5 7.5 5 5 5-5" /></svg></button>{profileOpen ? <div id={`${role}-account-menu`} role="menu" aria-label="Account menu" className="absolute right-0 top-12 z-30 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-slate-200 bg-white p-2 shadow-xl"><div className="px-3 py-2"><p data-testid={`${role}-account-dropdown-name`} className="break-words text-sm font-semibold text-slate-950">{displayName || roleLabel[role]}</p><p className="mt-0.5 text-xs text-slate-500">{roleLabel[role]} account</p></div><div className="my-1 border-t border-slate-100" /><Link href="/account-settings" role="menuitem" onClick={() => setProfileOpen(false)} className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-library-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0"><path d="M12 3.5 13.2 6a6.7 6.7 0 0 1 2.1.9l2.6-.8 1.6 2.7-1.9 1.8c.1.5.2.9.2 1.4s-.1 1-.2 1.4l1.9 1.8-1.6 2.7-2.6-.8a6.7 6.7 0 0 1-2.1.9L12 20.5l-3.1-.4-1.2-2.5a6.7 6.7 0 0 1-1.8-1.8l-2.7.2-.8-3 2.3-1.4a6.7 6.7 0 0 1 0-2.8L2.2 7.4l.8-3 2.7.2A6.7 6.7 0 0 1 8.9 2.8L12 2.5Z" /><circle cx="12" cy="12" r="2.5" /></svg><span>Account settings</span></Link><div className="my-1 border-t border-slate-100" /><LogoutButton variant="menu" /></div> : null}</div></div>
         </div>
       </header>
       <main id="main-content" className="mx-auto w-full max-w-[1440px] px-4 py-7 sm:px-7 sm:py-10 lg:px-10">{children}</main>

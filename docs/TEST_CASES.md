@@ -364,3 +364,9 @@ These are software/browser checks with synthetic accounts, not formal screen-rea
 - Passed profile-dropdown containment at 390px, sidebar exclusion for Account Settings, no Overview active state on `/account-settings`, and preserved Catalog active state.
 - Passed no-overflow, no page-error and no Next.js development-indicator checks. Screenshots are in ignored `tmp/account-settings-ui-refinement-2026-12-06/`.
 - Existing authentication/security checks remain separate: `npm run test:auth` passed role boundaries, refresh and logout; password-change success, invalid-password handling, global session invalidation and temporary librarian replacement were verified in the preceding Account Settings implementation check. Supabase access-token expiry remains subject to the existing proxy refresh behavior and provider/session limits; no new expiry policy was introduced.
+
+### Profile dropdown UI refinement — 2026-12-06
+
+- Passed Student, Librarian and Administrator menu checks at 1440px and 390px: neutral Settings row, subtle-red Sign out row, shared icons, consistent heights and viewport containment.
+- Passed Escape-to-close, outside-click dismissal, keyboard-focusable menu items, long-name wrapping and existing sign-out confirmation cancellation.
+- Passed anonymous protected-route denial, no horizontal overflow, no browser page errors and no production development indicator. Screenshots are in ignored `tmp/profile-menu-ui-2026-12-06/`.
