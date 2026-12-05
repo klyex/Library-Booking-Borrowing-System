@@ -604,6 +604,18 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
 | Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
 
+## Record 58 — Production logout hotfix
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; investigate and resolve the reported production failure where confirming Sign out from the shared profile menu did not terminate the session. |
+| Actual prompt excerpt | “Reproduce the exact production issue, establish the root cause, implement the smallest necessary hotfix, add confirmed-logout regression coverage for Student/Librarian/Administrator, deploy through the existing GitHub–Vercel workflow, and verify actual production logout.” |
+| Tool and investigation | Codex used repository inspection, Next.js source review, Playwright against the local production build and the deployed URL, GitHub CLI, and the existing Vercel status integration. Production reproduction showed the dialog opening and cancellation working while the confirm click produced no logout request. |
+| Root cause and edit | The shared profile menu's document `pointerdown` outside-click handler treated the portaled confirmation dialog as outside the menu, unmounting it before the confirm button's click event. Added `data-confirmation-dialog="true"` to the shared modal portal and ignored those modal pointer events in `src/app/ui/student-dashboard-shell.tsx`. Added `scripts/test-logout-browser.mjs` and the `test:logout:browser` package script. No auth, RLS, schema, credential or external-service change was made. |
+| Evaluation | Local production-mode regression passed all three roles at 1440/390px for cancellation, confirmed logout, redirect, refresh, protected-route denial, back-navigation denial and re-login. Required lint, TypeScript, build, Auth (after one bounded IPv4-first retry), interface accessibility, public contrast and diff checks passed. Production regression passed the same all-role desktop/mobile workflow after deployment. |
+| Git/deployment | PR #23 merged hotfix → `dev` as `64760e1c81a193cff4adffd5ccc64f471f13ae5b`; PR #24 merged `dev` → `main` as `9ebdad032896e0c830221eb4dc3daf32859565ef`. Vercel reported Ready for deployment `CjiS2RvXj2brMNS6zgaghAzdEEe2`. |
+| Evidence and limits | Sanitized screenshots are in ignored `tmp/logout-hotfix-production-2026-12-06/`. No temporary accounts or records were created. No passwords, tokens or secrets were printed. Formal screen-reader, physical-device, UAT, pilot and official-policy validation remain pending. |
+
 ## Record 54 — Account settings and secure password change
 
 | Field | Record |

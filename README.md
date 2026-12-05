@@ -18,7 +18,7 @@ The core transaction path is student reservation → librarian decision → pick
 
 ## Deployment status
 
-Production is available at [library-booking-borrowing-system.vercel.app](https://library-booking-borrowing-system.vercel.app) in the personal `kyla13` Vercel Hobby project. The latest Account Settings release is deployed from main commit `df311a1` (Vercel Ready deployment [B8kUkM8UBWybrpyRB6c3GLWmh26U](https://vercel.com/kyla13/library-booking-borrowing-system/B8kUkM8UBWybrpyRB6c3GLWmh26U)). It uses the existing development Supabase project and synthetic demonstration data; it is not ready for real library or student records. The user reported manual role and module checks on 2026-11-29, including a failed mobile responsiveness test. See [actual software and user-reported checks](docs/TEST_CASES.md) and [progress](docs/PROGRESS.md).
+Production is available at [library-booking-borrowing-system.vercel.app](https://library-booking-borrowing-system.vercel.app) in the personal `kyla13` Vercel Hobby project. The latest main commit is `9ebdad032896e0c830221eb4dc3daf32859565ef`, deployed as Vercel Ready deployment [CjiS2RvXj2brMNS6zgaghAzdEEe2](https://vercel.com/kyla13/library-booking-borrowing-system/CjiS2RvXj2brMNS6zgaghAzdEEe2). It includes the production logout-confirmation hotfix and the repeatable `test:logout:browser` regression suite. It uses the existing development Supabase project and synthetic demonstration data; it is not ready for real library or student records. The user reported manual role and module checks on 2026-11-29, including a failed mobile responsiveness test. See [actual software and user-reported checks](docs/TEST_CASES.md) and [progress](docs/PROGRESS.md).
 
 In six chatbot retests reported by the user on 2026-11-29, reservation, cancellation, and return questions received Gemini-generated system-use guidance; due-date navigation received the verified FAQ fallback; borrowing duration received the official-policy fallback; and an unrelated question was refused. These outcomes are not official policy answers. User-reported manual results are attributed separately from automated checks in `docs/TEST_CASES.md`.
 
@@ -50,6 +50,7 @@ npm run lint
 npx tsc --noEmit
 npm run test:db
 npm run test:auth
+npm run test:logout:browser
 npm run test:auth-email-limits
 npm run test:catalog:access
 npm run test:catalog:browser
