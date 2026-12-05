@@ -637,6 +637,17 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Browser limitation | The authenticated Chrome/Vercel window repeatedly failed the computer-use safety check because its current URL could not be determined with sufficient confidence. No browser form was submitted and no unverified account/project was accessed. |
 | Result | No GitHub PR, merge, Vercel configuration change or deployment was performed. `dev`, `main`, production settings and unrelated projects remain unchanged. The comparison URL is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`. |
 
+## Record 53 — GitHub integration and production deployment
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; complete the authorized Library Desk GitHub integration and deploy the verified academic prototype. |
+| GitHub | GitHub CLI 2.106.1 authenticated as `klyex` for the private repository. PR #15 (`feat/public-pages-redesign` → `dev`) merged as `712f7cd2f945591b736ba7fbfccb11fed5544a0f`; PR #16 (`dev` → `main`) merged as `150d9c6910e98cceb047f78c2e55708bea4226f6`. Vercel and preview checks passed; no reviewer approval was fabricated. |
+| Vercel | Existing `kyla13` Library Desk project deployed main commit `150d9c6` with successful Vercel status. Deployment: `https://vercel.com/kyla13/library-booking-borrowing-system/FpqwQBiVoLKdMnYPVwsAXbCHuVEh`. Stable production URL returned HTTP 200 for `/`, `/login` and `/register`; no development indicators were present. |
+| Production smoke | Catalog browser 12 checks, reservation browser 5 checks, administrator browser 9 checks and assistant browser safeguards passed against production. A custom UI-only synthetic transaction workflow passed reservation persistence, approval, borrowing, due date, overdue, return, restored availability, history and administrator report checks. One direct production Gemini request returned `system_usage_ai`, referenced Book catalog guidance and contained no unsupported policy claim. |
+| Supabase/data integrity | Auth health and service status remained healthy. The three intentional demonstration books retained their categories, copies, reservation history and borrowing history. Temporary production smoke records were removed. No schema, RLS, Auth, SMTP, API key or billing configuration changed. |
+| Limitations | The existing borrowing harness remains sensitive to intermittent Node/Supabase Auth fetch behavior; the custom production workflow passed without bypassing application authorization. SMTP-dependent email recovery, formal screen-reader/physical-device testing, UAT, pilot evaluation and institutional policy validation remain pending. |
+
 ## Record 49 — Consistent required book fields
 
 | Field | Record |

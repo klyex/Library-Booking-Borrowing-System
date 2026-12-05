@@ -473,6 +473,13 @@ The user reported personally testing the deployed application as an actual user.
 - Rechecked repository-scoped automation: GitHub CLI is unavailable, and the available connected GitHub tool exposes pull-request diagnostics only. The authorized Chrome window again failed the computer-use URL-safety check. No PR was created, no merge was attempted, and no Vercel action was performed against an unverified browser target.
 - `feat/public-pages-redesign` remains pushed and synchronized at `0de2e571eff780d324619fa9ead1044374dec3a1` before this documentation-only handoff commit. `dev` and `main` remain unchanged. The safe comparison URL is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`.
 
+### Final production release (2026-12-06)
+
+- PR #15 merged `feat/public-pages-redesign` into `dev` as `712f7cd2f945591b736ba7fbfccb11fed5544a0f`. PR #16 merged `dev` into `main` as `150d9c6910e98cceb047f78c2e55708bea4226f6`. No reviewer approval was fabricated; both PR check sets passed.
+- The existing Vercel project deployed main commit `150d9c6` with Ready status. Deployment link: `https://vercel.com/kyla13/library-booking-borrowing-system/FpqwQBiVoLKdMnYPVwsAXbCHuVEh`. Production URL: `https://library-booking-borrowing-system.vercel.app/`.
+- Production browser smoke passed catalog (12), reservations (5), administrator (9), assistant safety/fallback checks, and a custom isolated borrowing workflow covering reservation, approval, pickup, due date, overdue, return, restored availability, history and administrator reporting. A direct production Gemini request returned `system_usage_ai` with grounded system-use guidance and no unsupported policy claims. Temporary production test rows were cleaned.
+- Production screenshots are stored in ignored `tmp/final-production-2026-12-06/` (Student, Librarian and Administrator desktop/mobile representatives). Supabase connectivity and demonstration-record integrity were rechecked; all three intentional demonstration books and linked history remain intact, and no temporary smoke rows remain.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.
