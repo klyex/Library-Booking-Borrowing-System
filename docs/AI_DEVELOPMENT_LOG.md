@@ -616,6 +616,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Security and limits | No password, token, secret key or personal student record was printed or committed. The current password is verified through a non-persisting server-side Supabase Auth client; no recovery or email flow was added. Formal screen-reader, physical-device, UAT, pilot and SMTP/staff-invitation delivery evidence remain pending. |
 | Git | Work remains local on `feature/account-settings-password-change`; no push, merge, deployment or external setting change occurred. |
 
+## Record 55 — Account Settings UI refinement
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; polish the existing Account Settings page and correct its navigation active state without changing authentication behavior. |
+| Actual prompt excerpt | “Remove the redundant uppercase ACCOUNT eyebrow; use the existing initials avatar; compact the password form; align Update password on desktop; keep Account Settings in the profile dropdown; do not change password verification or authorization.” |
+| Changes | Updated `src/app/account-settings/page.tsx` for compact hierarchy, avatar details, concise copy and responsive form width. Exported the existing shell initials component for reuse, passed an account-settings sentinel active slug so Overview is not highlighted, and kept the profile dropdown/sidebar structure unchanged. The account-mode button now reads `Update password` and is right-aligned on desktop/full-width on mobile. |
+| Verification | Production-mode Chrome checks passed for all three synthetic roles at 320/375/390/768/1024/1440px, including no overflow, no page errors, no development indicator, profile-menu containment and Catalog active-state preservation. Lint, TypeScript, build, Auth, interface accessibility, contrast and diff checks passed. |
+| Security and Git | Password actions, session invalidation, role authorization, Supabase integration and temporary librarian flow were not modified. No credentials were logged. Work remains local and unpushed on `feature/account-settings-password-change`. |
+
 ## Record 50 — Final comprehensive QA and pre-deployment verification
 
 | Field | Record |

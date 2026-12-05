@@ -35,8 +35,8 @@ export function PasswordChangeForm({ mode = "temporary" }: { mode?: "temporary" 
         {clientError ? <span role="alert" className="text-red-700">{clientError}</span> : null}
         {!clientError && state.error ? <span role="alert" className="text-red-700">{state.error}</span> : null}
       </p>
-      <button type="submit" disabled={pending} className="min-h-11 rounded-xl bg-library-blue px-4 font-semibold text-white hover:bg-library-blue-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue">
-        {pending ? "Updating…" : mode === "temporary" ? "Replace temporary password" : "Change password"}
+      <button type="submit" disabled={pending} className="min-h-11 w-full rounded-xl bg-library-blue px-4 font-semibold text-white hover:bg-library-blue-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue sm:w-auto sm:justify-self-end">
+        {pending ? "Updating…" : mode === "temporary" ? "Replace temporary password" : "Update password"}
       </button>
     </form>
   );

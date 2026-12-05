@@ -490,6 +490,14 @@ The user reported personally testing the deployed application as an actual user.
 - `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Production-mode screenshots contain no Next.js development indicator. Work is local on `feature/account-settings-password-change`; no push, merge or deployment was performed.
 - Owner-reported manual evidence from 2026-11-29 is preserved separately: deployed student registration succeeded, a confirmation email was received, the link verified the address, the user was redirected to Student Dashboard, and the expected name/email appeared. This is user-reported evidence, not independent SMTP/password-recovery or staff-invitation verification.
 
+## Account Settings UI refinement — 2026-12-06
+
+- Removed the redundant Account eyebrow, shortened the page description, tightened the two cards, added the shared initials avatar and clearer read-only name/email/role hierarchy, narrowed the password form, shortened its guidance, and changed the account-mode action to a compact desktop-aligned `Update password` button that remains full-width on mobile.
+- Account Settings remains available only from the upper-right profile dropdown; it is not in the sidebar. Passing `activeSlug="account-settings"` prevents Overview from being marked active while preserving active states on catalog and other module routes.
+- Production-mode Chrome verification covered Student, Librarian and Administrator at 320, 375, 390, 768, 1024 and 1440px. All responsive checks passed with no horizontal overflow, page errors, or development indicator. Profile dropdown bounds stayed within the 390px viewport, and catalog retained its active navigation state. Updated screenshots are in ignored `tmp/account-settings-ui-refinement-2026-12-06/`.
+- `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Existing password verification, validation, session invalidation and temporary librarian workflows were not changed.
+- Work remains local on `feature/account-settings-password-change`; no push, merge or deployment occurred.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.

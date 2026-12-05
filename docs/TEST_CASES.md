@@ -357,3 +357,10 @@ The development-server browser attempt did not complete its sign-in flow; the sa
 | Responsive account page | Passed | Production-mode Chrome screenshots at 390px and 1440px for all three roles are in ignored `tmp/account-settings-2026-12-06/`; no overflow or Next.js indicator was observed. |
 
 These are software/browser checks with synthetic accounts, not formal screen-reader, physical-device, UAT, pilot or satisfaction evidence. The owner separately reported on 2026-11-29 that student registration, confirmation-link verification and Student Dashboard redirect succeeded in the deployed app; this report does not independently verify SMTP limits, password recovery or staff invitation delivery.
+
+### Account Settings UI refinement — 2026-12-06
+
+- Passed production-mode responsive checks for all three roles at 320, 375, 390, 768, 1024 and 1440px.
+- Passed profile-dropdown containment at 390px, sidebar exclusion for Account Settings, no Overview active state on `/account-settings`, and preserved Catalog active state.
+- Passed no-overflow, no page-error and no Next.js development-indicator checks. Screenshots are in ignored `tmp/account-settings-ui-refinement-2026-12-06/`.
+- Existing authentication/security checks remain separate: `npm run test:auth` passed role boundaries, refresh and logout; password-change success, invalid-password handling, global session invalidation and temporary librarian replacement were verified in the preceding Account Settings implementation check. Supabase access-token expiry remains subject to the existing proxy refresh behavior and provider/session limits; no new expiry policy was introduced.
