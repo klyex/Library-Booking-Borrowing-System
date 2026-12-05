@@ -59,22 +59,22 @@ export function StudentDashboardShell({ displayName, activeSlug, children }: Stu
   }, [drawerOpen]);
 
   return <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
-    <aside className="hidden w-72 shrink-0 bg-library-navy px-5 py-7 lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">
+    <aside data-testid="student-desktop-sidebar" className="hidden w-64 shrink-0 bg-library-navy px-4 py-6 lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto">
       <LibraryMark light />
-      <div className="mt-12"><StudentNavigation activeSlug={activeSlug} /></div>
+      <div className="mt-10"><StudentNavigation activeSlug={activeSlug} /></div>
     </aside>
     {drawerOpen ? <div className="fixed inset-0 z-40 lg:hidden" role="presentation">
       <button type="button" aria-label="Close student navigation" className="absolute inset-0 bg-library-navy/60" onClick={() => setDrawerOpen(false)} />
-      <aside id="student-mobile-nav" role="dialog" aria-modal="true" aria-label="Student navigation" className="relative flex h-full w-[min(20rem,88vw)] flex-col bg-library-navy px-5 py-6 shadow-2xl">
+      <aside id="student-mobile-nav" data-testid="student-mobile-drawer" role="dialog" aria-modal="true" aria-label="Student navigation" className="relative flex h-full w-[min(19rem,88vw)] flex-col bg-library-navy px-4 py-5 shadow-2xl">
         <div className="flex items-center justify-between gap-3"><LibraryMark light /><button ref={closeButtonRef} type="button" aria-label="Close student navigation" onClick={() => setDrawerOpen(false)} className="grid size-11 shrink-0 place-items-center rounded-xl text-2xl text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-gold">×</button></div>
-        <div className="mt-10"><StudentNavigation activeSlug={activeSlug} onNavigate={() => setDrawerOpen(false)} /></div>
+        <div className="mt-8"><StudentNavigation activeSlug={activeSlug} onNavigate={() => setDrawerOpen(false)} /></div>
       </aside>
     </div> : null}
     <div className="min-w-0 flex-1">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex min-h-[72px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-7 lg:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-3 sm:min-h-[72px] sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-7 sm:py-0 lg:px-10">
           <div className="flex min-w-0 items-center gap-3"><button type="button" aria-expanded={drawerOpen} aria-controls="student-mobile-nav" aria-label="Open student navigation" onClick={() => setDrawerOpen(true)} className="grid size-11 shrink-0 place-items-center rounded-xl border border-slate-300 text-library-navy hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue lg:hidden"><span aria-hidden="true" className="text-xl">☰</span></button><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.16em] text-library-blue">Student workspace</p><p className="truncate text-sm font-semibold text-slate-800">{pageTitle}</p></div></div>
-          <div className="flex shrink-0 items-center gap-3"><div className="hidden text-right sm:block"><p className="max-w-40 truncate text-sm font-semibold text-slate-900">{displayName || "Student"}</p><p className="text-xs text-slate-500">Student</p></div><details className="group relative"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue"><Initials displayName={displayName} /><span aria-hidden="true" className="hidden text-slate-500 sm:inline">⌄</span></summary><div className="absolute right-0 top-12 z-30 w-56 rounded-xl border border-slate-200 bg-white p-4 shadow-xl"><p className="truncate text-sm font-semibold">{displayName || "Student"}</p><p className="mt-1 text-xs text-slate-500">Signed in as student</p><div className="my-3 border-t border-slate-100" /><LogoutButton /></div></details><div className="hidden sm:block"><LogoutButton /></div></div>
+          <div className="flex w-full min-w-0 items-center justify-between gap-3 sm:w-auto sm:justify-end"><div className="flex min-w-0 items-center gap-2 sm:text-right"><Initials displayName={displayName} /><div className="min-w-0 max-w-[calc(100vw-8rem)] sm:max-w-64"><p data-testid="student-account-name" className="break-words text-sm font-semibold leading-5 text-slate-900">{displayName || "Student"}</p><p className="text-xs text-slate-500">Student</p></div></div><details className="group relative"><summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue"><span className="sr-only">Account menu for {displayName || "Student"}</span><span aria-hidden="true" className="text-slate-500">⌄</span></summary><div className="absolute right-0 top-12 z-30 w-56 rounded-xl border border-slate-200 bg-white p-4 shadow-xl"><p className="break-words text-sm font-semibold">{displayName || "Student"}</p><p className="mt-1 text-xs text-slate-500">Signed in as student</p><div className="my-3 border-t border-slate-100" /><LogoutButton /></div></details><div className="hidden sm:block"><LogoutButton /></div></div>
         </div>
       </header>
       <main id="main-content" className="mx-auto w-full max-w-[1440px] px-4 py-7 sm:px-7 sm:py-10 lg:px-10">{children}</main>
