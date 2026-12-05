@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:db": "node scripts/test-database.mjs",
     "test:auth": "node scripts/test-auth.mjs",
+    "test:logout:browser": "node scripts/test-logout-browser.mjs",
     "test:auth-email-limits": "node scripts/test-email-delivery-limits.mjs",
     "test:catalog:access": "node scripts/test-catalog-access.mjs",
     "test:catalog:browser": "node scripts/test-catalog-browser.mjs",
