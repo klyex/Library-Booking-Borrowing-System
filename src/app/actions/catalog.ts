@@ -13,12 +13,24 @@ function field(formData: FormData, name: string) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function validBook(formData: FormData) {
+function parseBook(formData: FormData): { book?: { title: string; author: string; category: string | null }; error?: string } {
   const title = field(formData, "title");
   const author = field(formData, "author");
   const category = field(formData, "category");
-  if (!title || !author) return null;
-  return { title, author, category: category || null };
+  if (!title) return { error: "Please enter a title." };
+  if (!author) return { error: "Please enter an author." };
+  if (!category) return { error: "Please select or add a category." };
+  if (category.length > 100) return { error: "Category must be 100 characters or fewer." };
+  return { book: { title, author, category } };
+}
+
+async function canonicalCategory(supabase: Awaited<ReturnType<typeof staffClient>>, category: string | null) {
+  if (!category) return { category: null as string | null };
+  const { data, error } = await supabase.from("books").select("category").not("category", "is", null).limit(1000);
+  if (error) return { error: "Categories could not be checked. Please try again." };
+  const normalized = category.trim().toLocaleLowerCase();
+  const existing = (data ?? []).map((row) => typeof row.category === "string" ? row.category.trim() : "").find((value) => value && value.toLocaleLowerCase() === normalized);
+  return { category: existing ?? category.trim() };
 }
 
 async function staffClient() {
@@ -39,10 +51,13 @@ function refreshCatalog() {
 }
 
 export async function createBookAction(_previous: CatalogActionState, formData: FormData): Promise<CatalogActionState> {
-  const book = validBook(formData);
-  if (!book) return { error: "Title and author are required." };
+  const parsed = parseBook(formData);
+  if (parsed.error || !parsed.book) return { error: parsed.error };
+  const book = parsed.book;
   const supabase = await staffClient();
-  const { error } = await supabase.from("books").insert(book);
+  const category = await canonicalCategory(supabase, book.category);
+  if (category.error) return { error: category.error };
+  const { error } = await supabase.from("books").insert({ ...book, category: category.category });
   if (error) return mutationError("The book could not be added. Check the fields and try again.", error.code);
   refreshCatalog();
   return { success: "Book added to the inventory." };
@@ -50,10 +65,14 @@ export async function createBookAction(_previous: CatalogActionState, formData: 
 
 export async function updateBookAction(_previous: CatalogActionState, formData: FormData): Promise<CatalogActionState> {
   const id = field(formData, "id");
-  const book = validBook(formData);
-  if (!id || !book) return { error: "Book, title, and author are required." };
+  const parsed = parseBook(formData);
+  if (!id) return { error: "Book, title, and author are required." };
+  if (parsed.error || !parsed.book) return { error: parsed.error };
+  const book = parsed.book;
   const supabase = await staffClient();
-  const { error } = await supabase.from("books").update(book).eq("id", id);
+  const category = await canonicalCategory(supabase, book.category);
+  if (category.error) return { error: category.error };
+  const { error } = await supabase.from("books").update({ ...book, category: category.category }).eq("id", id);
   if (error) return mutationError("The book could not be updated. Please try again.", error.code);
   refreshCatalog();
   return { success: "Book details updated." };

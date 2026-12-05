@@ -317,3 +317,365 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Evaluation and changes | User reported the listed role/module tests and six chatbot outcomes. These are attributed to the user and were not independently observed. The mobile test was reported failed; details needed to reproduce it are absent. ChatGPT use is not evidenced in the available Codex conversation/project log, so no ChatGPT prompt was added. The final set contains documentation only; `git diff --check` and a local Markdown link-target scan passed. A safe credential scan found no key-pattern or configured secret-value matches in the Markdown; `.env.local`, references, and the staging directory are untracked/ignored. Application tests/build were not rerun because no application files changed. |
 | Remaining manual evidence | Team must add a genuine ChatGPT interaction only if one exists (or complete and log an actual task); capture mobile failure device/browser/viewport/page and reproduction; complete official scope form, video, instructor repository access, and any instructor approval or evaluation only when actually obtained. |
 | GitHub/deployment evidence | Pending documentation edits were committed as `612c2e1`. The Phase 15 branch history was merged into `docs/final-submission-evidence` as `33a4332` and pushed to the private repository with upstream tracking; follow-up documentation-only commits were pushed afterward. `main` remains at `081f879`; integration PR/review/merge is still pending. GitHub pushes automatically triggered Vercel Preview deployments for documentation commits `33a4332`, `feb7123`, and `7b15eb3`, all shown Ready. No production deployment was triggered by these branch pushes and no separate deployment was initiated. No teammate review is claimed. |
+
+## Record 24 — Public-facing page and authentication UI redesign
+
+| Field | Record |
+|---|---|
+| Date | 2026-12-03. |
+| Tool | Codex, PowerShell, Next.js 16.4.6, npm, TypeScript, ESLint, and Playwright with installed Google Chrome. |
+| Actual user prompt excerpt | “Redesign and polish the existing public-facing pages … while preserving all existing functionality, security, and business logic”; redesign the landing, sign-in, and student registration pages; implement independent password visibility controls; test at 320, 375, 390, 768, 1024, 1440, and 1920 pixels. |
+| Purpose | Improve public presentation and authentication usability without changing authentication behavior or other modules. |
+| Evaluation | Lint, TypeScript, and production build passed. The existing accessibility suite passed all 18 role pages and 3 public pages; focused checks passed 21 public route/viewport combinations, empty validation, password toggles, server mismatch validation, keyboard focus, and browser error checks. The first direct `test:auth` run had a transient fetch failure; the immediate rerun passed all synthetic role checks. Results and screenshots are recorded in `docs/PROGRESS.md`. |
+| Changes | Added shared branding/header/footer, an auth split layout, a reusable local `PasswordInput`, an original local SVG illustration, and public color tokens. Updated only `/`, `/login`, `/register`, and their UI styling. Existing server actions, role redirects, database, dashboards, and provider integration were not changed. |
+| Security and limits | Existing synthetic accounts were used only by the existing auth/accessibility suites; their values were read from ignored `.env.local` and not displayed. New registration mismatch validation returned before any Supabase account-creation request. No production settings or records were modified. Production was viewed only to capture baseline screenshots; no deployment, push, PR, or merge occurred. Contrast was visually checked, not certified by a formal WCAG audit. |
+| Git and review | Created `feat/public-pages-redesign` from `main` at `59b5605`. Changes are prepared for user review. No teammate review or approval is claimed. |
+| Screenshot evidence | Before: `tmp/public-pages-redesign/before/`; after: `tmp/public-pages-redesign/`. Both sets contain landing, login, and registration screenshots at desktop and mobile sizes. These files are ignored by Git. |
+
+## Record 25 — Public-page visual bug fixes and contrast audit
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-03; Phase 1.1 Public Pages Visual Bug Fixes and Contrast Audit. |
+| Tool | Codex, PowerShell, Next.js 16.4.6, npm, TypeScript, ESLint, and Playwright with installed Google Chrome. |
+| Actual prompt excerpt | “Investigate the root cause” of invisible public buttons; “fix primary and secondary buttons”; make the footer CTA solid and readable; improve branding/icon contrast; audit `/`, `/login`, and `/register`; test default, hover, focus, active and disabled states at 320–1920 px; “Do not merge or deploy yet.” |
+| Purpose | Correct the reported default-state contrast defects through a shared public action style contract, while preserving all authentication behavior and other modules. |
+| Root cause analysis and changes | Repeated utility bundles did not provide one explicit public action contract for default and interactive states. The reported deployed defect was not reproducible in the rebuilt local production app, so this is a code-structure finding rather than a claim about a production-only cause. Added `.public-primary-button`, `.public-secondary-button` and `.public-cta-button` in `globals.css` with explicit palette values and states; migrated header, hero, footer, login and registration actions; changed the footer CTA to muted gold on navy; strengthened the AI feature icon with amber contrast. No `!important` rules or dependencies were added. |
+| Evaluation | Computed browser colors and contrast passed: primary `#FFFFFF` on `#2563EB` = `5.17:1`; secondary `#172554` on `#FFFFFF` = `14.69:1`; footer CTA `#172554` on `#D4A853` = `6.67:1`. Browser checks covered 24 route/viewport combinations across 320, 375, 390, 440, 768, 1024, 1440 and 1920 px, with no horizontal overflow. Screenshots were captured in the Git-ignored `tmp/public-pages-redesign-phase-1-1-*.png` set with the pointer away from controls. |
+| Verification | `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run test:interface:accessibility` passed. The new regression script covers 24 route/viewport combinations with visible action contrast, one h1 and no horizontal overflow. Keyboard focus rings, touch-sized default controls, hover/active states, disabled submit styling, password visibility/value retention, and the existing role/accessibility route checks passed. |
+| Security and limits | Only public-page CSS/markup and progress logs changed. Authentication actions, role redirects, Supabase, RLS, Gemini, dashboards, accounts, production settings and records were untouched. This is a browser contrast verification, not a formal WCAG certification. |
+| Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |
+
+## Record 26 — Final public-page refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-03; Phase 1.2 Final Public Pages Refinement. |
+| Tool | Codex, PowerShell, Next.js 16.4.6, npm, TypeScript, ESLint, and Playwright with installed Google Chrome. |
+| Actual prompt excerpt | “Optimize the vertical spacing of the login and registration layouts, particularly on shorter desktop viewports such as 1366 × 768”; add helpful display-name/email placeholders; verify mismatch feedback, navigation links, corrected contrast, production indicator absence, mobile responsiveness, keyboard accessibility and authentication regression. |
+| Purpose | Make the existing public authentication pages more comfortable at shorter desktop heights without redesigning the approved layout or changing authentication behavior. |
+| Changes | Reduced auth panel/content padding and form gaps while retaining 48px controls and natural scrolling. Added `Alex Morgan` and `student@example.com` placeholders to visible fields. No server action, validation, role redirect, database, RLS, dashboard or Gemini code changed. |
+| Evaluation | At 1366×768, registration document height reduced from 1,114px to 1,026px. At 390×844, registration remained unclipped with natural scrolling. Browser verification confirmed `The passwords do not match.` appears visibly before submission, password toggle value retention, `/`, `/login`, `/register` link targets, and no Next.js development indicator in the production-mode build. |
+| Verification | `npm run test:public:contrast` passed 24 checks; the accessibility suite passed all 18 role pages and 3 public pages after one transient rerun; `npm run test:auth` passed all anonymous and three-role checks; lint, TypeScript and production build passed. |
+| Security and limits | Only public-page spacing, placeholders and documentation changed. No credentials or external services were accessed or modified. Screenshots are in the Git-ignored `tmp/public-pages-phase-1-2-*.png` set. This remains a browser verification, not a formal WCAG certification. |
+| Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |
+
+## Record 27 — Final visual refinement and mobile branding
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-03; Phase 1.3 Final Visual Refinement and Mobile Branding. |
+| Actual prompt excerpt | “Replace the cartoon illustration with high-quality, realistic library photography”; remove the floating hero card and decorative circles; use complementary authentication imagery; keep the complete `Library Desk` wordmark readable at 320–440px; preserve authentication and corrected contrast behavior; “Do not push, merge, or deploy.” |
+| Purpose | Move the public pages from a generic illustration to a professional academic-library visual direction without changing layout behavior or application functionality. |
+| Image source and license | Selected Wikimedia Commons file “Academic City University library bookshelf aisle interior” by Afrank4436. The local 1,280×720 derivative is stored as `public/academic-library-interior.jpg` under CC BY-SA 4.0. Source and attribution are recorded in `docs/PUBLIC_IMAGE_ATTRIBUTION.md`; the image is explicitly not claimed to depict DNSC. |
+| Changes | Updated the landing and auth layouts to use responsive `next/image` photography, removed the hero overlap card and decorative circles, removed the unused cartoon SVG, and tightened mobile header spacing/type without reducing touch targets. No authentication action, role redirect, database, RLS, dashboard or Gemini code changed. |
+| Evaluation | Rendered checks passed at 320, 375, 390 and 440px for `/`, `/login` and `/register`: full `Library Desk` wordmark visible, no horizontal overflow, and no Next.js development indicator. Desktop screenshots were captured at 1,440px; mobile screenshots at 320px and 375px. |
+| Verification | `npm run test:public:contrast` passed 24 checks; `npm run test:interface:accessibility` passed all 18 role pages and 3 public pages on a localhost-bound production server; `npm run test:auth`, lint, TypeScript and production build passed. |
+| Security and limits | Only public assets/layouts and documentation changed. The photograph license requires attribution and ShareAlike; the attribution file is included. No credentials, external settings, database records or production deployment were changed. |
+| Git and review | Work remains on `feat/public-pages-redesign`; no push, merge, PR or deployment was performed. User review is pending. |
+
+## Record 28 — Student dashboard overview and shared navigation redesign
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-03; Phase 2.1 Student Dashboard Overview and Shared Navigation Redesign. |
+| Tool | Codex, PowerShell, Next.js 16.4.6, npm, TypeScript, ESLint and Playwright with installed Google Chrome. |
+| Actual prompt excerpt | “Redesign only the Student Dashboard Overview `/student`, student sidebar, student top header/account controls, responsive student nav”; use real authenticated student counts; add loading/empty/error states; preserve business/auth/database/Gemini behavior; test 320–1920px layouts and keyboard/mobile navigation; “Do not push, merge, or deploy.” |
+| Purpose | Replace the student prototype workspace shell with a focused, responsive Library Desk overview while isolating the new styling from librarian and administrator pages. |
+| Changes | Added `src/app/ui/student-dashboard-shell.tsx` for the student-only responsive shell and navigation, `src/lib/student/data.ts` for read-only authenticated-student summary counts, and a student branch in `src/app/ui/role-landing.tsx`. Updated `src/app/student/page.tsx` to pass the authenticated profile ID. No database, policy, auth action, RLS, role permission, business workflow or provider code changed. |
+| Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:public:contrast`, `npm run test:interface:accessibility` and `npm run test:auth` passed. Focused Playwright verification used the existing synthetic student without printing credentials: all requested widths had no horizontal overflow; the 390px drawer opened with an accessible dialog and focused close control; Escape closed it; screenshots were saved outside Git in `tmp/phase-2-1/`. The accessibility regression also covered existing librarian, administrator and public routes. |
+| Human review | Not performed. A real-user evaluation and formal WCAG audit remain pending. Existing zero-state data was displayed as zero/“No matching records”; no synthetic rows were inserted or modified. |
+| Git/deployment | Changes remain local on `feat/public-pages-redesign`. No push, merge, PR or deployment was performed. Manual review is required before Phase 2.2. |
+
+## Record 29 — Student overview and shared dashboard layout refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.1.1 Student Overview and Shared Dashboard Layout Refinement. |
+| Actual prompt excerpt | “Perform a comprehensive UI/UX refinement of the existing Student Overview and shared dashboard layout”; keep the full account name visible; reduce sidebar/banner/card whitespace; use contextual zero labels; verify counts with isolated synthetic records; test 320–1920px; “Do not proceed to Phase 2.2.” |
+| Purpose | Improve information density, responsive account presentation and activity-state clarity without redesigning student modules or changing application behavior. |
+| Changes | Refined `src/app/ui/student-dashboard-shell.tsx` (256px sidebar, two-row mobile account header, drawer spacing and test landmarks) and `src/app/ui/role-landing.tsx` (compact banner/cards/quick access/help, Active reservations label, semantic tones and contextual empty messages). No auth, database, RLS, role, transaction, policy or Gemini code changed. |
+| Metric verification | An isolated synthetic workflow produced one requested reservation, one future active loan and one short-lived overdue loan. The dashboard showed 1 active reservation, 2 active borrowings, 1 upcoming due date and 1 overdue book. Exact synthetic rows were removed after capture. The existing local account’s empty dashboard separately showed the four contextual zero states. |
+| Verification | Lint, TypeScript, production build, public contrast, all-role interface accessibility and Auth regression checks passed. A focused Playwright run passed at 320, 375, 390, 440, 768, 1024, 1280, 1440 and 1920px; full display-name visibility, long-name wrapping, drawer Escape/backdrop/close behavior, empty/populated states and screenshots were verified. The first synthetic assertion matched rendered text in the wrong order; the corrected semantic count assertion passed. |
+| Human review and Git | No human visual review or teammate review is claimed. Screenshots are in ignored `tmp/phase-2-1-1/`. Changes remain local on `feat/public-pages-redesign`; no push, merge or deployment occurred. |
+
+## Record 30 — Login prerender timestamp bug fix
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; focused Phase 2.1.1 runtime bug investigation. |
+| Actual prompt excerpt | “Reproduce the exact error”; identify the source and indirect `Date.now()` call; determine regression status; implement the smallest Next.js-compatible fix; inspect Student Overview timestamp usage; verify login, redirects, all roles, refresh, sign-out, counts and due dates; “Do not proceed to Phase 2.2, push, merge, or deploy.” |
+| Root-cause evaluation | The exact dev log error occurred on `/login?message=...`. `LoginPage` called `getAuthenticatedProfile()` without `connection()`. Its Supabase Auth `getUser()` path evaluates `Date.now()` for session expiry while Next.js attempted prerendering. The issue predated the student layout refinement; no login code was changed in Phase 2.1.1 until this focused fix. |
+| Change | Added `connection()` to `src/app/login/page.tsx` before the request-dependent Supabase profile lookup. Student overview timestamps remain request-time because `/student` calls `connection()` before `getStudentDashboardSummary()`; no timestamp was cached. |
+| Verification | Restarted the dev server and confirmed the exact URL returned 200 without the runtime error. Browser verification passed direct login, anonymous redirect, invalid credentials, all three role logins, refresh, logout, student-scoped summary comparison, due-date route, and zero console/page/hydration errors. Lint, TypeScript, production build, public contrast, all-role accessibility and Auth regression passed. The Auth harness had one transient network fetch failure in a combined run; its standalone rerun passed. |
+| Human review and Git | No human visual review, teammate review, push, merge or deployment is claimed. The fix remains pending manual verification on `feat/public-pages-redesign`. |
+
+## Record 31 — Final mobile header and Overview refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.1.2 Final Mobile Header and Overview Refinement. |
+| Actual prompt excerpt | “Replace the current two-row mobile header with a compact, professional, single-row header”; move the full account details into the dropdown; keep the full name in the welcome banner; refine mobile summary spacing; verify all student routes and widths; “Do not push, merge, deploy, or proceed to Phase 2.2.” |
+| Purpose | Make the shared student mobile shell compact and readable while preserving the accepted desktop layout and all existing application behavior. |
+| Changes | Updated only `src/app/ui/student-dashboard-shell.tsx` and `src/app/ui/role-landing.tsx`. The student header now has one mobile row with hamburger, workspace/page title, avatar and chevron. The account menu contains the complete display name, role and sign-out action with viewport-bounded natural wrapping. Summary cards have a consistent minimum height and the records note stacks below the heading on narrow screens. |
+| Evaluation | Playwright checks covered `/student`, `/student/catalog`, `/student/reservations`, `/student/active-borrowings`, `/student/due-dates`, `/student/borrowing-history` and `/student/library-assistant` at 390px, plus 320/375/390/440/768/1024/1280/1440/1920px overflow and header-height checks. The mobile header measured 69px through 440px and 73px at wider breakpoints. A long synthetic display name wrapped inside the 320px dropdown without horizontal overflow. Empty summary state, account dropdown, drawer, catalog header, desktop Overview, protected redirect, invalid login, refresh and logout were checked. A temporary synthetic reservation produced `Active reservations=1` before its book, copy and reservation rows were removed. No browser console/page or hydration errors occurred. |
+| Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:public:contrast`, `npm run test:interface:accessibility`, and `npm run test:auth` passed. Screenshots are in Git-ignored `tmp/phase-2-1-2/`. |
+| Security and scope | No credentials were printed or stored in source. Authentication, authorization, Supabase/RLS, transactions, policies, Gemini integration and the LoginPage `connection()` fix were preserved. No deployment or external service operation was performed. |
+| Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge or teammate review is claimed. |
+
+## Record 32 — Single account-header sign-out action
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.1.3 Final account-header refinement. |
+| Actual prompt excerpt | “Remove the standalone Sign out button from the desktop header”; retain the avatar, full display name, role and dropdown; make the dropdown the single location for Sign out; verify all seven student routes; “Do not push, merge, deploy, or proceed to Phase 2.2.” |
+| Purpose | Remove duplicate desktop sign-out presentation without changing the approved student header, account behavior or authentication logic. |
+| Change | Updated only `src/app/ui/student-dashboard-shell.tsx` to remove the desktop-only standalone `LogoutButton`. The existing account dropdown remains the sole sign-out control on mobile, tablet and desktop. |
+| Evaluation | Playwright checked all seven student routes at 390px, 768px and 1440px. Every route had zero standalone visible Sign out buttons; the opened desktop dropdown had exactly one. Dropdown positioning, keyboard focus, sign-out, protected-route redirect, long-name wrapping and no-overflow behavior passed. No console/page errors occurred. |
+| Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:interface:accessibility` and `npm run test:auth` passed. Screenshots are in `tmp/phase-2-1-3/`. |
+| Security and scope | Authentication, authorization, Supabase/RLS, transactions, policies, Gemini integration and the LoginPage request-time rendering fix were preserved. No credentials or external services were accessed. |
+| Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge or teammate review is claimed. |
+
+## Record 33 — Student Catalog and Search refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.2 Student Catalog and Search. |
+| Actual prompt excerpt | “Refine the catalog for desktop, tablet, and mobile screens”; improve search/filter layout, compact book cards, long-content wrapping, availability states and reservation interactions; test 320–1920px with populated, empty, available, unavailable and long-content scenarios; “Do not push, merge, deploy, or proceed to Phase 2.3.” |
+| Purpose | Improve student catalog readability and responsive behavior while preserving the existing catalog queries, availability counts, reservation action, authentication and database security. |
+| Changes | Updated `src/app/student/catalog/page.tsx`, `src/app/student/catalog/[bookId]/page.tsx`, and the request-reservation presentation hook in `src/app/ui/reservation-forms.tsx`. Updated `scripts/test-catalog-browser.mjs` only to account for the approved student dropdown/drawer controls introduced in Phase 2.1.3. No schema, RLS, auth, Gemini or transaction code changed. |
+| Evaluation | Synthetic available/unavailable books with long titles, authors and categories were rendered. The available workflow accepted a real reservation request and displayed the existing success status; unavailable content displayed the unavailable badge and no request action; a no-results query displayed its empty state. All synthetic rows were removed. Width checks passed at 320/375/390/440/768/1024/1280/1440/1920px after fixing an initial 1024px filter-panel overflow. |
+| Verification | `npm run test:catalog:access`, `npm run test:catalog:browser`, `npm run test:public:contrast`, `npm run test:interface:accessibility`, `npm run test:auth`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. No browser console/page errors were observed. Screenshots are in `tmp/phase-2-2/`. |
+| Security and scope | Existing server-side reservation validation, Supabase RLS, availability calculation, role protection and synthetic-data safeguards were preserved. No credentials were printed or stored. |
+| Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |
+
+## Record 34 — Student Catalog and Book Details UI refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.2.1 Student Catalog and Book Details UI Refinement. |
+| Actual prompt excerpt | “Reduce oversized mobile book titles”; compact cards and details spacing; add clear filters; preserve reservation behavior; inspect the account chevron; verify normal/long, available/unavailable, empty/no-results and error states across 320–1920px; “Do not push, merge, deploy, or proceed to Phase 2.3.” |
+| Purpose | Address visual review feedback without changing catalog queries, reservation transactions, authentication, RLS, policies or Gemini behavior. |
+| Changes | Updated the student catalog and book-details presentation, added a shared reservation notice option for cards, and replaced the text chevron with an accessible SVG icon. Search/filter behavior and server actions were preserved. |
+| Evaluation | Synthetic long-content records wrapped naturally. Available and unavailable states, combined filters, Clear filters, details navigation, successful reservation, unavailable blocking, keyboard focus and all requested widths passed. Temporary fixtures were cleaned up and no `P221` test records remain. |
+| Verification | `npm run test:catalog:browser`, catalog access checks, public contrast, interface accessibility, Auth regression, lint, TypeScript and production build passed. No browser console/page or hydration errors were observed. Screenshots are in `tmp/phase-2-2-1/`. |
+| Security and scope | No credentials were printed or stored. No database schema, authentication, authorization, RLS, policy, transaction or Gemini code changed. |
+| Human review and Git | Human visual approval remains pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |
+
+## Record 35 — Final Catalog UI Polish
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.2.2 Final Catalog UI Polish. |
+| Actual prompt excerpt | “Shorten the reservation button label to `Request copy`”; align catalog actions; center the contained desktop details page; consolidate the reservation notice; make the mobile details action full-width; “Do not push, merge, deploy, or proceed to Phase 2.3.” |
+| Purpose | Apply the final visual corrections from manual review without changing catalog, reservation, authentication or security behavior. |
+| Changes | Updated catalog action alignment and label, removed redundant card notices, centered the details wrapper, consolidated the exact provisional notice, and applied a narrow-screen full-width details action. Updated affected browser-test labels only. |
+| Evaluation | Normal and long synthetic content, available/unavailable states, action dimensions, Clear filters, details navigation, successful reservation, unavailable blocking and all requested widths passed. The details card remained contained and centered in the desktop workspace; Back to catalog aligned with it. Temporary fixtures were cleaned up. |
+| Verification | Catalog/reservation browser workflows, catalog access, accessibility, public contrast, Auth regression, lint, TypeScript and production build passed. No browser console/page or hydration errors occurred. Screenshots are in `tmp/phase-2-2-2/`. |
+| Security and scope | No credentials were printed or stored. No database schema, authentication, authorization, RLS, policy, transaction or Gemini behavior changed. |
+| Human review and Git | Manual visual approval remains pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |
+
+## Record 36 — Student Reservations UI refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.3 Student Reservations UI refinement. |
+| Actual prompt excerpt | “Use the approved student catalog as the visual reference for subsequent modules”; preserve reservation behavior and security; run functional, responsive, accessibility and regression checks; update evidence; “Do not push, merge, deploy, or proceed beyond Phase 2.3 without manual review.” |
+| Purpose | Apply the accepted Catalog design system to the student Reservations page without changing reservation data access or business rules. |
+| Changes | Updated only `src/app/student/reservations/page.tsx`: compact activity heading/count, blue provisional notice, denser two-column desktop card grid, wrapped long titles/authors, compact status badges, mini detail panels and bottom-aligned cancellation actions. No server actions, queries, schema, RLS, authentication, policy or Gemini code changed. |
+| Evaluation | The existing synthetic student baseline rendered three demonstration reservations. A temporary synthetic book/copy/request with deliberately long title and author was rendered at mobile and desktop widths and then removed by exact IDs. The long content wrapped without clipping; existing demonstration rows were preserved. |
+| Verification | `npm run test:reservations:browser`, `npm run test:reservations:access`, `npm run test:catalog:browser` (using the localhost-bound dev server), `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit` and `npm run build` passed. Direct viewport checks at 320/375/390/440/768/1024/1280/1440/1920px found no horizontal overflow. No browser console, hydration or runtime errors were observed. |
+| Evidence and limits | Screenshots are in Git-ignored `tmp/phase-2-3/`. The files named `reservations-empty-*` show the current demonstration account's populated baseline because that account already has three records; no existing demonstration data was deleted to manufacture an empty state. Human visual review remains pending. |
+| Git and scope | Local-only change on `feat/public-pages-redesign`; no push, merge, deployment or Phase 2.4 work was performed. |
+
+## Record 37 — Standardized confirmation dialogs
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.3.1 Standardized Confirmation Dialogs. |
+| Actual prompt excerpt | “Create a reusable, accessible confirmation dialog”; migrate supported consequential actions for Student, Librarian and Administrator workspaces; preserve server actions, RLS and business logic; verify dismissal, confirmation, focus, responsive behavior and pending states; “Do not push, merge, deploy, or proceed to Phase 2.4.” |
+| Purpose | Replace inconsistent native browser confirmations with one Library Desk-styled accessible interaction while keeping every existing mutation path unchanged. |
+| Changes | Added `src/app/ui/confirmation-dialog.tsx` and `useConfirmSubmit`. Migrated Request copy, reservation cancellation/review, pickup, return, inventory destructive actions, administrator role/status/policy actions and Sign out. Updated affected browser harnesses to confirm the custom dialog. No database, authentication, authorization, RLS, policy, transaction or Gemini code changed. |
+| Verification | Focused synthetic checks proved Request copy dismissal/confirmation, cancellation dismissal/availability restoration, sign-out dismissal/confirmation, administrator caution dismissal, focus trap, Escape and focus restoration. Dialog sizing had no overflow at 320px. Regression browser suites for reservations, borrowings, catalog, administrator and assistant passed, as did accessibility, contrast, Auth, lint, TypeScript and production build checks. |
+| Screenshots | Git-ignored captures: `tmp/phase-2-3-1/confirmation-request-mobile-390.png`, `confirmation-cancel-mobile-390.png`, `confirmation-role-caution-desktop-1440.png`, and `confirmation-signout-desktop-1440.png`. |
+| Exclusions and limits | Navigation/search/filtering, draft save/edit, inventory create/update/status changes, staff account creation/invitation and unsaved-change prompts remain without confirmation because they are low-risk, have no reliable dirty-state signal, or already require an explicit workflow. No official policy or library rule was added. |
+| Git and review | Local changes remain on `feat/public-pages-redesign`; no push, merge or deployment was performed. The user manually reviewed the primary, destructive and sign-out dialogs on desktop and iPhone SE (375×667) on 2026-12-05 and approved the implementation. |
+
+## Record 38 — Student borrowing views refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.4 Student borrowing views refinement. |
+| Actual prompt excerpt | “Proceed with Phase 2.4 according to the established development plan”; maintain the approved Catalog/Reservations design system, responsive behavior, accessibility and business logic; run regressions, capture screenshots and stop for manual review; “Do not push, merge, or deploy yet.” |
+| Assumption | The broad implementation plan does not name a UI Phase 2.4. Reservations is the next listed student module after Catalog, so this phase was scoped to the existing Active borrowings, Due dates and Borrowing history pages. This assumption is documented, not an expansion of proposal scope. |
+| Changes | Updated only the three student borrowing pages with compact headings/counts, responsive cards, wrapped titles/authors, status badges, UTC deadline panels, consistent empty/error states and existing Library Desk link styles. No data functions, dates, overdue logic, auth, RLS, transactions, policies or Gemini code changed. |
+| Verification | Existing synthetic end-to-end borrowing browser workflow passed reservation, approval, pickup, due-date/overdue, return, history and administrator report checks, with test rows removed. Student borrowing pages passed 390/1440px overflow checks, the full interface accessibility audit, Auth regression, public contrast, lint, TypeScript and production build. |
+| Screenshots and limits | Git-ignored captures are in `tmp/phase-2-4/` for all three pages at mobile 390px and desktop 1440px. The demonstration account currently shows no active/due records and one returned history record; no existing demonstration data was changed. Human visual review of Phase 2.4 remains pending. |
+| Git and scope | Local changes remain on `feat/public-pages-redesign`; no push, merge, deployment or Phase 2.5 work was performed. |
+
+## Record 39 — UI/UX audit and Phase A shared shell refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; comprehensive UI/UX audit followed by approved Phase A refinement. |
+| Actual prompt excerpt | “Review the findings and approve the revised roadmap”; use the Student Overview/Catalog as the visual reference; align librarian and administrator shells; remove duplicate staff sign-out; resolve the confirmed `/librarian/physical-copies` overflow at 1024px; preserve all auth, RLS, transaction, timestamp, policy and Gemini behavior; run responsive/accessibility/regression checks; “Do not push, merge, deploy, or proceed to Phase B.” |
+| Audit evaluation | Reviewed all public, authentication, student, librarian, administrator, catalog, transaction, policy, report and assistant routes. Fresh accessibility checks passed all 18 protected routes and 3 public routes. A six-width protected-route sweep found one issue: physical-copy cards reached 1178px at a 1024px viewport. Source review confirmed staff-shell styling/sign-out inconsistency and UTC/local date presentation differences; those behavior-sensitive items were not changed. |
+| Implementation | Refactored `src/app/ui/student-dashboard-shell.tsx` into a shared role-aware workspace shell while retaining the student wrapper and existing navigation routes. Updated `src/app/ui/dashboard-shell.tsx` to use it for librarian and administrator roles. Added role-specific navigation icons, a consistent navy/blue sidebar, mobile drawer, account menu and one sign-out location. Changed the physical-copy card grid breakpoint from `lg` to `xl`. Updated only the affected browser harness login helpers to open the shared account menu. |
+| Verification | Passed `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run test:auth`, catalog/reservation/borrowing/administrator/assistant browser suites, `git diff --check`, and a focused Phase A Playwright sweep covering 18 protected routes at 320/375/390/768/1024/1440px. The sweep verified no page/console errors, no overflow, mobile drawer Escape dismissal and exactly one account-menu Sign out. Production screenshots were captured after `next start` without a development indicator in ignored `tmp/phase-a/`. |
+| Error and resolution | The first catalog browser rerun failed because its unchanged sign-out helper expected the removed standalone staff button. A focused reproduction confirmed the application validation alert; the harness was updated to open the role account menu, and the full catalog suite passed. No application behavior defect remained. |
+| Security and scope | No credentials, tokens or personal records were printed. No database, authentication, authorization, RLS, transaction, UTC timestamp, policy, Gemini, dependency, deployment or external-service changes were made. Synthetic demonstration records were preserved; test-owned rows were cleaned by the existing suites. |
+| Human review and Git | Screenshots remain in ignored `tmp/phase-a/`. Phase A is pending the user's manual visual/functional review. No push, merge, deployment, teammate review or approval is claimed. |
+
+## Record 40 — Phase A staff dashboard visual refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase A visual refinement follow-up after manual review. |
+| Actual prompt excerpt | “Align the librarian and administrator welcome banners, primary buttons, links, section labels, and decorative accents with the approved navy/blue/gold design system”; remove outdated preparation wording; use meaningful module icons; preserve semantic status colors, student UI, workflows, security and all backend behavior; record detailed staff-page findings for later phases; “Do not push, merge, deploy, or proceed to Phase B.” |
+| Purpose | Finish the approved Phase A dashboard-level visual alignment without beginning inventory, reservation, transaction, administrator-page, timezone or assistant redesign phases. |
+| Changes | Updated `src/app/ui/role-landing.tsx` for librarian workspace banners, concise prototype wording, icon-based quick-access cards and blue/gold scope/help panels. Updated `src/app/administrator/page.tsx` for the matching administrator banner and icon-based quick-access links. Existing student Overview/Catalog markup, statistics queries, status colors, auth, RLS, transactions, UTC timestamps, policies and Gemini safeguards were preserved. |
+| Deferred findings | Recorded for later phases: searchable inventory and Add book dialog; physical-copy information hierarchy; reservation queue/history separation; borrowing pickup/active-loan emphasis; return instructions; overdue explanations; administrator operational-page hierarchy; separate PHT implementation; assistant visual alignment. No deferred item was implemented. |
+| Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, and `npm run test:administrator:browser` passed. Catalog, reservation, borrowing and assistant browser suites passed during the same refinement cycle. A focused sweep covered 18 protected routes at 320/375/390/768/1024/1440px with no overflow, console/page errors, clipped controls or duplicate Sign out controls. Production screenshots from the latest build are in ignored `tmp/phase-a-refinement/`. |
+| Error and limitation | The first screenshot batch stopped while reusing an authenticated context between roles; it was rerun with isolated role contexts and completed. A later standalone `npm run test:auth` attempt failed after anonymous denial with `AuthRetryableFetchError: fetch failed`; a direct Supabase health request failed at the same time. Earlier Auth and browser role checks passed, and no auth code changed. |
+| Security and scope | No credentials, tokens or personal records were printed. No database, authentication, authorization, RLS, transaction, date handling, policy, Gemini, dependency, deployment or external-service changes were made. |
+| Human review and Git | Screenshots remain in ignored `tmp/phase-a-refinement/`. Manual visual/functional approval is pending. No push, merge, deployment, teammate review or approval is claimed. |
+
+## Record 41 — Phase A design-system consistency refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; limited Phase A staff design-system consistency refinement. |
+| Actual prompt excerpt | “Reuse the existing approved navy, royal blue, and gold design tokens”; standardize ordinary staff buttons, links, labels and controls; preserve semantic status colors; tighten quick-access cards; record later-phase findings; “Do not push, merge, or deploy.” |
+| Purpose | Remove remaining ordinary teal styling from internal librarian/administrator pages and shared operational forms while keeping the approved student reference, semantic colors and all behavior unchanged. |
+| Changes | Updated ordinary primary/focus/link styling in `src/app/ui/catalog-forms.tsx`, `borrowing-forms.tsx`, `administrator-forms.tsx`, `reservation-forms.tsx` and `module-placeholder.tsx`; updated equivalent staff-page classes in librarian inventory, physical copies, reservation requests, borrowing, returns, overdue, administrator users, policies and reports; compacted staff quick cards, hid the decorative banner ring on narrow screens, and simplified the staff security pill in `src/app/ui/role-landing.tsx` and `src/app/administrator/page.tsx`. The assistant component was intentionally excluded for its later approved visual phase. |
+| Evaluation | Source review confirmed that the remaining teal classes are confined to the deferred `library-assistant-chat.tsx`. Semantic emerald/amber/rose/slate classes remain intact. No database, auth, RLS, transaction, date, policy or Gemini implementation changed. |
+| Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run test:auth`, `npm run test:assistant:core`, and sequential catalog/reservation/borrowing/administrator browser suites passed. An authenticated six-width sweep covered 18 protected routes at 320/375/390/768/1024/1440px with no page errors or horizontal overflow. The assistant browser harness reached the live route but received the configured provider's 403 response in its live-policy branch; its 12-case core safety suite passed. |
+| Evidence | Before screenshots remain in ignored `tmp/phase-a-refinement/`; after screenshots are in ignored `tmp/phase-a-consistency/` (dashboards, representative staff pages, physical copies at 1024px, mobile drawer, account menu and sign-out dialog). |
+| Security and scope | No credentials, tokens or personal records were printed or stored. No external service, database, authentication, authorization, RLS, transaction, policy, date or Gemini change was made. No push, merge or deployment occurred. |
+| Human review and Git | Manual review is pending for administrator/student dashboards, opened mobile navigation, account dropdown, sign-out dialog, human functional testing and screen-reader testing. Work remains local on `feat/public-pages-redesign`; no teammate review or approval is claimed. |
+
+## Record 42 — Final UI/UX usability and responsive audit
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; final UI/UX and responsive refinement audit. |
+| Actual prompt excerpt | “Perform a final UI/UX refinement and responsive design audit using ISO/IEC 25010 usability principles, Nielsen heuristics, WCAG 2.2 AA and modern responsive practices”; improve mobile data tables, compact/group statistics, hide unavailable invitations, standardize forms, verify sticky navigation and production indicators. |
+| Purpose | Resolve confirmed responsive and wording issues without changing system scope, architecture, security or business behavior. |
+| Changes | Added mobile card presentations for administrator users and borrowing reports while retaining desktop tables; added unique mobile/desktop role-control IDs; grouped administrator totals into four labeled sections with compact responsive cards; standardized staff form widths, focus states and buttons; hid the SMTP-dependent invitation form unless `STAFF_INVITATIONS_ENABLED=yes`; tightened user-facing staff wording; and made the mobile navigation content scroll internally on short viewports. Added the safe default flag to `.env.example`. |
+| Evaluation | Desktop tables remain available from `md`; mobile cards expose all account/report fields and controls. Administrator dashboard groups render at every requested breakpoint. The invitation control is absent when SMTP is not explicitly enabled, while the administrator-managed creation form remains visible. No synthetic records, transaction history, policies, roles or credentials were changed. |
+| Verification | Lint, TypeScript, production build, accessibility, contrast, Auth, assistant-core, catalog, reservation, borrowing and administrator browser tests passed. A production-mode Chrome sweep covered 18 protected routes at 320/375/390/768/1024/1440px with no overflow, browser errors or development indicators. Focused checks confirmed sticky-header position and short-viewport drawer scrolling. |
+| Evidence and limits | Screenshots are in ignored `tmp/final-ui-audit/`. This evidence is automated/headless browser evidence; no formal screen-reader audit, physical-device test or UAT is claimed. The live assistant provider limitation remains unchanged from prior records. |
+| Security and Git | No secrets were printed or stored. No database, Auth, RLS, transaction, Gemini, SMTP, deployment or external-service setting changed. Changes remain local on `feat/public-pages-redesign`; no push, merge or deployment occurred. |
+
+## Record 43 — Final targeted UI/UX simplification
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; final targeted UI/UX refinement and responsive audit. |
+| Actual prompt excerpt | “Make UI minimalist/professional”; simplify administrator KPIs, staff layouts, user/role management, policies and reports; hide unavailable email invitations; preserve the approved design system, security, business logic and responsive behavior; do not push, merge or deploy. |
+| Purpose | Reduce visual density and technical wording while keeping existing database-driven functionality and safety disclosures intact. |
+| Changes | Reworked the administrator overview into four compact primary KPIs plus grouped secondary summaries and quick access. Simplified staff dashboard and administrator page headings, removed the disabled SMTP notice, added report Clear filters, retained conditional staff invitations and temporary-password safeguards, and removed a redundant shared-shell eyebrow. Updated the administrator browser harness for the new metric markup. No application logic, schema, RLS, authentication, transactions, policies, dates or Gemini behavior changed. |
+| Evaluation | Current screenshots are in ignored `tmp/final-ui-audit-2/`. Production-mode capture found no Next.js development indicator. The prior production responsive sweep covered 320/375/390/768/1024/1440px with no overflow or browser errors; sticky header and short-viewport drawer scrolling passed. |
+| Verification | Passed lint, TypeScript, production build, interface accessibility (18 protected + 3 public), public contrast (24), assistant core (12/12), reservation browser and administrator browser suites. The latest Auth and borrowing browser runs were blocked by hosted Supabase `AuthRetryableFetchError: fetch failed`; catalog timed out after the same hosted Auth interruption while waiting for the existing detail heading. These limitations are recorded honestly; no results were fabricated. |
+| Security and scope | No credentials, tokens, personal records, database rows, external services or paid services were changed. Synthetic/test data remained subject to existing cleanup. No formal screen-reader, physical-device or UAT result is claimed. |
+| Git | Changes are local and unpushed on `feat/public-pages-redesign`; no merge, deployment or teammate review occurred. |
+
+## Record 44 — Searchable and creatable book categories
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; improve Category selection in librarian Add Book and Edit catalog record forms. |
+| Actual prompt excerpt | “Replace the existing category input with a searchable, creatable dropdown”; include existing categories alphabetically, allow `+ Add new category`, trim whitespace, prevent case-insensitive duplicates, persist new categories, and reflect them in student filters without unnecessary schema changes. |
+| Inspection | The existing schema stores `books.category` as nullable text and already derives student filter options from catalog rows. No category registry table existed, so the existing architecture was retained. |
+| Changes | Added `src/app/ui/category-combobox.tsx` with accessible combobox/listbox behavior, keyboard navigation, sorted options and a custom-category option. Passed database-derived categories into `BookForm` for Add/Edit. Added server-side trimming and canonicalization against existing book categories in `src/app/actions/catalog.ts`; preserved existing records and permissions. Student catalog options now deduplicate case-insensitively and sort with base sensitivity. Explicit submit types preserve server-action submission behavior. |
+| Verification | Focused synthetic browser test passed custom category creation, trimming, edit persistence, case-insensitive duplicate reuse, student-filter visibility and 390px layout; test rows were removed. `npm run test:catalog:browser`, `npm run test:catalog:access`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, lint, TypeScript and production build passed. |
+| Limitations and security | Existing category variants are not rewritten; future values reuse an existing canonical value. No schema, migration, RLS, authentication, transaction, policy, Gemini or external-service change was made. No credentials were printed or committed. |
+| Git | Work remains local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 45 — Predefined category starter options
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; confirm and improve category option sources without changing the database schema. |
+| Actual prompt excerpt | “Confirm whether the Category dropdown includes predefined starter categories”; if it relies only on book records, add common academic/library categories, merge with database categories, deduplicate case-insensitively and sort alphabetically; preserve custom categories and student filtering. |
+| Finding | The previous implementation used only categories present in existing `books` rows. Custom categories disappeared after the last assigned book was deleted or reassigned because no category registry table exists. |
+| Changes | Added `src/lib/catalog/categories.ts` with the requested 15 starter categories and a shared case-insensitive merge/sort helper. Applied it to librarian Add/Edit forms and student catalog filters. Normalized student filter comparison so existing case variants remain selectable without rewriting records. |
+| Verification | `npm run test:catalog:browser` passed all 12 catalog/inventory checks; `npm run test:catalog:access`, interface accessibility, public contrast, lint, TypeScript and production build passed. Existing synthetic test rows were cleaned up. |
+| Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
+| Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 50 — Final comprehensive QA and pre-deployment verification
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; frozen-scope repository, functional, security, responsive, accessibility and production-readiness verification before any deployment approval. |
+| Actual prompt excerpt | “Perform the final comprehensive QA and pre-deployment verification… do not push, merge, or deploy until explicitly approved.” |
+| Repository evidence | Working tree clean on `feat/public-pages-redesign`; `HEAD` is `1dd6358`; branch is 29 commits ahead of `origin/dev`. Tracked-file scans found no credential patterns, environment files, staging directories or temporary files. `git diff --check` passed. The only source `console.log` is an intentional test-summary line in `scripts/test-public-pages-contrast.mjs`. |
+| Automated and database verification | `npm run test:db` passed 15/15; catalog access, borrowing access and administrator access suites passed. RLS, role boundaries, transaction races, duplicate prevention, history protection and policy safeguards were exercised with synthetic data. |
+| Browser verification | Catalog browser passed 12 checks; reservation browser passed 5 workflow checks; administrator browser passed 9 checks; assistant browser passed when using the canonical `http://localhost:3000` base. The previously blocked borrowing browser workflow passed in full with `PHASE9_TEST_BASE_URL=http://localhost:3000` and `NODE_OPTIONS=--dns-result-order=ipv4first`: reservation, approval, pickup, due date, overdue, return, restored availability, history and administrator report checks all passed. The assistant's earlier 403 at `127.0.0.1` was a correct same-origin rejection caused by the test host alias, not an application defect. |
+| AI/auth evidence | `npm run test:auth` passed on the final rerun; three Auth health checks returned HTTP 200 and five direct synthetic student sign-ins succeeded after the browser failure. `npm run test:assistant:core` passed 12/12; `npm run test:assistant:live` passed one live Gemini request using synthetic system-use content. `test:auth-email-limits` was not run because its explicit opt-in guard was not enabled. The root cause was isolated to the Node test runner's intermittent DNS/IPv6 resolution path; no application or Supabase configuration change was made. |
+| UI and technical evidence | Interface accessibility passed (18 protected + 3 public pages), public contrast passed 24 checks, lint/TypeScript/build passed, and `git diff --check` passed. Production Chrome sweeps covered 320/375/390/768/1024/1440px public routes with no overflow, console errors or Next.js development indicator; protected role roots redirected to `/login` at all six widths. A separate production-browser form check confirmed empty login/registration validation, an invalid synthetic credential error state and the password mismatch message without creating an account. |
+| Data integrity | The three intentional `SYNTHETIC DEMO` books remain categorized as Computer Science, History and Fiction. IDs, copies and linked reservation/borrowing history were preserved; temporary QA records were cleaned by their suites. No credentials or personal student records were printed. |
+| Limitations and verdict | Browser borrowing/return evidence is now complete with the documented IPv4-first test command. Formal screen-reader, physical-device, UAT, pilot and institutional-policy validation remain unperformed. `books.category` remains nullable for privileged direct writes; application Add/Edit validation is enforced. Overall verdict: **CONDITIONALLY READY** for deployment review. No push, merge or deployment occurred. |
+
+## Record 51 — Final authenticated responsive verification and release handoff
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; final authorized responsive verification and GitHub/Vercel release preparation. |
+| Verification | Three synthetic roles visited all 18 protected routes at six widths (108 checks). No horizontal overflow, console errors or Next.js development indicators were observed. Sixteen representative authenticated screenshots are in ignored `tmp/final-release-authenticated-2026-12-06/`. |
+| GitHub status | Secret/debug/diff checks passed. `feat/public-pages-redesign` was pushed to `origin/feat/public-pages-redesign`. `dev` and `main` were not modified. |
+| External-operation limitation | The computer-use browser could not determine the current Chrome URL with sufficient confidence. To preserve project/account isolation, no GitHub PR submission, merge, Vercel setting change or deployment was attempted. The PR comparison link is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`. |
+| Scope and evidence | No application, database, RLS, Auth, SMTP, API key, billing or unrelated project setting changed. Human manual review, physical-device testing, formal screen-reader testing, UAT, pilot evaluation and institutional-policy validation remain distinct and incomplete. |
+
+## Record 52 — Release automation handoff blocker
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; complete authorized release operations using repository-scoped automation without risking another account or project. |
+| Checks | `gh` is unavailable. The connected GitHub toolset provides pull-request diagnostics but no create/merge operation. Git push is available and the feature branch is already synchronized. |
+| Browser limitation | The authenticated Chrome/Vercel window repeatedly failed the computer-use safety check because its current URL could not be determined with sufficient confidence. No browser form was submitted and no unverified account/project was accessed. |
+| Result | No GitHub PR, merge, Vercel configuration change or deployment was performed. `dev`, `main`, production settings and unrelated projects remain unchanged. The comparison URL is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`. |
+
+## Record 49 — Consistent required book fields
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; align Title, Author and Category required indicators and validation in Add/Edit Book forms. |
+| Inspection | Category already had client/server validation. Title and Author had native required attributes but no visible required indicator or field-specific message; the catalog regression harness still expected the previous combined server message. |
+| Changes | Added consistent `Title *`, `Author *`, `Category *` labels with accessible required semantics. Added one shared trimmed client-validation helper for Title/Author and preserved the existing Category combobox validation. Server parsing now returns `Please enter a title.`, `Please enter an author.`, or `Please select or add a category.`. Updated the browser harness for native client validation. |
+| Verification | Focused browser checks confirmed client messages for empty/whitespace Title, Author and Category and server-side Category rejection for Add and Edit. Catalog browser passed 12/12; interface accessibility, public contrast, lint, TypeScript and production build passed. |
+| Limitation and scope | Existing data, schema, permissions, RLS, transactions, category options and custom-category behavior were preserved. No migration was added; direct privileged database/API writes are not fully covered by new database-level NOT NULL/trim constraints. |
+| Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 46 — Synthetic category investigation and cleanup
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; remove leftover disposable category test data before final deployment. |
+| Investigation | Hosted Supabase inspection traced `Demonstration - Synthetic` to three Phase 13 demonstration books with active copies and reservation/borrowing history. It traced `SYNTHETIC Custom Category fa8c9f41` to `SYNTHETIC Category UI fa8c9f41`, created by the focused category test, with no copies or history. A broader title/author/category search found no other temporary synthetic records. |
+| Cleanup | Deleted only the exact empty test book `SYNTHETIC Category UI fa8c9f41` through the authorized librarian session. Preserved all three intentional demonstration books and their historical records. No hardcoded UI exclusion was added. |
+| Verification | Production-browser inspection confirmed the staff combobox contains all 15 predefined categories plus `Demonstration - Synthetic` and `+ Add new category`; the student filter contains all 15 predefined categories plus the legitimate demonstration category. `SYNTHETIC Custom Category fa8c9f41` is absent. Catalog browser, catalog access, interface accessibility, contrast, lint, TypeScript and production build checks passed during this cleanup cycle. |
+| Test hygiene and scope | Existing catalog browser tests clean up their exact synthetic fixtures in `finally` blocks. No schema, permission, RLS, authentication, transaction, interface or external-service change was made. |
+| Git | Documentation evidence is local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 47 — Demonstration category reassignment
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; remove the intentional demonstration-only category without deleting demonstration records. |
+| Changes | Updated only three hosted `books.category` values: Stories from the Imaginary River → `Fiction`; A Beginner Guide to Computers → `Computer Science`; Notes on Community History → `History`. IDs, titles, synthetic prefixes, copies, reservations and borrowings were not changed. |
+| Verification | Before/after hosted checks preserved all three IDs and history counts: 1/1/0, 1/5/2 and 1/1/0 for copies/reservations/borrowings respectively. Browser verification confirmed the staff combobox and student filter contain all 15 predefined categories, omit `Demonstration - Synthetic` and the deleted custom test category, and still show the three demonstration books. |
+| Scope and security | No schema, application code, permissions, RLS, authentication, transaction logic, Gemini or external-service setting changed. No records other than the three requested category assignments were modified. |
+| Git | Evidence remains local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 48 — Mandatory book categories
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; require Category in Add Book and Edit Book without changing existing records or schema. |
+| Pre-change audit | Hosted inspection found 3 books and 0 null, empty, or whitespace-only category values. No data changes were needed before implementation. |
+| Changes | Added the required `*` label, HTML required state, trimmed client-side custom validity and the exact message `Please select or add a category.` in `src/app/ui/category-combobox.tsx`. Added matching server-side trimmed validation in `src/app/actions/catalog.ts`. Updated the catalog browser harness so its title/author validation setup supplies a valid category. |
+| Verification | Focused browser checks confirmed client and server validation for both Add and Edit. Catalog browser passed 12/12; interface accessibility, public contrast, lint, TypeScript and production build passed. Existing predefined/custom category and duplicate prevention behavior was preserved. |
+| Limitation and security | `books.category` remains nullable for direct database/API clients because no migration was authorized; application Add/Edit actions enforce the requirement. No existing data, permissions, RLS, transaction logic, or external service changed. |
+| Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
