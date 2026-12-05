@@ -75,7 +75,7 @@ export function ConfirmationDialog({ spec, onConfirm, onCancel }: { spec: Confir
   if (!mounted || !spec) return null;
   const variant = variantStyles[spec.variant ?? "primary"];
   return createPortal(
-    <div className="fixed inset-0 z-[100] grid place-items-center bg-library-navy/60 px-4 py-6" aria-hidden="false">
+    <div data-confirmation-dialog="true" className="fixed inset-0 z-[100] grid place-items-center bg-library-navy/60 px-4 py-6" aria-hidden="false">
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descriptionId} className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6">
         <div className="flex items-start gap-3"><span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full text-lg font-black ${variant.iconClass}`}>{variant.icon}</span><div className="min-w-0"><h2 id={titleId} className="text-lg font-bold text-library-navy">{spec.title}</h2><p id={descriptionId} className="mt-2 text-sm leading-6 text-slate-600">{spec.description}</p></div></div>
         {spec.context ? <div className="mt-4 rounded-xl bg-slate-50 p-3 text-sm text-slate-700">{spec.context}</div> : null}
