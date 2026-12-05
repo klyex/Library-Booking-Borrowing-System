@@ -480,6 +480,32 @@ The user reported personally testing the deployed application as an actual user.
 - Production browser smoke passed catalog (12), reservations (5), administrator (9), assistant safety/fallback checks, and a custom isolated borrowing workflow covering reservation, approval, pickup, due date, overdue, return, restored availability, history and administrator reporting. A direct production Gemini request returned `system_usage_ai` with grounded system-use guidance and no unsupported policy claims. Temporary production test rows were cleaned.
 - Production screenshots are stored in ignored `tmp/final-production-2026-12-06/` (Student, Librarian and Administrator desktop/mobile representatives). Supabase connectivity and demonstration-record integrity were rechecked; all three intentional demonstration books and linked history remain intact, and no temporary smoke rows remain.
 
+## Account settings and secure password change — 2026-12-06
+
+- Added a shared `/account-settings` page for Student, Librarian and Administrator accounts. It displays authenticated display name, email and role as read-only details and is reachable from the shared profile menu.
+- Added a reusable password-change form with independent show/hide controls, client-side mismatch/reuse/length checks, server-side validation, current-password verification through a separate non-persisting Supabase Auth client, and global session sign-out after success. The existing temporary librarian replacement route now uses the same accessible controls without changing its trusted `must_change_password` workflow.
+- No database schema, RLS policy, role rule, transaction, Gemini setting, credential, demonstration record or external service was changed. Passwords were held in memory for disposable tests only and were never printed or written to Git.
+- Production-mode local Chrome verification passed at 1440px and 390px for all three existing synthetic roles; account details, profile-menu logout and responsive forms rendered. Screenshots are in ignored `tmp/account-settings-2026-12-06/`. Anonymous `/account-settings` access redirected to `/login`.
+- Focused disposable-account verification passed: wrong current password rejection, client-side mismatch/reuse rejection, successful password change, global re-authentication requirement, old-password failure, new-password success, and temporary librarian replacement redirect/flag clearing. Disposable accounts were deleted after checks; no existing synthetic account password was changed.
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Production-mode screenshots contain no Next.js development indicator. Work is local on `feature/account-settings-password-change`; no push, merge or deployment was performed.
+- Owner-reported manual evidence from 2026-11-29 is preserved separately: deployed student registration succeeded, a confirmation email was received, the link verified the address, the user was redirected to Student Dashboard, and the expected name/email appeared. This is user-reported evidence, not independent SMTP/password-recovery or staff-invitation verification.
+
+## Account Settings UI refinement — 2026-12-06
+
+- Removed the redundant Account eyebrow, shortened the page description, tightened the two cards, added the shared initials avatar and clearer read-only name/email/role hierarchy, narrowed the password form, shortened its guidance, and changed the account-mode action to a compact desktop-aligned `Update password` button that remains full-width on mobile.
+- Account Settings remains available only from the upper-right profile dropdown; it is not in the sidebar. Passing `activeSlug="account-settings"` prevents Overview from being marked active while preserving active states on catalog and other module routes.
+- Production-mode Chrome verification covered Student, Librarian and Administrator at 320, 375, 390, 768, 1024 and 1440px. All responsive checks passed with no horizontal overflow, page errors, or development indicator. Profile dropdown bounds stayed within the 390px viewport, and catalog retained its active navigation state. Updated screenshots are in ignored `tmp/account-settings-ui-refinement-2026-12-06/`.
+- `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Existing password verification, validation, session invalidation and temporary librarian workflows were not changed.
+- Work remains local on `feature/account-settings-password-change`; no push, merge or deployment occurred.
+
+## Profile dropdown UI refinement — 2026-12-06
+
+- Refined the shared profile menu in `src/app/ui/student-dashboard-shell.tsx` for all roles. Account settings is now a neutral full-width menu row with a Settings icon; Sign out is a full-width subtle-red row with a LogOut icon. Both use consistent touch targets, spacing, hover and focus styles with a compact divider and shadow.
+- Updated `src/app/ui/logout-button.tsx` with a menu variant while preserving the existing confirmation dialog and server logout action used elsewhere.
+- Replaced the native details-only interaction with controlled shared menu behavior that supports keyboard Escape, outside-click dismissal, focusable menu items, long-name wrapping and mobile viewport containment. No account, password, session, authorization, database or external-service behavior changed.
+- Production-mode Chrome checks passed for Student, Librarian and Administrator at desktop and mobile widths. Menu rows, icon/action alignment, viewport bounds, Escape, outside-click dismissal, sign-out confirmation cancellation, anonymous denial, no overflow, no page errors and no development indicator were verified. Screenshots are in ignored `tmp/profile-menu-ui-2026-12-06/`.
+- `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Work remains local and unpushed on `feature/account-settings-password-change`.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.

@@ -343,3 +343,30 @@ The development-server browser attempt did not complete its sign-in flow; the sa
 | Production borrowing and return | Passed | Isolated UI smoke workflow passed reservation, approval, pickup, due date, overdue, return, restored availability, history and report verification; test rows were removed. |
 | Production Gemini | Passed | One authenticated production request returned `system_usage_ai` for a system-use question; answer text was not logged, and unsupported policy claims were absent. |
 | Production evidence | Captured | Six representative Student, Librarian and Administrator desktop/mobile screenshots are in ignored `tmp/final-production-2026-12-06/`. |
+
+## Account settings and password-change checks — 2026-12-06
+
+| Case | Result | Evidence/limit |
+|---|---|---|
+| Anonymous `/account-settings` access | Passed | Redirected to `/login`; no protected profile data was shown. |
+| Student, Librarian and Administrator profile details | Passed | Existing synthetic accounts saw read-only display name, email and role; no cross-role data was exposed. |
+| Wrong current password | Passed | Server returned a generic verification error; no credential value was logged. |
+| Empty/weak/mismatched/reused password validation | Passed | Required/minimum-length HTML validation plus client-side mismatch/reuse checks and server-side validation prevented submission. |
+| Successful password change | Passed | Disposable synthetic Student changed password; global sign-out required re-authentication, old password failed and new password succeeded through Supabase Auth. |
+| Temporary librarian replacement | Passed | Disposable temporary Librarian was redirected to `/change-password`; replacement redirected to `/librarian` and cleared the trusted metadata flag. Account was deleted after the test. |
+| Responsive account page | Passed | Production-mode Chrome screenshots at 390px and 1440px for all three roles are in ignored `tmp/account-settings-2026-12-06/`; no overflow or Next.js indicator was observed. |
+
+These are software/browser checks with synthetic accounts, not formal screen-reader, physical-device, UAT, pilot or satisfaction evidence. The owner separately reported on 2026-11-29 that student registration, confirmation-link verification and Student Dashboard redirect succeeded in the deployed app; this report does not independently verify SMTP limits, password recovery or staff invitation delivery.
+
+### Account Settings UI refinement — 2026-12-06
+
+- Passed production-mode responsive checks for all three roles at 320, 375, 390, 768, 1024 and 1440px.
+- Passed profile-dropdown containment at 390px, sidebar exclusion for Account Settings, no Overview active state on `/account-settings`, and preserved Catalog active state.
+- Passed no-overflow, no page-error and no Next.js development-indicator checks. Screenshots are in ignored `tmp/account-settings-ui-refinement-2026-12-06/`.
+- Existing authentication/security checks remain separate: `npm run test:auth` passed role boundaries, refresh and logout; password-change success, invalid-password handling, global session invalidation and temporary librarian replacement were verified in the preceding Account Settings implementation check. Supabase access-token expiry remains subject to the existing proxy refresh behavior and provider/session limits; no new expiry policy was introduced.
+
+### Profile dropdown UI refinement — 2026-12-06
+
+- Passed Student, Librarian and Administrator menu checks at 1440px and 390px: neutral Settings row, subtle-red Sign out row, shared icons, consistent heights and viewport containment.
+- Passed Escape-to-close, outside-click dismissal, keyboard-focusable menu items, long-name wrapping and existing sign-out confirmation cancellation.
+- Passed anonymous protected-route denial, no horizontal overflow, no browser page errors and no production development indicator. Screenshots are in ignored `tmp/profile-menu-ui-2026-12-06/`.
