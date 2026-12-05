@@ -382,3 +382,17 @@ These are software/browser checks with synthetic accounts, not formal screen-rea
 | Cleanup and data preservation | Passed | Zero `final-release-*` accounts remained; demonstration books, legitimate users and transaction history were not changed. |
 
 Owner-reported registration confirmation on 2026-11-29 remains distinct from these automated production checks. SMTP, password recovery, staff email invitations, formal screen-reader/physical-device review, UAT, pilot evaluation and institutional-policy validation remain pending.
+
+### Urgent production logout hotfix — 2026-12-06
+
+| Check | Result | Evidence |
+|---|---|---|
+| Production reproduction before hotfix | Failed as reported | On deployed commit `89a5975`, a synthetic Student could open the profile menu and the confirmation dialog, but confirming Sign out left the URL and dashboard authenticated. The dialog's cancellation path preserved the session. The same result reproduced in the local production build. |
+| Root cause | Confirmed | The profile menu's document `pointerdown` outside-click handler saw the portaled confirmation dialog as outside the menu and unmounted it before the Confirm button's click event. Earlier checks covered cancellation/dialog visibility, not a successful confirmation click from the profile menu. |
+| Local production-mode regression | Passed | `npm run test:logout:browser` passed Student, Librarian and Administrator at 1440px and 390px for login, role dashboard, menu open, cancellation, confirmed logout, public redirect, refresh, protected-route denial, back-navigation denial and subsequent re-login. |
+| Required static/regression checks | Passed | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:auth` (IPv4-first bounded retry after one transient fetch failure), `npm run test:interface:accessibility`, `npm run test:public:contrast`, and `git diff --check` passed. |
+| Production logout after hotfix | Passed | `TEST_BASE_URL=https://library-booking-borrowing-system.vercel.app npm run test:logout:browser` passed all three roles on desktop/mobile, including actual session termination, refresh, protected-route rejection, back-navigation protection and re-login. |
+| Deployment | Passed | PR [#23](https://github.com/klyex/Library-Booking-Borrowing-System/pull/23) merged to `dev`; PR [#24](https://github.com/klyex/Library-Booking-Borrowing-System/pull/24) merged to `main`. Vercel deployment [CjiS2RvXj2brMNS6zgaghAzdEEe2](https://vercel.com/kyla13/library-booking-borrowing-system/CjiS2RvXj2brMNS6zgaghAzdEEe2) reported Ready for main `9ebdad032896e0c830221eb4dc3daf32859565ef`. |
+| Data/security scope | Passed | No passwords, tokens or secrets were printed. No temporary accounts or data rows were created for this check; existing synthetic accounts were used only for authentication. Legitimate records, transaction history, RLS and external settings were preserved. |
+
+Evidence screenshots are in ignored `tmp/logout-hotfix-production-2026-12-06/`. This is targeted regression evidence, not a formal screen-reader, physical-device, UAT or pilot evaluation.
