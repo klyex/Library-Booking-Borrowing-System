@@ -36,11 +36,19 @@ const copyCode = `SYNTH-P9-BROWSER-${tag.slice(0, 8)}`;
 const created = { bookId: null, copyIds: [], reservationIds: [], borrowingIds: [] };
 const results = [];
 function pass(text) { results.push(text); }
+async function confirmDialog(label) { await page.getByRole("dialog").getByRole("button", { name: label }).click(); }
 
 async function login(role) {
   await page.setViewportSize({ width: 1365, height: 900 });
-  if (await page.getByRole("button", { name: "Sign out" }).count()) {
+  const accountMenu = page.locator("details").filter({ hasText: /account/ }).last();
+  if (await accountMenu.count()) {
+    if (!(await accountMenu.getAttribute("open"))) await accountMenu.locator("summary").click();
+    await accountMenu.getByRole("button", { name: "Sign out" }).click();
+    await confirmDialog("Sign out");
+    await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
+  } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
     await page.getByRole("button", { name: "Sign out" }).first().click();
+    await confirmDialog("Sign out");
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   }
   const [email, password] = accounts[role];
@@ -71,7 +79,8 @@ try {
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
   await page.getByRole("heading", { name: title }).first().waitFor();
-  await page.getByRole("button", { name: "Request an available copy" }).first().click();
+  await page.getByRole("button", { name: "Request copy" }).first().click();
+  await confirmDialog("Confirm request");
   const reservationSuccess = page.getByRole("status").filter({ hasText: "Reservation request submitted." });
   await page.waitForTimeout(1500);
   const { data: requestRows, error: requestReadError } = await fixtureClient.from("reservations").select("id,status").eq("copy_id", copy.id);
@@ -91,11 +100,9 @@ try {
   await page.goto(`${base}/librarian/pending-reservations?q=${encodeURIComponent(title)}&status=requested`);
   const requestCard = page.locator("article").filter({ hasText: title }).first();
   await requestCard.waitFor();
-  let approvalConfirmed = false;
-  page.once("dialog", async (dialog) => { approvalConfirmed = true; await dialog.accept(); });
   await requestCard.getByRole("button", { name: "Approve" }).click();
+  await confirmDialog("Approve reservation");
   await page.getByRole("status").filter({ hasText: "Reservation approved." }).waitFor({ timeout: 15_000 });
-  assert.equal(approvalConfirmed, true);
   pass("librarian approved the requested reservation with confirmation");
 
   await page.goto(`${base}/librarian/borrowing-transactions`);
@@ -113,6 +120,7 @@ try {
   const desktop = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, inner: window.innerWidth }));
   assert.ok(desktop.width <= desktop.inner, "Librarian transaction page overflows desktop viewport.");
   await pickupCard.getByRole("button", { name: "Record borrowing" }).click();
+  await confirmDialog("Record borrowing");
   const borrowingSuccess = page.getByRole("status").filter({ hasText: "Borrowing recorded." });
   try {
     await borrowingSuccess.waitFor({ timeout: 15_000 });
@@ -170,11 +178,9 @@ try {
   await page.goto(`${base}/librarian/return-transactions`);
   const returnCard = page.locator("article").filter({ hasText: title }).first();
   await returnCard.waitFor();
-  let returnConfirmed = false;
-  page.once("dialog", async (dialog) => { returnConfirmed = true; await dialog.accept(); });
   await returnCard.getByRole("button", { name: "Record return" }).click();
+  await confirmDialog("Record return");
   await page.getByRole("status").filter({ hasText: "Return recorded." }).waitFor({ timeout: 15_000 });
-  assert.equal(returnConfirmed, true);
   const { data: returnedRows } = await fixtureClient.from("borrowings").select("id,returned_at").eq("id", loan.id).single();
   assert.ok(returnedRows.returned_at);
   const { data: restored } = await fixtureClient.from("book_copies").select("status").eq("id", copy.id).single();

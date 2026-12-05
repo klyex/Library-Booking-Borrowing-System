@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type ChangeEvent, type InvalidEvent } from "react";
 import {
   archiveBookAction,
   createBookAction,
@@ -12,25 +12,39 @@ import {
   updateCopyCodeAction,
   type CatalogActionState,
 } from "@/app/actions/catalog";
+import { useConfirmSubmit } from "@/app/ui/confirmation-dialog";
+import { CategoryCombobox } from "@/app/ui/category-combobox";
 
 const initialState: CatalogActionState = {};
-const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
-const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-teal-800 px-4 text-sm font-semibold text-white hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
+const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
+const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-library-blue px-4 text-sm font-semibold text-white hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
+const titleRequiredMessage = "Please enter a title.";
+const authorRequiredMessage = "Please enter an author.";
+
+function requiredTextFieldProps(message: string) {
+  const validate = (input: HTMLInputElement) => input.setCustomValidity(input.value.trim() ? "" : message);
+  return {
+    required: true,
+    "aria-required": true,
+    onChange: (event: ChangeEvent<HTMLInputElement>) => validate(event.currentTarget),
+    onInvalid: (event: InvalidEvent<HTMLInputElement>) => validate(event.currentTarget),
+  };
+}
 
 function Feedback({ state }: { state: CatalogActionState }) {
   if (!state.error && !state.success) return null;
   return <p role={state.error ? "alert" : "status"} className={`mt-3 rounded-lg px-3 py-2 text-sm ${state.error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{state.error ?? state.success}</p>;
 }
 
-export function BookForm({ book }: { book?: { id: string; title: string; author: string; category: string | null } }) {
+export function BookForm({ book, categories = [] }: { book?: { id: string; title: string; author: string; category: string | null }; categories?: string[] }) {
   const action = book ? updateBookAction : createBookAction;
   const [state, formAction, pending] = useActionState(action, initialState);
   return <form action={formAction} className="grid gap-4 sm:grid-cols-2">
     {book ? <input type="hidden" name="id" value={book.id} /> : null}
-    <label className="text-sm font-semibold text-slate-700">Title<input className={inputClass} name="title" required maxLength={200} defaultValue={book?.title ?? ""} /></label>
-    <label className="text-sm font-semibold text-slate-700">Author<input className={inputClass} name="author" required maxLength={200} defaultValue={book?.author ?? ""} /></label>
-    <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span className="font-normal text-slate-500">(optional)</span><input className={inputClass} name="category" maxLength={100} defaultValue={book?.category ?? ""} /></label>
-    <div className="sm:col-span-2"><button className={buttonClass} disabled={pending}>{pending ? "Saving…" : book ? "Save changes" : "Add book"}</button><Feedback state={state} /></div>
+    <label className="text-sm font-semibold text-slate-700">Title <span aria-hidden="true" className="text-rose-700">*</span><input className={inputClass} name="title" maxLength={200} defaultValue={book?.title ?? ""} {...requiredTextFieldProps(titleRequiredMessage)} /></label>
+    <label className="text-sm font-semibold text-slate-700">Author <span aria-hidden="true" className="text-rose-700">*</span><input className={inputClass} name="author" maxLength={200} defaultValue={book?.author ?? ""} {...requiredTextFieldProps(authorRequiredMessage)} /></label>
+    <label htmlFor={book ? `category-${book.id}` : "category-new"} className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span aria-hidden="true" className="text-rose-700">*</span><CategoryCombobox id={book ? `category-${book.id}` : "category-new"} name="category" value={book?.category} categories={categories} /></label>
+    <div className="sm:col-span-2"><button type="submit" className={buttonClass} disabled={pending}>{pending ? "Saving…" : book ? "Save changes" : "Add book"}</button><Feedback state={state} /></div>
   </form>;
 }
 
@@ -67,21 +81,24 @@ export function CopyStatusForm({ id, status }: { id: string; status: string }) {
 
 export function DeleteCopyForm({ id, code }: { id: string; code: string }) {
   const [state, formAction, pending] = useActionState(deleteCopyAction, initialState);
-  return <form action={formAction} onSubmit={(event) => { if (!window.confirm(`Delete copy ${code}? Historical records will prevent deletion.`)) event.preventDefault(); }}>
+  const confirmation = useConfirmSubmit();
+  return <><form action={formAction} onSubmit={(event) => confirmation.request(event, { title: "Delete this copy?", description: `Delete copy ${code}? Historical records will prevent deletion when it is referenced.`, cancelLabel: "Keep copy", confirmLabel: "Delete copy", variant: "destructive", context: code })}>
     <input type="hidden" name="id" value={id} /><button className="min-h-10 rounded-lg border border-rose-300 px-3 text-xs font-semibold text-rose-800 hover:bg-rose-50" disabled={pending}>{pending ? "Deleting…" : "Delete copy"}</button><Feedback state={state} />
-  </form>;
+  </form>{confirmation.dialog}</>;
 }
 
 export function BookArchiveForm({ id, title }: { id: string; title: string }) {
   const [state, formAction, pending] = useActionState(archiveBookAction, initialState);
-  return <form action={formAction} onSubmit={(event) => { if (!window.confirm(`Archive “${title}”? It will leave the student catalog and keep its records.`)) event.preventDefault(); }}>
+  const confirmation = useConfirmSubmit();
+  return <><form action={formAction} onSubmit={(event) => confirmation.request(event, { title: "Archive this book?", description: `Archive “${title}”. It will leave the student catalog while keeping its copies and history.`, cancelLabel: "Keep book", confirmLabel: "Archive book", variant: "caution", context: title })}>
     <input type="hidden" name="id" value={id} /><button className="min-h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50" disabled={pending}>{pending ? "Archiving…" : "Archive book"}</button><Feedback state={state} />
-  </form>;
+  </form>{confirmation.dialog}</>;
 }
 
 export function DeleteEmptyBookForm({ id, title }: { id: string; title: string }) {
   const [state, formAction, pending] = useActionState(deleteEmptyBookAction, initialState);
-  return <form action={formAction} onSubmit={(event) => { if (!window.confirm(`Permanently delete empty book “${title}”?`)) event.preventDefault(); }}>
+  const confirmation = useConfirmSubmit();
+  return <><form action={formAction} onSubmit={(event) => confirmation.request(event, { title: "Delete this empty book?", description: `Permanently delete empty book “${title}”? This cannot be undone.`, cancelLabel: "Keep book", confirmLabel: "Delete book", variant: "destructive", context: title })}>
     <input type="hidden" name="id" value={id} /><button className="min-h-10 rounded-lg border border-rose-300 px-3 text-xs font-semibold text-rose-800 hover:bg-rose-50" disabled={pending}>{pending ? "Deleting…" : "Delete empty book"}</button><Feedback state={state} />
-  </form>;
+  </form>{confirmation.dialog}</>;
 }
