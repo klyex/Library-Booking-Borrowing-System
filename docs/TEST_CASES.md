@@ -326,6 +326,7 @@ The development-server browser attempt did not complete its sign-in flow; the sa
 | Check | Result | Evidence |
 |---|---|---|
 | Supabase Auth connectivity | Passed after bounded diagnostics | The configured Auth health endpoint returned HTTP 200 on three consecutive checks; five direct synthetic student sign-ins also succeeded. |
+| Supabase service status | Passed | The public Supabase status endpoint reported `All Systems Operational`; no project configuration was changed. |
 | Borrowing browser regression | Passed | `PHASE9_TEST_BASE_URL=http://localhost:3000 NODE_OPTIONS=--dns-result-order=ipv4first node scripts/test-borrowing-browser.mjs` completed reservation, approval, pickup, due-date, overdue, return, availability-restoration, history and administrator-report checks. Test-owned rows were removed. |
 | Root cause | Environment/test-runner limitation | The earlier `AuthRetryableFetchError` was isolated to intermittent Node DNS/IPv6 resolution while multiple Supabase Auth clients were active. No application, Supabase, RLS or credential configuration was changed. |
 | Production smoke check | Passed | `https://library-booking-borrowing-system.vercel.app/`, `/login` and `/register` returned HTTP 200 with no Next.js development indicators in the HTML. |
