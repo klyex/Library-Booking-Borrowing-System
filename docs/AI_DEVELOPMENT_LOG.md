@@ -461,3 +461,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run test:catalog:browser`, catalog access checks, public contrast, interface accessibility, Auth regression, lint, TypeScript and production build passed. No browser console/page or hydration errors were observed. Screenshots are in `tmp/phase-2-2-1/`. |
 | Security and scope | No credentials were printed or stored. No database schema, authentication, authorization, RLS, policy, transaction or Gemini code changed. |
 | Human review and Git | Human visual approval remains pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |
+
+## Record 35 — Final Catalog UI Polish
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.2.2 Final Catalog UI Polish. |
+| Actual prompt excerpt | “Shorten the reservation button label to `Request copy`”; align catalog actions; center the contained desktop details page; consolidate the reservation notice; make the mobile details action full-width; “Do not push, merge, deploy, or proceed to Phase 2.3.” |
+| Purpose | Apply the final visual corrections from manual review without changing catalog, reservation, authentication or security behavior. |
+| Changes | Updated catalog action alignment and label, removed redundant card notices, centered the details wrapper, consolidated the exact provisional notice, and applied a narrow-screen full-width details action. Updated affected browser-test labels only. |
+| Evaluation | Normal and long synthetic content, available/unavailable states, action dimensions, Clear filters, details navigation, successful reservation, unavailable blocking and all requested widths passed. The details card remained contained and centered in the desktop workspace; Back to catalog aligned with it. Temporary fixtures were cleaned up. |
+| Verification | Catalog/reservation browser workflows, catalog access, accessibility, public contrast, Auth regression, lint, TypeScript and production build passed. No browser console/page or hydration errors occurred. Screenshots are in `tmp/phase-2-2-2/`. |
+| Security and scope | No credentials were printed or stored. No database schema, authentication, authorization, RLS, policy, transaction or Gemini behavior changed. |
+| Human review and Git | Manual visual approval remains pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |

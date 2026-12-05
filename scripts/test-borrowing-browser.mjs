@@ -39,7 +39,12 @@ function pass(text) { results.push(text); }
 
 async function login(role) {
   await page.setViewportSize({ width: 1365, height: 900 });
-  if (await page.getByRole("button", { name: "Sign out" }).count()) {
+  const studentAccountMenu = page.locator("details").filter({ hasText: "Student account" }).last();
+  if (await studentAccountMenu.count()) {
+    if (!(await studentAccountMenu.getAttribute("open"))) await studentAccountMenu.locator("summary").click();
+    await studentAccountMenu.getByRole("button", { name: "Sign out" }).click();
+    await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
+  } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
     await page.getByRole("button", { name: "Sign out" }).first().click();
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   }
@@ -71,7 +76,7 @@ try {
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
   await page.getByRole("heading", { name: title }).first().waitFor();
-  await page.getByRole("button", { name: "Request an available copy" }).first().click();
+  await page.getByRole("button", { name: "Request copy" }).first().click();
   const reservationSuccess = page.getByRole("status").filter({ hasText: "Reservation request submitted." });
   await page.waitForTimeout(1500);
   const { data: requestRows, error: requestReadError } = await fixtureClient.from("reservations").select("id,status").eq("copy_id", copy.id);

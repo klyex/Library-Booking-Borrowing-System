@@ -37,7 +37,12 @@ function pass(text) { results.push(text); }
 
 async function login(role) {
   await page.setViewportSize({ width: 1365, height: 900 });
-  if (await page.getByRole("button", { name: "Sign out" }).count()) {
+  const studentAccountMenu = page.locator("details").filter({ hasText: "Student account" }).last();
+  if (await studentAccountMenu.count()) {
+    if (!(await studentAccountMenu.getAttribute("open"))) await studentAccountMenu.locator("summary").click();
+    await studentAccountMenu.getByRole("button", { name: "Sign out" }).click();
+    await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
+  } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
     await page.getByRole("button", { name: "Sign out" }).first().click();
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   }
@@ -64,7 +69,7 @@ try {
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
   await page.getByRole("heading", { name: title }).first().waitFor();
-  await page.getByRole("button", { name: "Request an available copy" }).first().click();
+  await page.getByRole("button", { name: "Request copy" }).first().click();
   await page.getByRole("status").filter({ hasText: "Reservation request submitted." }).waitFor({ timeout: 15_000 });
   pass("student searches synthetic catalog and requests an available copy through the catalog action");
 
@@ -86,7 +91,7 @@ try {
 
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
-  await page.getByRole("button", { name: "Request an available copy" }).first().click();
+  await page.getByRole("button", { name: "Request copy" }).first().click();
   await page.getByRole("status").filter({ hasText: "Reservation request submitted." }).waitFor({ timeout: 15_000 });
 
   await login("librarian");
@@ -119,7 +124,7 @@ try {
 
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
-  await page.getByRole("button", { name: "Request an available copy" }).first().click();
+  await page.getByRole("button", { name: "Request copy" }).first().click();
   await page.getByRole("status").filter({ hasText: "Reservation request submitted." }).waitFor({ timeout: 15_000 });
   const { data: pendingRows, error: pendingRowsError } = await fixtureClient.from("reservations").select("id,copy_id").in("copy_id", created.copyIds).eq("status", "requested");
   assert.equal(pendingRowsError, null);
