@@ -370,3 +370,15 @@ These are software/browser checks with synthetic accounts, not formal screen-rea
 - Passed Student, Librarian and Administrator menu checks at 1440px and 390px: neutral Settings row, subtle-red Sign out row, shared icons, consistent heights and viewport containment.
 - Passed Escape-to-close, outside-click dismissal, keyboard-focusable menu items, long-name wrapping and existing sign-out confirmation cancellation.
 - Passed anonymous protected-route denial, no horizontal overflow, no browser page errors and no production development indicator. Screenshots are in ignored `tmp/profile-menu-ui-2026-12-06/`.
+
+### Final production Account Settings smoke — 2026-12-06
+
+| Check | Result | Evidence |
+|---|---|---|
+| Production deployment | Passed | GitHub Vercel status `success` for main `df311a1`; production URL returned 200 for landing, login and registration with no development indicator. |
+| Three-role Account Settings/profile menu | Passed | Existing synthetic Student, Librarian and Administrator accounts loaded profile data and menu actions on desktop/mobile. |
+| Disposable password change | Passed | Incorrect current password rejected; successful change required re-login; old password failed and new password succeeded. Disposable account was deleted. |
+| Temporary librarian replacement | Passed | Disposable temporary Librarian was redirected to replacement flow, reached `/librarian`, and its trusted flag was cleared before cleanup. |
+| Cleanup and data preservation | Passed | Zero `final-release-*` accounts remained; demonstration books, legitimate users and transaction history were not changed. |
+
+Owner-reported registration confirmation on 2026-11-29 remains distinct from these automated production checks. SMTP, password recovery, staff email invitations, formal screen-reader/physical-device review, UAT, pilot evaluation and institutional-policy validation remain pending.

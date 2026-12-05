@@ -506,6 +506,15 @@ The user reported personally testing the deployed application as an actual user.
 - Production-mode Chrome checks passed for Student, Librarian and Administrator at desktop and mobile widths. Menu rows, icon/action alignment, viewport bounds, Escape, outside-click dismissal, sign-out confirmation cancellation, anonymous denial, no overflow, no page errors and no development indicator were verified. Screenshots are in ignored `tmp/profile-menu-ui-2026-12-06/`.
 - `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. Work remains local and unpushed on `feature/account-settings-password-change`.
 
+## Final Account Settings release and production deployment — 2026-12-06
+
+- Final verification passed on the approved feature scope. The first hosted Auth attempt encountered the previously documented transient Node DNS/IPv6 fetch error; the bounded retry with `NODE_OPTIONS=--dns-result-order=ipv4first` passed all synthetic Student, Librarian and Administrator Auth checks without changing application or Supabase settings.
+- PR [#19](https://github.com/klyex/Library-Booking-Borrowing-System/pull/19) merged the feature into `dev` as `c5d2cfb27ac5106aaa2379092d797d0ef858a5df`. PR [#20](https://github.com/klyex/Library-Booking-Borrowing-System/pull/20) promoted `dev` into `main` as `df311a19c4202a14abd6036115eee8bd02757dd5`. No reviewer approval was fabricated.
+- GitHub reported the Vercel deployment status `success` for `df311a1`, target [B8kUkM8UBWybrpyRB6c3GLWmh26U](https://vercel.com/kyla13/library-booking-borrowing-system/B8kUkM8UBWybrpyRB6c3GLWmh26U). The official production URL returned HTTP 200 for `/`, `/login` and `/register`, with no Next.js development indicators.
+- Production synthetic smoke checks passed anonymous denial, all three role Account Settings/profile menus, mobile menu containment, incorrect-current-password rejection, successful password change with old-password failure/new-password success, global re-login requirement, and temporary librarian password replacement. Only disposable `final-release-*` accounts were created and cleanup verification found zero remaining.
+- Screenshots are in ignored `tmp/account-settings-final-production-2026-12-06/` for all three roles’ desktop settings and mobile profile menus. Existing demonstration records, legitimate accounts and transaction history were not modified.
+- The authenticated Chrome Vercel dashboard could not be inspected because the computer-use safety layer could not determine its URL; deployment status was verified through GitHub’s Vercel status context and the public production URL. No unrelated project or account was accessed.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.
