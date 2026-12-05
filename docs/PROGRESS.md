@@ -427,3 +427,10 @@ The user reported personally testing the deployed application as an actual user.
 - The category `SYNTHETIC Custom Category fa8c9f41` belonged to `SYNTHETIC Category UI fa8c9f41`, a focused category-combobox test fixture created on 2026-12-05. It had no physical copies, reservations or borrowings. Only that disposable book record was deleted; no related history existed.
 - A follow-up hosted search found no other synthetic temporary records beyond the three preserved demonstration books. The Category combobox and student filter now show all 15 predefined categories plus the legitimate `Demonstration - Synthetic` category; the deleted test category is absent. Options remain alphabetized and case-insensitively deduplicated.
 - The existing catalog browser suite uses a `finally` cleanup for its synthetic books/copies, and the focused category verification also removed its exact test record. No schema, interface, permission, RLS or business-logic change was made.
+
+## Demonstration category reassignment — 2026-12-05
+
+- Reassigned only the category column for the three confirmed Phase 13 demonstration books: Stories from the Imaginary River → `Fiction`; A Beginner Guide to Computers → `Computer Science`; Notes on Community History → `History`.
+- IDs, titles, synthetic prefixes, physical copies and transaction history were preserved. Before/after counts remained: Stories (1 copy, 1 reservation, 0 borrowings), Computers (1 copy, 5 reservations, 2 borrowings), Community History (1 copy, 1 reservation, 0 borrowings).
+- Hosted production-browser verification confirmed `Demonstration - Synthetic` and the deleted custom test category are absent from both staff and student category controls. All 15 predefined categories remain present, the three demonstration books remain visible, and no legitimate custom category was changed.
+- No schema, code, permission, RLS or interface changes were made. No push, merge or deployment occurred.

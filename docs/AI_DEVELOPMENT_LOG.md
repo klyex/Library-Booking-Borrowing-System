@@ -614,3 +614,13 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | Production-browser inspection confirmed the staff combobox contains all 15 predefined categories plus `Demonstration - Synthetic` and `+ Add new category`; the student filter contains all 15 predefined categories plus the legitimate demonstration category. `SYNTHETIC Custom Category fa8c9f41` is absent. Catalog browser, catalog access, interface accessibility, contrast, lint, TypeScript and production build checks passed during this cleanup cycle. |
 | Test hygiene and scope | Existing catalog browser tests clean up their exact synthetic fixtures in `finally` blocks. No schema, permission, RLS, authentication, transaction, interface or external-service change was made. |
 | Git | Documentation evidence is local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 47 — Demonstration category reassignment
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; remove the intentional demonstration-only category without deleting demonstration records. |
+| Changes | Updated only three hosted `books.category` values: Stories from the Imaginary River → `Fiction`; A Beginner Guide to Computers → `Computer Science`; Notes on Community History → `History`. IDs, titles, synthetic prefixes, copies, reservations and borrowings were not changed. |
+| Verification | Before/after hosted checks preserved all three IDs and history counts: 1/1/0, 1/5/2 and 1/1/0 for copies/reservations/borrowings respectively. Browser verification confirmed the staff combobox and student filter contain all 15 predefined categories, omit `Demonstration - Synthetic` and the deleted custom test category, and still show the three demonstration books. |
+| Scope and security | No schema, application code, permissions, RLS, authentication, transaction logic, Gemini or external-service setting changed. No records other than the three requested category assignments were modified. |
+| Git | Evidence remains local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
