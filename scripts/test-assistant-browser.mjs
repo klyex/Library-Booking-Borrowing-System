@@ -29,6 +29,7 @@ const context = await browser.newContext({ viewport: { width: 1365, height: 900 
 const page = await context.newPage();
 const results = [];
 function pass(value) { results.push(value); }
+async function confirmDialog(label) { await page.getByRole("dialog").getByRole("button", { name: label }).click(); }
 
 async function signIn(role) {
   const [email, password] = accounts[role];
@@ -69,12 +70,14 @@ try {
   assert.equal((await postQuestion("How do I borrow a book?")).status, 403);
   pass("librarian API request is denied");
   await page.getByRole("button", { name: "Sign out" }).first().click();
+  await confirmDialog("Sign out");
   await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
 
   await signIn("administrator");
   assert.equal((await postQuestion("How do I borrow a book?")).status, 403);
   pass("administrator API request is denied");
   await page.getByRole("button", { name: "Sign out" }).first().click();
+  await confirmDialog("Sign out");
   await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
 
   const { error: loginError } = await client.auth.signInWithPassword({ email: accounts.student[0], password: accounts.student[1] });

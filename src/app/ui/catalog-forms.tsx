@@ -12,6 +12,7 @@ import {
   updateCopyCodeAction,
   type CatalogActionState,
 } from "@/app/actions/catalog";
+import { useConfirmSubmit } from "@/app/ui/confirmation-dialog";
 
 const initialState: CatalogActionState = {};
 const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
@@ -67,21 +68,24 @@ export function CopyStatusForm({ id, status }: { id: string; status: string }) {
 
 export function DeleteCopyForm({ id, code }: { id: string; code: string }) {
   const [state, formAction, pending] = useActionState(deleteCopyAction, initialState);
-  return <form action={formAction} onSubmit={(event) => { if (!window.confirm(`Delete copy ${code}? Historical records will prevent deletion.`)) event.preventDefault(); }}>
+  const confirmation = useConfirmSubmit();
+  return <><form action={formAction} onSubmit={(event) => confirmation.request(event, { title: "Delete this copy?", description: `Delete copy ${code}? Historical records will prevent deletion when it is referenced.`, cancelLabel: "Keep copy", confirmLabel: "Delete copy", variant: "destructive", context: code })}>
     <input type="hidden" name="id" value={id} /><button className="min-h-10 rounded-lg border border-rose-300 px-3 text-xs font-semibold text-rose-800 hover:bg-rose-50" disabled={pending}>{pending ? "Deleting…" : "Delete copy"}</button><Feedback state={state} />
-  </form>;
+  </form>{confirmation.dialog}</>;
 }
 
 export function BookArchiveForm({ id, title }: { id: string; title: string }) {
   const [state, formAction, pending] = useActionState(archiveBookAction, initialState);
-  return <form action={formAction} onSubmit={(event) => { if (!window.confirm(`Archive “${title}”? It will leave the student catalog and keep its records.`)) event.preventDefault(); }}>
+  const confirmation = useConfirmSubmit();
+  return <><form action={formAction} onSubmit={(event) => confirmation.request(event, { title: "Archive this book?", description: `Archive “${title}”. It will leave the student catalog while keeping its copies and history.`, cancelLabel: "Keep book", confirmLabel: "Archive book", variant: "caution", context: title })}>
     <input type="hidden" name="id" value={id} /><button className="min-h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50" disabled={pending}>{pending ? "Archiving…" : "Archive book"}</button><Feedback state={state} />
-  </form>;
+  </form>{confirmation.dialog}</>;
 }
 
 export function DeleteEmptyBookForm({ id, title }: { id: string; title: string }) {
   const [state, formAction, pending] = useActionState(deleteEmptyBookAction, initialState);
-  return <form action={formAction} onSubmit={(event) => { if (!window.confirm(`Permanently delete empty book “${title}”?`)) event.preventDefault(); }}>
+  const confirmation = useConfirmSubmit();
+  return <><form action={formAction} onSubmit={(event) => confirmation.request(event, { title: "Delete this empty book?", description: `Permanently delete empty book “${title}”? This cannot be undone.`, cancelLabel: "Keep book", confirmLabel: "Delete book", variant: "destructive", context: title })}>
     <input type="hidden" name="id" value={id} /><button className="min-h-10 rounded-lg border border-rose-300 px-3 text-xs font-semibold text-rose-800 hover:bg-rose-50" disabled={pending}>{pending ? "Deleting…" : "Delete empty book"}</button><Feedback state={state} />
-  </form>;
+  </form>{confirmation.dialog}</>;
 }

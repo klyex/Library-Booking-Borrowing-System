@@ -34,10 +34,18 @@ const policyTitle = `SYNTHETIC Phase 10 browser policy ${tag}`;
 let studentId;
 const results = [];
 function pass(message) { results.push(message); }
+async function confirmDialog(label) { await page.getByRole("dialog").getByRole("button", { name: label }).click(); }
 
 async function login(role, expectSuspended = false) {
-  if (await page.getByRole("button", { name: "Sign out" }).count()) {
+  const studentAccountMenu = page.locator("details").filter({ hasText: "Student account" }).last();
+  if (await studentAccountMenu.count()) {
+    if (!(await studentAccountMenu.getAttribute("open"))) await studentAccountMenu.locator("summary").click();
+    await studentAccountMenu.getByRole("button", { name: "Sign out" }).click();
+    await confirmDialog("Sign out");
+    await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
+  } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
     await page.getByRole("button", { name: "Sign out" }).first().click();
+    await confirmDialog("Sign out");
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   }
   const [email, password] = credentials[role];
@@ -129,12 +137,14 @@ try {
   assert.equal(await studentRow.getByRole("combobox").first().isEnabled(), true);
   await studentRow.getByRole("combobox").first().selectOption("librarian");
   await studentRow.getByRole("button", { name: "Save role" }).click();
+  await confirmDialog("Save role");
   await page.getByRole("status").filter({ hasText: "Account role updated." }).waitFor({ timeout: 15_000 });
   await waitForProfile("role", "librarian");
   const changedRow = page.locator("tr").filter({ hasText: studentEmail }).first();
   await changedRow.waitFor();
   await changedRow.getByRole("combobox").first().selectOption("student");
   await changedRow.getByRole("button", { name: "Save role" }).click();
+  await confirmDialog("Save role");
   await page.getByRole("status").filter({ hasText: "Account role updated." }).waitFor({ timeout: 15_000 });
   await waitForProfile("role", "student");
   await page.goto(`${base}/administrator/users?q=${encodeURIComponent(credentials.administrator[0])}&role=administrator&status=active`);
@@ -145,11 +155,9 @@ try {
 
   await page.goto(`${base}/administrator/users?q=${encodeURIComponent(studentEmail)}&role=all&status=active`);
   const rowToSuspend = page.locator("tr").filter({ hasText: studentEmail }).first();
-  let suspendConfirmed = false;
-  page.once("dialog", async (dialog) => { suspendConfirmed = true; await dialog.accept(); });
   await rowToSuspend.getByRole("button", { name: "Suspend" }).click();
+  await confirmDialog("Suspend account");
   await waitForProfile("account_status", "suspended");
-  assert.equal(suspendConfirmed, true);
   await login("student", true);
   await page.waitForURL(/\/account-suspended$/, { timeout: 15_000 });
   await page.getByRole("heading", { name: "Contact an administrator" }).waitFor();
@@ -160,6 +168,7 @@ try {
   const suspendedRow = page.locator("tr").filter({ hasText: studentEmail }).first();
   await suspendedRow.waitFor();
   await suspendedRow.getByRole("button", { name: "Reactivate" }).click();
+  await confirmDialog("Reactivate account");
   await waitForProfile("account_status", "active");
   pass("administrator can restore the suspended synthetic account");
 
@@ -180,14 +189,13 @@ try {
   await page.getByRole("status").filter({ hasText: "Draft updated." }).waitFor({ timeout: 15_000 });
   policyCard = page.locator("article").filter({ hasText: policyTitle }).first();
   await policyCard.getByRole("button", { name: "Approve prototype version" }).click();
+  await confirmDialog("Approve prototype");
   await page.getByRole("status").filter({ hasText: "remains provisional" }).waitFor({ timeout: 15_000 });
   await waitForPolicyStatus(policyId, "approved");
   await policyCard.getByText("provisional", { exact: true }).waitFor();
-  let retireConfirmed = false;
-  page.once("dialog", async (dialog) => { retireConfirmed = true; await dialog.accept(); });
   await policyCard.getByRole("button", { name: "Retire version" }).click();
+  await confirmDialog("Retire version");
   await waitForPolicyStatus(policyId, "retired");
-  assert.equal(retireConfirmed, true);
   await policyCard.getByText("retired", { exact: true }).waitFor();
   pass("policy draft creation, editing, prototype approval, provisional classification, and retirement work while history remains visible");
 

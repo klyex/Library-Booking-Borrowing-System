@@ -35,15 +35,21 @@ const created = { bookId: null, copyIds: [], reservationIds: [] };
 const results = [];
 function pass(text) { results.push(text); }
 
+async function confirmDialog(label) {
+  await page.getByRole("dialog").getByRole("button", { name: label }).click();
+}
+
 async function login(role) {
   await page.setViewportSize({ width: 1365, height: 900 });
   const studentAccountMenu = page.locator("details").filter({ hasText: "Student account" }).last();
   if (await studentAccountMenu.count()) {
     if (!(await studentAccountMenu.getAttribute("open"))) await studentAccountMenu.locator("summary").click();
     await studentAccountMenu.getByRole("button", { name: "Sign out" }).click();
+    await confirmDialog("Sign out");
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
     await page.getByRole("button", { name: "Sign out" }).first().click();
+    await confirmDialog("Sign out");
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   }
   const [email, password] = accounts[role];
@@ -70,6 +76,7 @@ try {
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
   await page.getByRole("heading", { name: title }).first().waitFor();
   await page.getByRole("button", { name: "Request copy" }).first().click();
+  await confirmDialog("Confirm request");
   await page.getByRole("status").filter({ hasText: "Reservation request submitted." }).waitFor({ timeout: 15_000 });
   pass("student searches synthetic catalog and requests an available copy through the catalog action");
 
@@ -80,18 +87,17 @@ try {
   await page.getByText("Requested", { exact: true }).first().waitFor();
   const mobileSize = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, inner: window.innerWidth }));
   assert.ok(mobileSize.width <= mobileSize.inner, "Student reservations view has horizontal overflow on mobile.");
-  let cancellationConfirmed = false;
   await page.waitForTimeout(500);
-  page.once("dialog", async (dialog) => { cancellationConfirmed = true; await dialog.accept(); });
   await page.getByRole("button", { name: "Cancel reservation" }).click();
+  await confirmDialog("Cancel reservation");
   await page.getByRole("status").filter({ hasText: "Reservation cancelled." }).waitFor({ timeout: 15_000 });
-  assert.equal(cancellationConfirmed, true);
   await page.getByText("Cancelled", { exact: true }).first().waitFor();
   pass("student sees ownership-scoped status and dates, confirms a permitted cancellation, and layout fits mobile viewport");
 
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
   await page.getByRole("button", { name: "Request copy" }).first().click();
+  await confirmDialog("Confirm request");
   await page.getByRole("status").filter({ hasText: "Reservation request submitted." }).waitFor({ timeout: 15_000 });
 
   await login("librarian");
@@ -103,9 +109,8 @@ try {
   await page.goto(`${base}/librarian/pending-reservations?q=${encodeURIComponent(title)}`);
   const reviewCard = page.locator("article").filter({ hasText: title }).first();
   await reviewCard.getByText("Requested", { exact: true }).first().waitFor();
-  let approvalConfirmed = false;
-  page.once("dialog", async (dialog) => { approvalConfirmed = true; await dialog.accept(); });
   await reviewCard.getByRole("button", { name: "Approve" }).click();
+  await confirmDialog("Approve reservation");
   const approvalFeedback = page.getByRole("status").filter({ hasText: "Reservation approved." });
   try {
     await approvalFeedback.waitFor({ timeout: 15_000 });
@@ -113,7 +118,6 @@ try {
     const visible = (await page.locator("main").innerText()).slice(0, 1800);
     throw new Error(`Reservation review action showed no approval feedback. Visible page text: ${visible}`);
   }
-  assert.equal(approvalConfirmed, true);
   const approvedBadge = page.locator("span").filter({ hasText: /^Approved$/ });
   const approvedCard = page.locator("article").filter({ hasText: title }).filter({ has: approvedBadge }).first();
   await approvedCard.waitFor();
@@ -125,6 +129,7 @@ try {
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(title)}`);
   await page.getByRole("button", { name: "Request copy" }).first().click();
+  await confirmDialog("Confirm request");
   await page.getByRole("status").filter({ hasText: "Reservation request submitted." }).waitFor({ timeout: 15_000 });
   const { data: pendingRows, error: pendingRowsError } = await fixtureClient.from("reservations").select("id,copy_id").in("copy_id", created.copyIds).eq("status", "requested");
   assert.equal(pendingRowsError, null);
@@ -140,11 +145,9 @@ try {
   const declineCard = page.locator("article").filter({ hasText: title }).filter({ has: requestedBadge }).first();
   await declineCard.getByRole("button", { name: "Decline" }).waitFor();
   assert.equal(await declineCard.locator('input[name="reservationId"]').getAttribute("value"), declinedReservationId, "The decline form must target the synthetic pending row.");
-  let declineConfirmed = false;
-  page.once("dialog", async (dialog) => { declineConfirmed = true; await dialog.accept(); });
   await declineCard.getByRole("button", { name: "Decline" }).click();
+  await confirmDialog("Decline reservation");
   await page.getByRole("status").filter({ hasText: "Reservation declined." }).waitFor({ timeout: 15_000 });
-  assert.equal(declineConfirmed, true);
   const { data: releasedCopy, error: releasedCopyError } = await fixtureClient.from("book_copies").select("status").eq("id", declinedCopyId).single();
   const { data: reviewedRows } = await fixtureClient.from("reservations").select("status").eq("copy_id", declinedCopyId);
   assert.equal(releasedCopyError, null);

@@ -487,3 +487,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run test:reservations:browser`, `npm run test:reservations:access`, `npm run test:catalog:browser` (using the localhost-bound dev server), `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit` and `npm run build` passed. Direct viewport checks at 320/375/390/440/768/1024/1280/1440/1920px found no horizontal overflow. No browser console, hydration or runtime errors were observed. |
 | Evidence and limits | Screenshots are in Git-ignored `tmp/phase-2-3/`. The files named `reservations-empty-*` show the current demonstration account's populated baseline because that account already has three records; no existing demonstration data was deleted to manufacture an empty state. Human visual review remains pending. |
 | Git and scope | Local-only change on `feat/public-pages-redesign`; no push, merge, deployment or Phase 2.4 work was performed. |
+
+## Record 37 — Standardized confirmation dialogs
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.3.1 Standardized Confirmation Dialogs. |
+| Actual prompt excerpt | “Create a reusable, accessible confirmation dialog”; migrate supported consequential actions for Student, Librarian and Administrator workspaces; preserve server actions, RLS and business logic; verify dismissal, confirmation, focus, responsive behavior and pending states; “Do not push, merge, deploy, or proceed to Phase 2.4.” |
+| Purpose | Replace inconsistent native browser confirmations with one Library Desk-styled accessible interaction while keeping every existing mutation path unchanged. |
+| Changes | Added `src/app/ui/confirmation-dialog.tsx` and `useConfirmSubmit`. Migrated Request copy, reservation cancellation/review, pickup, return, inventory destructive actions, administrator role/status/policy actions and Sign out. Updated affected browser harnesses to confirm the custom dialog. No database, authentication, authorization, RLS, policy, transaction or Gemini code changed. |
+| Verification | Focused synthetic checks proved Request copy dismissal/confirmation, cancellation dismissal/availability restoration, sign-out dismissal/confirmation, administrator caution dismissal, focus trap, Escape and focus restoration. Dialog sizing had no overflow at 320px. Regression browser suites for reservations, borrowings, catalog, administrator and assistant passed, as did accessibility, contrast, Auth, lint, TypeScript and production build checks. |
+| Screenshots | Git-ignored captures: `tmp/phase-2-3-1/confirmation-request-mobile-390.png`, `confirmation-cancel-mobile-390.png`, `confirmation-role-caution-desktop-1440.png`, and `confirmation-signout-desktop-1440.png`. |
+| Exclusions and limits | Navigation/search/filtering, draft save/edit, inventory create/update/status changes, staff account creation/invitation and unsaved-change prompts remain without confirmation because they are low-risk, have no reliable dirty-state signal, or already require an explicit workflow. No official policy or library rule was added. |
+| Git and review | Local changes remain on `feat/public-pages-redesign`; no push, merge, deployment or Phase 2.4 work was performed. Manual visual review is pending. |

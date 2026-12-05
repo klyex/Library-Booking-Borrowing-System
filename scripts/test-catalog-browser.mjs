@@ -37,15 +37,18 @@ const newCopyCode = `SYNTH-${tag}-002`;
 const archiveCode = `SYNTH-ARCHIVE-${tag}`;
 const results = [];
 function pass(text) { results.push(text); }
+async function confirmDialog(label) { await page.getByRole("dialog").getByRole("button", { name: label }).click(); }
 
 async function login(role) {
   const studentAccountMenu = page.locator("details").filter({ hasText: "Student account" }).last();
   if (await studentAccountMenu.count()) {
     if (!(await studentAccountMenu.getAttribute("open"))) await studentAccountMenu.locator("summary").click();
     await studentAccountMenu.getByRole("button", { name: "Sign out" }).click();
+    await confirmDialog("Sign out");
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
     await page.getByRole("button", { name: "Sign out" }).first().click();
+    await confirmDialog("Sign out");
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   }
   const [email, password] = accounts[role];
@@ -171,15 +174,13 @@ try {
   copyCard = copyCardFor(newCopyCode);
   await copyCard.getByRole("button", { name: "Restore availability" }).click();
   await waitForStatus("Copy restored to available.");
-  let deleteConfirmed = false;
-  page.once("dialog", async (dialog) => { deleteConfirmed = true; await dialog.accept(); });
   await copyCard.getByRole("button", { name: "Delete copy" }).click();
+  await confirmDialog("Delete copy");
   await copyCard.waitFor({ state: "detached", timeout: 15_000 });
-  assert.equal(deleteConfirmed, true, "Copy deletion confirmation was not shown.");
   await page.goto(`${base}/librarian/inventory`);
   bookCard = page.locator("article").filter({ hasText: editedTitle }).first();
-  page.once("dialog", (dialog) => dialog.accept());
   await bookCard.getByRole("button", { name: "Delete empty book" }).click();
+  await confirmDialog("Delete book");
   await bookCard.waitFor({ state: "detached", timeout: 15_000 });
   pass("librarian confirms and deletes an eligible copy and empty book");
 
@@ -197,8 +198,8 @@ try {
   await waitForStatus("Physical copy added.");
   await page.goto(`${base}/librarian/inventory`);
   bookCard = page.locator("article").filter({ hasText: archiveTitle }).first();
-  page.once("dialog", (dialog) => dialog.accept());
   await bookCard.getByRole("button", { name: "Archive book" }).click();
+  await confirmDialog("Archive book");
   await bookCard.getByText("Archived", { exact: true }).waitFor({ timeout: 15_000 });
   await login("student");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(archiveTitle)}`);
