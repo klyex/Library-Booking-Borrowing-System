@@ -474,3 +474,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | Catalog/reservation browser workflows, catalog access, accessibility, public contrast, Auth regression, lint, TypeScript and production build passed. No browser console/page or hydration errors occurred. Screenshots are in `tmp/phase-2-2-2/`. |
 | Security and scope | No credentials were printed or stored. No database schema, authentication, authorization, RLS, policy, transaction or Gemini behavior changed. |
 | Human review and Git | Manual visual approval remains pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |
+
+## Record 36 — Student Reservations UI refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.3 Student Reservations UI refinement. |
+| Actual prompt excerpt | “Use the approved student catalog as the visual reference for subsequent modules”; preserve reservation behavior and security; run functional, responsive, accessibility and regression checks; update evidence; “Do not push, merge, deploy, or proceed beyond Phase 2.3 without manual review.” |
+| Purpose | Apply the accepted Catalog design system to the student Reservations page without changing reservation data access or business rules. |
+| Changes | Updated only `src/app/student/reservations/page.tsx`: compact activity heading/count, blue provisional notice, denser two-column desktop card grid, wrapped long titles/authors, compact status badges, mini detail panels and bottom-aligned cancellation actions. No server actions, queries, schema, RLS, authentication, policy or Gemini code changed. |
+| Evaluation | The existing synthetic student baseline rendered three demonstration reservations. A temporary synthetic book/copy/request with deliberately long title and author was rendered at mobile and desktop widths and then removed by exact IDs. The long content wrapped without clipping; existing demonstration rows were preserved. |
+| Verification | `npm run test:reservations:browser`, `npm run test:reservations:access`, `npm run test:catalog:browser` (using the localhost-bound dev server), `npm run test:auth`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit` and `npm run build` passed. Direct viewport checks at 320/375/390/440/768/1024/1280/1440/1920px found no horizontal overflow. No browser console, hydration or runtime errors were observed. |
+| Evidence and limits | Screenshots are in Git-ignored `tmp/phase-2-3/`. The files named `reservations-empty-*` show the current demonstration account's populated baseline because that account already has three records; no existing demonstration data was deleted to manufacture an empty state. Human visual review remains pending. |
+| Git and scope | Local-only change on `feat/public-pages-redesign`; no push, merge, deployment or Phase 2.4 work was performed. |
