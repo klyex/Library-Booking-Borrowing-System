@@ -83,7 +83,9 @@ export function WorkspaceDashboardShell({ role, displayName, activeSlug, pageTit
       }
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) setProfileOpen(false);
+      const target = event.target;
+      if (target instanceof Element && target.closest("[data-confirmation-dialog='true']")) return;
+      if (profileMenuRef.current && !profileMenuRef.current.contains(target as Node)) setProfileOpen(false);
     };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
