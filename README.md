@@ -12,6 +12,8 @@ The proposal has three specific objectives: reduce average reservation task time
 - **Librarian:** manage books and physical copies, review reservations, record borrowing and returns, and monitor overdue records.
 - **Administrator:** manage users and roles, create librarian accounts, manage versioned library-policy entries, and view database-based reports.
 
+Every authenticated role can open **Account settings** from the profile menu to review its own display name, email and role and change its password. Password changes verify the current credential on the server and require signing in again; administrator-created temporary librarian accounts continue to use the separate replacement-password step before protected access.
+
 The core transaction path is student reservation → librarian decision → pickup and loan entry → return and history. Role authorization is enforced server-side and by Supabase RLS. The six application tables are `users`, `books`, `book_copies`, `reservations`, `borrowings`, and `library_policies`; their relationships and constraints are described in [the schema](docs/DATABASE_SCHEMA.md). Synthetic records are for demonstration only.
 
 ## Deployment status

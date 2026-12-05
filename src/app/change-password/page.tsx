@@ -13,7 +13,7 @@ export default async function ChangePasswordPage() {
         <h1 className="text-2xl font-bold text-slate-950">Replace your temporary password</h1>
         <p className="mt-2 text-slate-700">A librarian account must replace its temporary password before using protected pages.</p>
       </div>
-      <PasswordChangeForm />
+      <PasswordChangeForm mode="temporary" />
     </main>
   );
 }

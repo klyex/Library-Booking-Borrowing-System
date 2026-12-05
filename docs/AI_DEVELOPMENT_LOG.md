@@ -604,6 +604,38 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
 | Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
 
+## Record 54 — Account settings and secure password change
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; add a shared account-settings page and secure password replacement without changing schema or role behavior. |
+| Actual prompt excerpt | “Implement a minimal Account Settings + secure password change for all 3 roles”; show read-only profile details, verify the current password server-side, preserve temporary librarian replacement, use synthetic tests, and do not push, merge or deploy. |
+| Inspection | Reused the existing shared dashboard shell, Supabase SSR client, `getAuthenticatedProfile` authorization, `PasswordInput`, and temporary `/change-password` action. No database or external-service change was needed. |
+| Changes | Added `src/app/account-settings/page.tsx`; extended `src/app/actions/password.ts` with current-password verification, shared validation and global session sign-out; updated `src/app/ui/password-change-form.tsx` for account/temporary modes, show/hide controls and client feedback; added the account-menu link and optional shell page title. |
+| Evaluation | Lint, TypeScript and production build passed. A production-mode Chrome harness authenticated all three existing synthetic roles, captured desktop/mobile screenshots, tested anonymous denial, wrong current password, mismatch, reuse, successful change, old/new authentication and disposable temporary-librarian replacement. The harness deleted only exact disposable accounts it created. |
+| Security and limits | No password, token, secret key or personal student record was printed or committed. The current password is verified through a non-persisting server-side Supabase Auth client; no recovery or email flow was added. Formal screen-reader, physical-device, UAT, pilot and SMTP/staff-invitation delivery evidence remain pending. |
+| Git | Work remains local on `feature/account-settings-password-change`; no push, merge, deployment or external setting change occurred. |
+
+## Record 55 — Account Settings UI refinement
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; polish the existing Account Settings page and correct its navigation active state without changing authentication behavior. |
+| Actual prompt excerpt | “Remove the redundant uppercase ACCOUNT eyebrow; use the existing initials avatar; compact the password form; align Update password on desktop; keep Account Settings in the profile dropdown; do not change password verification or authorization.” |
+| Changes | Updated `src/app/account-settings/page.tsx` for compact hierarchy, avatar details, concise copy and responsive form width. Exported the existing shell initials component for reuse, passed an account-settings sentinel active slug so Overview is not highlighted, and kept the profile dropdown/sidebar structure unchanged. The account-mode button now reads `Update password` and is right-aligned on desktop/full-width on mobile. |
+| Verification | Production-mode Chrome checks passed for all three synthetic roles at 320/375/390/768/1024/1440px, including no overflow, no page errors, no development indicator, profile-menu containment and Catalog active-state preservation. Lint, TypeScript, build, Auth, interface accessibility, contrast and diff checks passed. |
+| Security and Git | Password actions, session invalidation, role authorization, Supabase integration and temporary librarian flow were not modified. No credentials were logged. Work remains local and unpushed on `feature/account-settings-password-change`. |
+
+## Record 56 — Shared profile dropdown refinement
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; align Account settings and Sign out in the shared profile dropdown without changing authentication behavior. |
+| Actual prompt excerpt | “Display Account settings as a full-width menu item with a Settings icon and neutral text; display Sign out as a full-width menu item with a LogOut icon and subtle red text; preserve Escape, outside-click dismissal and sign-out behavior.” |
+| Changes | Added a shared menu variant to `src/app/ui/logout-button.tsx` and replaced the shell’s native details interaction with one controlled profile menu in `src/app/ui/student-dashboard-shell.tsx`. Added shared icon rows, dividers, focus/hover states, keyboard Escape and outside-click dismissal. |
+| Evaluation | Production-mode Chrome checks passed for all three synthetic roles at desktop/mobile widths, including menu alignment, viewport containment, long-name wrapping, Escape, outside-click dismissal, sign-out confirmation cancellation and no overflow/page errors/development indicator. Auth, accessibility, contrast, lint, TypeScript, build and diff checks passed. |
+| Security and Git | Logout remains the existing server action and confirmation flow; no credentials or records were touched. Work remains local and unpushed on `feature/account-settings-password-change`. |
+
 ## Record 50 — Final comprehensive QA and pre-deployment verification
 
 | Field | Record |
