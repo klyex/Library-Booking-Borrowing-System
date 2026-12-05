@@ -628,6 +628,15 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | External-operation limitation | The computer-use browser could not determine the current Chrome URL with sufficient confidence. To preserve project/account isolation, no GitHub PR submission, merge, Vercel setting change or deployment was attempted. The PR comparison link is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`. |
 | Scope and evidence | No application, database, RLS, Auth, SMTP, API key, billing or unrelated project setting changed. Human manual review, physical-device testing, formal screen-reader testing, UAT, pilot evaluation and institutional-policy validation remain distinct and incomplete. |
 
+## Record 52 — Release automation handoff blocker
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; complete authorized release operations using repository-scoped automation without risking another account or project. |
+| Checks | `gh` is unavailable. The connected GitHub toolset provides pull-request diagnostics but no create/merge operation. Git push is available and the feature branch is already synchronized. |
+| Browser limitation | The authenticated Chrome/Vercel window repeatedly failed the computer-use safety check because its current URL could not be determined with sufficient confidence. No browser form was submitted and no unverified account/project was accessed. |
+| Result | No GitHub PR, merge, Vercel configuration change or deployment was performed. `dev`, `main`, production settings and unrelated projects remain unchanged. The comparison URL is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`. |
+
 ## Record 49 — Consistent required book fields
 
 | Field | Record |

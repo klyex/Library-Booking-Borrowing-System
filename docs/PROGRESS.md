@@ -468,6 +468,11 @@ The user reported personally testing the deployed application as an actual user.
 - Using the three existing synthetic accounts, a production-mode local browser sweep visited all 18 protected Student, Librarian and Administrator routes at 320, 375, 390, 768, 1024 and 1440px: 108 route/viewport checks passed. No horizontal overflow, console errors or development indicators were detected. Representative authenticated screenshots (16 files) are stored in ignored `tmp/final-release-authenticated-2026-12-06/`.
 - The feature branch was pushed to `origin/feat/public-pages-redesign` after secret, debug and diff checks. The computer-use browser could not safely determine the current Chrome URL, so no GitHub pull request, merge, Vercel configuration change or deployment was attempted. Shared `dev` and `main` remain unchanged.
 
+### Release automation handoff (2026-12-06)
+
+- Rechecked repository-scoped automation: GitHub CLI is unavailable, and the available connected GitHub tool exposes pull-request diagnostics only. The authorized Chrome window again failed the computer-use URL-safety check. No PR was created, no merge was attempted, and no Vercel action was performed against an unverified browser target.
+- `feat/public-pages-redesign` remains pushed and synchronized at `0de2e571eff780d324619fa9ead1044374dec3a1` before this documentation-only handoff commit. `dev` and `main` remain unchanged. The safe comparison URL is `https://github.com/klyex/Library-Booking-Borrowing-System/compare/dev...feat/public-pages-redesign?expand=1`.
+
 ## Consistent required book fields — 2026-12-06
 
 - Updated the shared BookForm labels to show `Title *`, `Author *`, and `Category *` consistently. The stars are visible text but `aria-hidden`; the native required/`aria-required` semantics remain available to assistive technology, so required status is not conveyed by color alone.
