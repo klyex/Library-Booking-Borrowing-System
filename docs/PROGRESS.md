@@ -460,6 +460,7 @@ The user reported personally testing the deployed application as an actual user.
 - Bounded diagnostics reached the configured Supabase Auth health endpoint three times with HTTP 200 responses. Five direct synthetic student sign-ins also succeeded. The repeated browser borrowing failures were isolated to Node's default DNS/IPv6 resolution path while two Supabase Auth clients were active in one test process.
 - Reran `test-borrowing-browser.mjs` with `NODE_OPTIONS=--dns-result-order=ipv4first` and the canonical `PHASE9_TEST_BASE_URL=http://localhost:3000`. The complete browser workflow passed: reservation, librarian approval, pickup/loan creation, due date, overdue identification, return, restored availability, history and administrator report visibility. Exact test-owned records were removed.
 - No application, database, RLS, authentication or external-service change was required. The test-environment command is documented for repeatability. With the browser borrowing blocker resolved, the prototype remains conditionally ready because formal screen-reader, physical-device, UAT, pilot and institutional-policy validation are still pending.
+- Production smoke screenshots for the public landing, login and registration pages at 390px and 1440px are stored in ignored `tmp/final-qa-2026-12-06/`. They contain no credentials or personal records.
 
 ## Consistent required book fields — 2026-12-06
 
