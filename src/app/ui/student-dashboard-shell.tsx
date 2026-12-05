@@ -79,7 +79,7 @@ export function WorkspaceDashboardShell({ role, displayName, activeSlug, childre
       <button type="button" aria-label={`Close ${roleLabel[role].toLowerCase()} navigation`} className="absolute inset-0 bg-library-navy/60" onClick={() => setDrawerOpen(false)} />
       <aside id={navigationId} data-testid={`${role}-mobile-drawer`} role="dialog" aria-modal="true" aria-label={`${roleLabel[role]} navigation`} className="relative flex h-full w-[min(19rem,88vw)] flex-col bg-library-navy px-4 py-5 shadow-2xl">
         <div className="flex items-center justify-between gap-3"><LibraryMark light /><button ref={closeButtonRef} type="button" aria-label={`Close ${roleLabel[role].toLowerCase()} navigation`} onClick={() => setDrawerOpen(false)} className="grid size-11 shrink-0 place-items-center rounded-xl text-2xl text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-gold">×</button></div>
-        <div className="mt-8"><WorkspaceNavigation role={role} activeSlug={activeSlug} onNavigate={() => setDrawerOpen(false)} /></div>
+        <div className="mt-8 min-h-0 overflow-y-auto overscroll-contain"><WorkspaceNavigation role={role} activeSlug={activeSlug} onNavigate={() => setDrawerOpen(false)} /></div>
       </aside>
     </div> : null}
     <div className="min-w-0 flex-1">
