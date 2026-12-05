@@ -636,6 +636,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Evaluation | Production-mode Chrome checks passed for all three synthetic roles at desktop/mobile widths, including menu alignment, viewport containment, long-name wrapping, Escape, outside-click dismissal, sign-out confirmation cancellation and no overflow/page errors/development indicator. Auth, accessibility, contrast, lint, TypeScript, build and diff checks passed. |
 | Security and Git | Logout remains the existing server action and confirmation flow; no credentials or records were touched. Work remains local and unpushed on `feature/account-settings-password-change`. |
 
+## Record 57 — Final Account Settings release and production deployment
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; release the approved Account Settings/profile dropdown scope through GitHub and Vercel and verify production behavior. |
+| Actual prompt excerpt | “Complete the final verification, GitHub integration, Vercel production deployment, and production smoke testing autonomously”; preserve project isolation, use disposable accounts for password mutations, and document actual evidence. |
+| Verification | Lint, TypeScript, build, Auth, interface accessibility, contrast and diff checks passed. The first Auth attempt hit the known transient DNS/IPv6 fetch issue; the bounded IPv4-first retry passed. Production smoke passed all three roles, anonymous denial, profile menus, responsive containment, password change/re-login, old/new credential behavior and temporary librarian replacement. |
+| GitHub/Vercel | PR #19 merged into `dev` as `c5d2cfb`; PR #20 merged into `main` as `df311a1`. GitHub’s Vercel status reported `success` for deployment `B8kUkM8UBWybrpyRB6c3GLWmh26U`. The browser dashboard was not accessed because its URL could not be safely determined by computer-use. |
+| Security and limits | Disposable `final-release-*` accounts were deleted and cleanup readback found zero remaining. No credentials, tokens, legitimate accounts, demonstration records or transaction history were exposed or modified. SMTP/recovery, formal accessibility, UAT, pilot and policy validation remain pending. |
+
 ## Record 50 — Final comprehensive QA and pre-deployment verification
 
 | Field | Record |
