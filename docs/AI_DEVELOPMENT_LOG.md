@@ -422,3 +422,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:public:contrast`, `npm run test:interface:accessibility`, and `npm run test:auth` passed. Screenshots are in Git-ignored `tmp/phase-2-1-2/`. |
 | Security and scope | No credentials were printed or stored in source. Authentication, authorization, Supabase/RLS, transactions, policies, Gemini integration and the LoginPage `connection()` fix were preserved. No deployment or external service operation was performed. |
 | Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge or teammate review is claimed. |
+
+## Record 32 — Single account-header sign-out action
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.1.3 Final account-header refinement. |
+| Actual prompt excerpt | “Remove the standalone Sign out button from the desktop header”; retain the avatar, full display name, role and dropdown; make the dropdown the single location for Sign out; verify all seven student routes; “Do not push, merge, deploy, or proceed to Phase 2.2.” |
+| Purpose | Remove duplicate desktop sign-out presentation without changing the approved student header, account behavior or authentication logic. |
+| Change | Updated only `src/app/ui/student-dashboard-shell.tsx` to remove the desktop-only standalone `LogoutButton`. The existing account dropdown remains the sole sign-out control on mobile, tablet and desktop. |
+| Evaluation | Playwright checked all seven student routes at 390px, 768px and 1440px. Every route had zero standalone visible Sign out buttons; the opened desktop dropdown had exactly one. Dropdown positioning, keyboard focus, sign-out, protected-route redirect, long-name wrapping and no-overflow behavior passed. No console/page errors occurred. |
+| Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:interface:accessibility` and `npm run test:auth` passed. Screenshots are in `tmp/phase-2-1-3/`. |
+| Security and scope | Authentication, authorization, Supabase/RLS, transactions, policies, Gemini integration and the LoginPage request-time rendering fix were preserved. No credentials or external services were accessed. |
+| Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge or teammate review is claimed. |
