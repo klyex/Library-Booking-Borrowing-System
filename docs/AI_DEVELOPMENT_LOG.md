@@ -499,4 +499,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | Focused synthetic checks proved Request copy dismissal/confirmation, cancellation dismissal/availability restoration, sign-out dismissal/confirmation, administrator caution dismissal, focus trap, Escape and focus restoration. Dialog sizing had no overflow at 320px. Regression browser suites for reservations, borrowings, catalog, administrator and assistant passed, as did accessibility, contrast, Auth, lint, TypeScript and production build checks. |
 | Screenshots | Git-ignored captures: `tmp/phase-2-3-1/confirmation-request-mobile-390.png`, `confirmation-cancel-mobile-390.png`, `confirmation-role-caution-desktop-1440.png`, and `confirmation-signout-desktop-1440.png`. |
 | Exclusions and limits | Navigation/search/filtering, draft save/edit, inventory create/update/status changes, staff account creation/invitation and unsaved-change prompts remain without confirmation because they are low-risk, have no reliable dirty-state signal, or already require an explicit workflow. No official policy or library rule was added. |
-| Git and review | Local changes remain on `feat/public-pages-redesign`; no push, merge, deployment or Phase 2.4 work was performed. Manual visual review is pending. |
+| Git and review | Local changes remain on `feat/public-pages-redesign`; no push, merge or deployment was performed. The user manually reviewed the primary, destructive and sign-out dialogs on desktop and iPhone SE (375×667) on 2026-12-05 and approved the implementation. |
+
+## Record 38 — Student borrowing views refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.4 Student borrowing views refinement. |
+| Actual prompt excerpt | “Proceed with Phase 2.4 according to the established development plan”; maintain the approved Catalog/Reservations design system, responsive behavior, accessibility and business logic; run regressions, capture screenshots and stop for manual review; “Do not push, merge, or deploy yet.” |
+| Assumption | The broad implementation plan does not name a UI Phase 2.4. Reservations is the next listed student module after Catalog, so this phase was scoped to the existing Active borrowings, Due dates and Borrowing history pages. This assumption is documented, not an expansion of proposal scope. |
+| Changes | Updated only the three student borrowing pages with compact headings/counts, responsive cards, wrapped titles/authors, status badges, UTC deadline panels, consistent empty/error states and existing Library Desk link styles. No data functions, dates, overdue logic, auth, RLS, transactions, policies or Gemini code changed. |
+| Verification | Existing synthetic end-to-end borrowing browser workflow passed reservation, approval, pickup, due-date/overdue, return, history and administrator report checks, with test rows removed. Student borrowing pages passed 390/1440px overflow checks, the full interface accessibility audit, Auth regression, public contrast, lint, TypeScript and production build. |
+| Screenshots and limits | Git-ignored captures are in `tmp/phase-2-4/` for all three pages at mobile 390px and desktop 1440px. The demonstration account currently shows no active/due records and one returned history record; no existing demonstration data was changed. Human visual review of Phase 2.4 remains pending. |
+| Git and scope | Local changes remain on `feat/public-pages-redesign`; no push, merge, deployment or Phase 2.5 work was performed. |
