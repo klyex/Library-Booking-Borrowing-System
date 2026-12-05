@@ -604,6 +604,20 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
 | Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
 
+## Record 50 — Final comprehensive QA and pre-deployment verification
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; frozen-scope repository, functional, security, responsive, accessibility and production-readiness verification before any deployment approval. |
+| Actual prompt excerpt | “Perform the final comprehensive QA and pre-deployment verification… do not push, merge, or deploy until explicitly approved.” |
+| Repository evidence | Working tree clean on `feat/public-pages-redesign`; `HEAD` is `1dd6358`; branch is 29 commits ahead of `origin/dev`. Tracked-file scans found no credential patterns, environment files, staging directories or temporary files. `git diff --check` passed. The only source `console.log` is an intentional test-summary line in `scripts/test-public-pages-contrast.mjs`. |
+| Automated and database verification | `npm run test:db` passed 15/15; catalog access, borrowing access and administrator access suites passed. RLS, role boundaries, transaction races, duplicate prevention, history protection and policy safeguards were exercised with synthetic data. |
+| Browser verification | Catalog browser passed 12 checks; reservation browser passed 5 workflow checks; administrator browser passed 9 checks; assistant browser passed when using the canonical `http://localhost:3000` base. Borrowing browser remained blocked by intermittent hosted Supabase `AuthRetryableFetchError: fetch failed` during synthetic sign-in. The assistant's earlier 403 at `127.0.0.1` was a correct same-origin rejection caused by the test host alias, not an application defect. |
+| AI/auth evidence | `npm run test:auth` passed on the final rerun; `npm run test:assistant:core` passed 12/12; `npm run test:assistant:live` passed one live Gemini request using synthetic system-use content. `test:auth-email-limits` was not run because its explicit opt-in guard was not enabled. |
+| UI and technical evidence | Interface accessibility passed (18 protected + 3 public pages), public contrast passed 24 checks, lint/TypeScript/build passed, and `git diff --check` passed. Production Chrome sweeps covered 320/375/390/768/1024/1440px public routes with no overflow, console errors or Next.js development indicator; protected role roots redirected to `/login` at all six widths. |
+| Data integrity | The three intentional `SYNTHETIC DEMO` books remain categorized as Computer Science, History and Fiction. IDs, copies and linked reservation/borrowing history were preserved; temporary QA records were cleaned by their suites. No credentials or personal student records were printed. |
+| Limitations and verdict | Browser borrowing/return evidence awaits stable hosted Auth connectivity. Formal screen-reader, physical-device, UAT, pilot and institutional-policy validation remain unperformed. `books.category` remains nullable for privileged direct writes; application Add/Edit validation is enforced. Overall verdict: **CONDITIONALLY READY** for deployment review. No push, merge or deployment occurred. |
+
 ## Record 49 — Consistent required book fields
 
 | Field | Record |
