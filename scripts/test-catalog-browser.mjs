@@ -40,10 +40,10 @@ function pass(text) { results.push(text); }
 async function confirmDialog(label) { await page.getByRole("dialog").getByRole("button", { name: label }).click(); }
 
 async function login(role) {
-  const studentAccountMenu = page.locator("details").filter({ hasText: "Student account" }).last();
-  if (await studentAccountMenu.count()) {
-    if (!(await studentAccountMenu.getAttribute("open"))) await studentAccountMenu.locator("summary").click();
-    await studentAccountMenu.getByRole("button", { name: "Sign out" }).click();
+  const accountMenu = page.locator("details").filter({ hasText: /account/ }).last();
+  if (await accountMenu.count()) {
+    if (!(await accountMenu.getAttribute("open"))) await accountMenu.locator("summary").click();
+    await accountMenu.getByRole("button", { name: "Sign out" }).click();
     await confirmDialog("Sign out");
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
