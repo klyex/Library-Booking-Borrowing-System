@@ -604,6 +604,17 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
 | Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
 
+## Record 49 — Consistent required book fields
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-06; align Title, Author and Category required indicators and validation in Add/Edit Book forms. |
+| Inspection | Category already had client/server validation. Title and Author had native required attributes but no visible required indicator or field-specific message; the catalog regression harness still expected the previous combined server message. |
+| Changes | Added consistent `Title *`, `Author *`, `Category *` labels with accessible required semantics. Added one shared trimmed client-validation helper for Title/Author and preserved the existing Category combobox validation. Server parsing now returns `Please enter a title.`, `Please enter an author.`, or `Please select or add a category.`. Updated the browser harness for native client validation. |
+| Verification | Focused browser checks confirmed client messages for empty/whitespace Title, Author and Category and server-side Category rejection for Add and Edit. Catalog browser passed 12/12; interface accessibility, public contrast, lint, TypeScript and production build passed. |
+| Limitation and scope | Existing data, schema, permissions, RLS, transactions, category options and custom-category behavior were preserved. No migration was added; direct privileged database/API writes are not fully covered by new database-level NOT NULL/trim constraints. |
+| Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
 ## Record 46 — Synthetic category investigation and cleanup
 
 | Field | Record |

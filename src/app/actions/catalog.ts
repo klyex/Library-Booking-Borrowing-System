@@ -17,7 +17,8 @@ function parseBook(formData: FormData): { book?: { title: string; author: string
   const title = field(formData, "title");
   const author = field(formData, "author");
   const category = field(formData, "category");
-  if (!title || !author) return { error: "Title and author are required." };
+  if (!title) return { error: "Please enter a title." };
+  if (!author) return { error: "Please enter an author." };
   if (!category) return { error: "Please select or add a category." };
   if (category.length > 100) return { error: "Category must be 100 characters or fewer." };
   return { book: { title, author, category } };

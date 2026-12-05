@@ -97,7 +97,7 @@ try {
   await bookForm.getByLabel("Author").fill("   ");
   await bookForm.getByLabel(/Category/).fill("Synthetic Testing");
   await bookForm.getByRole("button", { name: "Add book" }).click();
-  await page.getByRole("alert").filter({ hasText: "Title and author are required." }).waitFor({ timeout: 15_000 });
+  assert.equal(await bookForm.getByLabel("Title").evaluate((input) => input.validationMessage), "Please enter a title.");
   await bookForm.getByLabel("Title").fill(firstTitle);
   await bookForm.getByLabel("Author").fill(author);
   await bookForm.getByLabel(/Category/).fill("Synthetic Testing");

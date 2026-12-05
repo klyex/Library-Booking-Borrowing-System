@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type ChangeEvent, type InvalidEvent } from "react";
 import {
   archiveBookAction,
   createBookAction,
@@ -18,6 +18,18 @@ import { CategoryCombobox } from "@/app/ui/category-combobox";
 const initialState: CatalogActionState = {};
 const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
 const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-library-blue px-4 text-sm font-semibold text-white hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
+const titleRequiredMessage = "Please enter a title.";
+const authorRequiredMessage = "Please enter an author.";
+
+function requiredTextFieldProps(message: string) {
+  const validate = (input: HTMLInputElement) => input.setCustomValidity(input.value.trim() ? "" : message);
+  return {
+    required: true,
+    "aria-required": true,
+    onChange: (event: ChangeEvent<HTMLInputElement>) => validate(event.currentTarget),
+    onInvalid: (event: InvalidEvent<HTMLInputElement>) => validate(event.currentTarget),
+  };
+}
 
 function Feedback({ state }: { state: CatalogActionState }) {
   if (!state.error && !state.success) return null;
@@ -29,8 +41,8 @@ export function BookForm({ book, categories = [] }: { book?: { id: string; title
   const [state, formAction, pending] = useActionState(action, initialState);
   return <form action={formAction} className="grid gap-4 sm:grid-cols-2">
     {book ? <input type="hidden" name="id" value={book.id} /> : null}
-    <label className="text-sm font-semibold text-slate-700">Title<input className={inputClass} name="title" required maxLength={200} defaultValue={book?.title ?? ""} /></label>
-    <label className="text-sm font-semibold text-slate-700">Author<input className={inputClass} name="author" required maxLength={200} defaultValue={book?.author ?? ""} /></label>
+    <label className="text-sm font-semibold text-slate-700">Title <span aria-hidden="true" className="text-rose-700">*</span><input className={inputClass} name="title" maxLength={200} defaultValue={book?.title ?? ""} {...requiredTextFieldProps(titleRequiredMessage)} /></label>
+    <label className="text-sm font-semibold text-slate-700">Author <span aria-hidden="true" className="text-rose-700">*</span><input className={inputClass} name="author" maxLength={200} defaultValue={book?.author ?? ""} {...requiredTextFieldProps(authorRequiredMessage)} /></label>
     <label htmlFor={book ? `category-${book.id}` : "category-new"} className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span aria-hidden="true" className="text-rose-700">*</span><CategoryCombobox id={book ? `category-${book.id}` : "category-new"} name="category" value={book?.category} categories={categories} /></label>
     <div className="sm:col-span-2"><button type="submit" className={buttonClass} disabled={pending}>{pending ? "Saving…" : book ? "Save changes" : "Add book"}</button><Feedback state={state} /></div>
   </form>;
