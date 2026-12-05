@@ -603,3 +603,14 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run test:catalog:browser` passed all 12 catalog/inventory checks; `npm run test:catalog:access`, interface accessibility, public contrast, lint, TypeScript and production build passed. Existing synthetic test rows were cleaned up. |
 | Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
 | Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
+
+## Record 46 — Synthetic category investigation and cleanup
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-05; remove leftover disposable category test data before final deployment. |
+| Investigation | Hosted Supabase inspection traced `Demonstration - Synthetic` to three Phase 13 demonstration books with active copies and reservation/borrowing history. It traced `SYNTHETIC Custom Category fa8c9f41` to `SYNTHETIC Category UI fa8c9f41`, created by the focused category test, with no copies or history. A broader title/author/category search found no other temporary synthetic records. |
+| Cleanup | Deleted only the exact empty test book `SYNTHETIC Category UI fa8c9f41` through the authorized librarian session. Preserved all three intentional demonstration books and their historical records. No hardcoded UI exclusion was added. |
+| Verification | Production-browser inspection confirmed the staff combobox contains all 15 predefined categories plus `Demonstration - Synthetic` and `+ Add new category`; the student filter contains all 15 predefined categories plus the legitimate demonstration category. `SYNTHETIC Custom Category fa8c9f41` is absent. Catalog browser, catalog access, interface accessibility, contrast, lint, TypeScript and production build checks passed during this cleanup cycle. |
+| Test hygiene and scope | Existing catalog browser tests clean up their exact synthetic fixtures in `finally` blocks. No schema, permission, RLS, authentication, transaction, interface or external-service change was made. |
+| Git | Documentation evidence is local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |

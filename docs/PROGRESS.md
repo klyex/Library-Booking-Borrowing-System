@@ -420,3 +420,10 @@ The user reported personally testing the deployed application as an actual user.
 - Librarian Add/Edit category options and the student catalog filter now merge the starter list with database categories, deduplicate case-insensitively, and sort alphabetically. Existing database records and category assignments remain unchanged. Student filtering compares normalized category values so a starter label still matches an existing case variant.
 - Regression checks passed: `npm run test:catalog:browser` (12/12), `npm run test:catalog:access`, `npm run test:interface:accessibility`, `npm run test:public:contrast`, `npm run lint`, `npx tsc --noEmit`, and `npm run build`.
 - Confirmed behavior: custom categories are persisted only through the existing `books.category` values. If the last book using a custom category is deleted or reassigned, that custom category no longer appears in the options because there is no separate category registry table. This remains an explicit limitation; no schema change was introduced.
+
+## Synthetic category cleanup — 2026-12-05
+
+- Hosted inspection found three intentional Phase 13 demonstration books using `Demonstration - Synthetic`. They have active physical copies and reservation/borrowing history, so they were preserved.
+- The category `SYNTHETIC Custom Category fa8c9f41` belonged to `SYNTHETIC Category UI fa8c9f41`, a focused category-combobox test fixture created on 2026-12-05. It had no physical copies, reservations or borrowings. Only that disposable book record was deleted; no related history existed.
+- A follow-up hosted search found no other synthetic temporary records beyond the three preserved demonstration books. The Category combobox and student filter now show all 15 predefined categories plus the legitimate `Demonstration - Synthetic` category; the deleted test category is absent. Options remain alphabetized and case-insensitively deduplicated.
+- The existing catalog browser suite uses a `finally` cleanup for its synthetic books/copies, and the focused category verification also removed its exact test record. No schema, interface, permission, RLS or business-logic change was made.
