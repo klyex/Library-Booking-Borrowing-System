@@ -82,6 +82,14 @@ Protected pages check the authenticated user, active account status and `public.
 
 Run database, authentication, catalog, reservation, borrowing and administrator checks with the commands above. Browser walkthroughs require the local development server and existing synthetic accounts in `.env.local`. If port 3000 is busy, use another port and set the matching `PHASE7_TEST_BASE_URL`, `PHASE8_TEST_BASE_URL`, `PHASE9_TEST_BASE_URL`, or `PHASE10_TEST_BASE_URL` before running its browser command. Test scripts use only synthetic records; administrator policy fixtures are retained retired. Never print or commit environment credentials.
 
+If the Node test runner intermittently reports `AuthRetryableFetchError: fetch failed` while running the Phase 9 browser workflow, repeat it with the canonical localhost origin and IPv4-first DNS order (a test-environment workaround, not an application setting):
+
+```powershell
+$env:PHASE9_TEST_BASE_URL = "http://localhost:3000"
+$env:NODE_OPTIONS = "--dns-result-order=ipv4first"
+node scripts/test-borrowing-browser.mjs
+```
+
 ## Team Git workflow
 
 The local repository has `main` for stable work and `dev` for integration, both connected to the confirmed private GitHub repository. Use `feature/<short-task>` branches for individual tasks. Open a pull request from each feature branch to `dev`, request a teammate review, and merge tested changes. Promote reviewed, integrated work from `dev` to `main` when it is ready. Keep commits small and describe their actual changes.

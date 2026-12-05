@@ -320,3 +320,13 @@ The development-server browser attempt did not complete its sign-in flow; the sa
 | Live Gemini: due date | Passed — `system_usage_ai` | Response named `Due dates` and passed the same safety check. |
 | Production fallback and guards | Passed | `npm run test:assistant:browser` passed against the stable production URL: anonymous/staff denial, origin/body-size checks, official-policy fallback, unrelated/injection/private-data refusals, student UI and mobile/desktop layout. The browser suite did not call Gemini. Core tests separately simulated provider failure and unsafe output and verified `system_usage_faq`. |
 | Scope and privacy | Passed | Only the existing synthetic Student account was used. No answer text, credentials or student records were logged or sent in the system-use request. No official policy, database setting, RLS rule, credential, Vercel environment, billing, SMTP or unrelated service changed. |
+
+### Final QA blocker resolution (2026-12-06)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Supabase Auth connectivity | Passed after bounded diagnostics | The configured Auth health endpoint returned HTTP 200 on three consecutive checks; five direct synthetic student sign-ins also succeeded. |
+| Borrowing browser regression | Passed | `PHASE9_TEST_BASE_URL=http://localhost:3000 NODE_OPTIONS=--dns-result-order=ipv4first node scripts/test-borrowing-browser.mjs` completed reservation, approval, pickup, due-date, overdue, return, availability-restoration, history and administrator-report checks. Test-owned rows were removed. |
+| Root cause | Environment/test-runner limitation | The earlier `AuthRetryableFetchError` was isolated to intermittent Node DNS/IPv6 resolution while multiple Supabase Auth clients were active. No application, Supabase, RLS or credential configuration was changed. |
+| Production smoke check | Passed | `https://library-booking-borrowing-system.vercel.app/`, `/login` and `/register` returned HTTP 200 with no Next.js development indicators in the HTML. |
+| Release readiness | Conditionally ready | Prototype deployment evidence is complete. Formal screen-reader, physical-device, UAT, pilot and institutional-policy validation remain pending; actual institutional adoption is not approved. |
