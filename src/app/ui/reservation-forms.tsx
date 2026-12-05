@@ -5,17 +5,18 @@ import { cancelReservationAction, requestReservationAction, reviewReservationAct
 
 const initialState: ReservationActionState = {};
 const buttonClass = "inline-flex min-h-10 items-center justify-center rounded-lg bg-teal-800 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:opacity-60";
+const requestButtonClass = "inline-flex min-h-10 items-center justify-center rounded-xl bg-library-blue px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue disabled:opacity-60";
 
 function Feedback({ state }: { state: ReservationActionState }) {
   if (!state.error && !state.success) return null;
   return <p role={state.error ? "alert" : "status"} className={`mt-2 rounded-lg px-3 py-2 text-sm ${state.error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{state.error ?? state.success}</p>;
 }
 
-export function RequestReservationForm({ bookId }: { bookId: string }) {
+export function RequestReservationForm({ bookId, className = "" }: { bookId: string; className?: string }) {
   const [state, action, pending] = useActionState(requestReservationAction, initialState);
   return <form action={action} className="min-w-0">
     <input type="hidden" name="bookId" value={bookId} />
-    <button className={buttonClass} disabled={pending}>{pending ? "Requesting…" : "Request an available copy"}</button>
+    <button className={`${requestButtonClass} ${className}`} disabled={pending}>{pending ? "Requesting…" : "Request an available copy"}</button>
     <p className="mt-2 text-xs leading-5 text-slate-500">Prototype workflow: one available physical copy is assigned to this request. Staff review it before pickup.</p>
     <Feedback state={state} />
   </form>;

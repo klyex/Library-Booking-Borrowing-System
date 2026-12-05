@@ -39,9 +39,13 @@ const results = [];
 function pass(text) { results.push(text); }
 
 async function login(role) {
-  const signOut = page.getByRole("button", { name: "Sign out" }).first();
-  if (await signOut.count()) {
-    await signOut.click();
+  const studentAccountMenu = page.locator("details").filter({ hasText: "Student account" }).last();
+  if (await studentAccountMenu.count()) {
+    if (!(await studentAccountMenu.getAttribute("open"))) await studentAccountMenu.locator("summary").click();
+    await studentAccountMenu.getByRole("button", { name: "Sign out" }).click();
+    await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
+  } else if (await page.getByRole("button", { name: "Sign out" }).count()) {
+    await page.getByRole("button", { name: "Sign out" }).first().click();
     await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
   }
   const [email, password] = accounts[role];
@@ -155,8 +159,8 @@ try {
   await page.getByRole("heading", { name: "Book catalog" }).waitFor();
   const mobileSize = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, inner: window.innerWidth }));
   assert.ok(mobileSize.width <= mobileSize.inner, "The mobile catalog has horizontal overflow.");
-  await page.locator("summary").filter({ hasText: "Menu" }).click();
-  await page.getByRole("navigation", { name: "Student navigation" }).waitFor();
+  await page.getByRole("button", { name: "Open student navigation" }).click();
+  await page.getByTestId("student-mobile-drawer").getByRole("navigation", { name: "Student navigation" }).waitFor();
   await page.setViewportSize({ width: 1365, height: 900 });
   const desktopSize = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, inner: window.innerWidth }));
   assert.ok(desktopSize.width <= desktopSize.inner, "The desktop catalog has horizontal overflow.");

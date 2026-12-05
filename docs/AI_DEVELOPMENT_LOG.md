@@ -435,3 +435,16 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Verification | `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run test:interface:accessibility` and `npm run test:auth` passed. Screenshots are in `tmp/phase-2-1-3/`. |
 | Security and scope | Authentication, authorization, Supabase/RLS, transactions, policies, Gemini integration and the LoginPage request-time rendering fix were preserved. No credentials or external services were accessed. |
 | Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge or teammate review is claimed. |
+
+## Record 33 — Student Catalog and Search refinement
+
+| Field | Record |
+|---|---|
+| Date and phase | 2026-12-05; Phase 2.2 Student Catalog and Search. |
+| Actual prompt excerpt | “Refine the catalog for desktop, tablet, and mobile screens”; improve search/filter layout, compact book cards, long-content wrapping, availability states and reservation interactions; test 320–1920px with populated, empty, available, unavailable and long-content scenarios; “Do not push, merge, deploy, or proceed to Phase 2.3.” |
+| Purpose | Improve student catalog readability and responsive behavior while preserving the existing catalog queries, availability counts, reservation action, authentication and database security. |
+| Changes | Updated `src/app/student/catalog/page.tsx`, `src/app/student/catalog/[bookId]/page.tsx`, and the request-reservation presentation hook in `src/app/ui/reservation-forms.tsx`. Updated `scripts/test-catalog-browser.mjs` only to account for the approved student dropdown/drawer controls introduced in Phase 2.1.3. No schema, RLS, auth, Gemini or transaction code changed. |
+| Evaluation | Synthetic available/unavailable books with long titles, authors and categories were rendered. The available workflow accepted a real reservation request and displayed the existing success status; unavailable content displayed the unavailable badge and no request action; a no-results query displayed its empty state. All synthetic rows were removed. Width checks passed at 320/375/390/440/768/1024/1280/1440/1920px after fixing an initial 1024px filter-panel overflow. |
+| Verification | `npm run test:catalog:access`, `npm run test:catalog:browser`, `npm run test:public:contrast`, `npm run test:interface:accessibility`, `npm run test:auth`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. No browser console/page errors were observed. Screenshots are in `tmp/phase-2-2/`. |
+| Security and scope | Existing server-side reservation validation, Supabase RLS, availability calculation, role protection and synthetic-data safeguards were preserved. No credentials were printed or stored. |
+| Human review and Git | Human visual review and approval remain pending. Work is unpushed on `feat/public-pages-redesign`; no merge, teammate review or deployment is claimed. |
