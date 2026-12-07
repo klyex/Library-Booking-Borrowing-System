@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, type ChangeEvent, type InvalidEvent } from "react";
+import Image from "next/image";
+import { useActionState, useEffect, useState, type ChangeEvent, type InvalidEvent } from "react";
 import {
   archiveBookAction,
   createBookAction,
@@ -36,7 +37,56 @@ function Feedback({ state }: { state: CatalogActionState }) {
   return <p role={state.error ? "alert" : "status"} className={`mt-3 rounded-lg px-3 py-2 text-sm ${state.error ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800"}`}>{state.error ?? state.success}</p>;
 }
 
-export function BookForm({ book, categories = [] }: { book?: { id: string; title: string; author: string; category: string | null }; categories?: string[] }) {
+function CoverPicker({ bookTitle, coverUrl, existingCoverPath }: { bookTitle: string; coverUrl?: string | null; existingCoverPath?: string | null }) {
+  const [previewUrl, setPreviewUrl] = useState<string | null>(coverUrl ?? null);
+  const [coverAction, setCoverAction] = useState<"keep" | "replace" | "remove">("keep");
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl?.startsWith("blob:")) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0] ?? null;
+    if (file) {
+      setPreviewUrl(URL.createObjectURL(file));
+      setCoverAction("replace");
+    }
+    else if (existingCoverPath) {
+      setCoverAction("keep");
+      setPreviewUrl(coverUrl ?? null);
+    }
+  }
+
+  function removeCurrentCover() {
+    setPreviewUrl(null);
+    setCoverAction("remove");
+  }
+
+  function clearSelectedCover() {
+    setPreviewUrl(coverUrl ?? null);
+    setCoverAction("keep");
+  }
+
+  return <div className="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
+    <input type="hidden" name="coverAction" value={coverAction} />
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+      <div className="relative grid h-32 w-24 shrink-0 place-items-center overflow-hidden rounded-lg border border-slate-200 bg-white text-center text-xs text-slate-500">
+        {previewUrl && coverAction !== "remove" ? <Image src={previewUrl} alt={`Cover preview for ${bookTitle}`} fill unoptimized sizes="96px" className="object-cover" /> : <span className="px-2">No cover image</span>}
+      </div>
+      <div className="min-w-0 flex-1">
+        <label className="text-sm font-semibold text-slate-700">Cover image <span className="font-normal text-slate-500">(optional)</span><input className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-library-blue`} type="file" name="cover" accept="image/jpeg,image/png,image/webp" onChange={handleFileChange} /></label>
+        <p className="mt-2 text-xs leading-5 text-slate-500">JPG, PNG, or WebP up to 2 MB. Images are validated and normalized before private storage.</p>
+        {coverAction === "replace" ? <button type="button" onClick={clearSelectedCover} className="mt-2 min-h-10 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue">Clear selected cover</button> : null}
+        {existingCoverPath && coverAction === "keep" ? <button type="button" onClick={removeCurrentCover} className="mt-2 min-h-10 rounded-lg border border-rose-200 px-3 text-xs font-semibold text-rose-800 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700">Remove current cover</button> : null}
+        {coverAction === "remove" ? <p className="mt-2 text-xs font-semibold text-rose-800">The current cover will be removed when you save.</p> : null}
+      </div>
+    </div>
+  </div>;
+}
+
+export function BookForm({ book, categories = [] }: { book?: { id: string; title: string; author: string; category: string | null; description?: string | null; cover_image_path?: string | null; cover_url?: string | null }; categories?: string[] }) {
   const action = book ? updateBookAction : createBookAction;
   const [state, formAction, pending] = useActionState(action, initialState);
   return <form action={formAction} className="grid gap-4 sm:grid-cols-2">
@@ -44,6 +94,8 @@ export function BookForm({ book, categories = [] }: { book?: { id: string; title
     <label className="text-sm font-semibold text-slate-700">Title <span aria-hidden="true" className="text-rose-700">*</span><input className={inputClass} name="title" maxLength={200} defaultValue={book?.title ?? ""} {...requiredTextFieldProps(titleRequiredMessage)} /></label>
     <label className="text-sm font-semibold text-slate-700">Author <span aria-hidden="true" className="text-rose-700">*</span><input className={inputClass} name="author" maxLength={200} defaultValue={book?.author ?? ""} {...requiredTextFieldProps(authorRequiredMessage)} /></label>
     <label htmlFor={book ? `category-${book.id}` : "category-new"} className="text-sm font-semibold text-slate-700 sm:col-span-2">Category <span aria-hidden="true" className="text-rose-700">*</span><CategoryCombobox id={book ? `category-${book.id}` : "category-new"} name="category" value={book?.category} categories={categories} /></label>
+    <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Description <span className="font-normal text-slate-500">(optional)</span><textarea className={`${inputClass} min-h-28 resize-y py-3`} name="description" maxLength={4000} defaultValue={book?.description ?? ""} placeholder="Add a concise description for readers." /></label>
+    <CoverPicker bookTitle={book?.title ?? "new book"} coverUrl={book?.cover_url} existingCoverPath={book?.cover_image_path} />
     <div className="sm:col-span-2"><button type="submit" className={buttonClass} disabled={pending}>{pending ? "Saving…" : book ? "Save changes" : "Add book"}</button><Feedback state={state} /></div>
   </form>;
 }

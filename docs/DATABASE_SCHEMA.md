@@ -1,6 +1,6 @@
 # Database schema and security
 
-Phase 4 implementation is recorded in `supabase/migrations/20261128233000_initial_library_schema.sql`. Later changes are versioned in `supabase/migrations/`. All listed migrations were applied to the verified `library-booking-development` project and recorded in `supabase_migrations.schema_migrations`. Supabase Auth identities remain in `auth.users`; the application profile table is `public.users`.
+Phase 4 implementation is recorded in `supabase/migrations/20261128233000_initial_library_schema.sql`. Later changes are versioned in `supabase/migrations/`; migrations through `20261129000300_administrator_module_security` were applied to the verified `library-booking-development` project and recorded in `supabase_migrations.schema_migrations`. The new book-description/cover migration is prepared locally but intentionally pending approval. Supabase Auth identities remain in `auth.users`; the application profile table is `public.users`.
 
 ## Tables and relationships
 
@@ -43,6 +43,12 @@ Phase 4 hosted verification confirmed all six application tables had RLS enabled
 Phase 9 reuses `create_book_loan` and `return_book_loan`. Hosted checks used separate authenticated clients to race for one approved pickup; exactly one loan succeeded. Duplicate loan and return attempts were rejected, students could read only their own loan rows, and returned loans remained in history. Reservation expiry is not automatic: an approved reservation remains pickup-ready until a later staff action. This limitation and the need to approve official loan rules are documented in the decision log.
 
 Phase 10 dashboard/report totals are database counts. Borrowing reports return copy/title information, timestamps and status without student IDs. Administrator user search joins profiles to Auth email addresses only in server code using the server-only Secret key. No privileged key is used for database table access.
+
+## Optional descriptions and private covers
+
+Migration `20261207000100_book_description_cover_storage.sql` is additive and prepared locally on `feature/book-description-cover-image`; it has not been applied to the hosted project. It adds nullable `books.description` (maximum 4000 trimmed characters) and nullable `books.cover_image_path` (server-generated UUID/WebP path). Existing records and transaction relationships remain unchanged.
+
+The migration prepares a private `book-covers` Storage bucket with a 2 MB JPEG/PNG/WebP limit. Browser clients receive no Storage mutation policies. Server actions authenticate and authorize staff, validate decoded image content with Sharp, normalize to WebP, and use the server-only Secret key for upload/removal. Catalog reads request five-minute signed URLs through the user's session; students can sign only active-book paths, while staff can read staff-visible records. Signed URLs are never stored in the database. Hosted bucket/policy verification and upload tests remain pending approval for the next checkpoint.
 
 ## Provisional choices and pending rules
 

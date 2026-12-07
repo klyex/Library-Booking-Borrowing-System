@@ -604,6 +604,19 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
 | Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
 
+## Record 54 — Book description and private cover implementation
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-07; implement the approved Phase 2 database/Storage plan and Phase 3 application/UI work for optional book descriptions and cover images. |
+| Actual prompt excerpt | “Proceed autonomously with Phase 2 — Database and Storage Implementation, followed by Phase 3 — Application Implementation and UI Design… Do not push, merge, deploy, apply hosted database migrations, or create hosted Storage buckets or policies during these phases.” |
+| Inspection and plan | Read `AGENTS.md`, system requirements, decision log, implementation plan and the Supabase, security, Next.js, UI/accessibility and testing skills. Confirmed `books` had only title/author/category/is_active, no Storage bucket or policies existed in the repository, the active Supabase host was `jhhgblywexojfjbnhjcu.supabase.co`, and Docker/system Supabase CLI were unavailable. Read the installed Next.js Image and Server Actions guides before editing. |
+| Changes | Created `feature/book-description-cover-image`; added migration `20261207000100_book_description_cover_storage.sql`; added server-only `src/lib/catalog/covers.ts` with Sharp decoding, type/magic-content validation, 2 MB input/pixel/dimension limits, metadata removal and WebP normalization; added server-only Storage mutations using `SUPABASE_SECRET_KEY`; added five-minute signed URL reads; added schema fallback for pre-migration development; added optional description/cover fields, preview/clear controls, inventory/catalog/details rendering and Next.js image/server-action configuration; installed direct `sharp@0.35.5`. |
+| Security evaluation | No authenticated Storage INSERT/UPDATE/DELETE policies are created, so browser clients cannot bypass server validation. Student signed reads are limited to active books whose stored path matches the book; staff reads include staff-visible records. Signed URLs are not stored in the database. Existing database RLS, role checks, transaction logic and secrets remain server-side. |
+| Verification | `npm run test:db` passed 15 isolated checks; catalog access, interface accessibility, public contrast, lint, TypeScript, production build and diff checks passed. Production-mode `/`, `/login`, `/register` checks returned HTTP 200 with no development indicators. Focused Chrome walkthrough produced the Add Book, cover preview/clear, Edit Book, Student Catalog and Book Details screenshots in ignored `tmp/book-description-cover-enhancement/`. |
+| Limitations | Hosted migration/Storage setup, live upload/replacement/removal, signed URL expiry and Vercel delivery were not run because the user explicitly deferred hosted changes until Checkpoint 3. `npx supabase db lint --local` was blocked by the unavailable local Postgres/Docker stack. The existing catalog browser harness remains flaky during role switching; a focused walkthrough passed. No official library data or new permanent records were created. |
+| Git/evaluation | Work is local only on `feature/book-description-cover-image`; no push, merge or deployment. Human review and the next approval checkpoint remain pending. |
+
 ## Record 58 — Production logout hotfix
 
 | Field | Record |

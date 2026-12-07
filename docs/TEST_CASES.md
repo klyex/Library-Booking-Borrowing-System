@@ -398,3 +398,18 @@ Owner-reported registration confirmation on 2026-11-29 remains distinct from the
 Evidence screenshots are in ignored `tmp/logout-hotfix-production-2026-12-06/`. This is targeted regression evidence, not a formal screen-reader, physical-device, UAT or pilot evaluation.
 
 An additional production browser check switched Student → Librarian → Administrator in one context. Each sign-in showed the expected role identity after the prior confirmed logout; no previous role or account remained active.
+
+### Book descriptions and private covers — Phase 2/3 — 2026-12-07
+
+| Check | Result | Evidence / limitation |
+|---|---|---|
+| Add Book form | Passed | Desktop Chrome screenshot shows optional Description and Cover image controls while required Title, Author and Category remain unchanged. |
+| Local cover preview and clear state | Passed | A licensed existing local library image was selected only as a temporary preview fixture. Preview and clear-cover states were captured in ignored `tmp/book-description-cover-enhancement/`; no cover was submitted to Storage. |
+| Edit Book cover replacement UI | Passed | Focused Chrome walkthrough opened an existing inventory edit form and rendered the replacement preview state. |
+| Student catalog and Book Details rendering | Passed | Mobile screenshots show no-cover placeholders, copy availability and the unchanged reservation notice. |
+| Decoded image validation | Implemented, hosted execution pending | Server-only Sharp validation checks input size, MIME and decoded format, dimensions, pixel count, metadata removal and WebP normalization. Live upload validation requires the deferred migration and private bucket. |
+| Storage authorization | Implemented in migration, hosted execution pending | No authenticated Storage mutation policies are defined; uploads/removals require the server-only Secret key after staff authorization. Student signed reads are scoped to active book paths. |
+| Schema compatibility | Passed locally | `npm run test:db` passed 15 isolated checks. Catalog data/actions fall back to the existing schema while the additive migration is not applied. |
+| Hosted migration, Storage upload, signed URL expiry and Vercel delivery | Not run | Explicitly deferred until the next approval checkpoint; no hosted database, bucket, policy or deployment was changed. |
+
+The focused browser walkthrough used only existing synthetic accounts and removed two confirmed empty temporary books created by local probes after verifying no copies, reservations or borrowings. The three intentional `SYNTHETIC DEMO` books and their history remain unchanged.
