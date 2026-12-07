@@ -26,8 +26,10 @@ export function ActionFeedback({ state, pending = false, className = "" }: Actio
 
   useEffect(() => {
     if (!pending) return;
-    const resetTimer = window.setTimeout(() => setDismissedKey(null), 0);
-    return () => window.clearTimeout(resetTimer);
+    window.setTimeout(() => {
+      setDismissedKey(null);
+      setPaused(false);
+    }, 0);
   }, [pending]);
 
   useEffect(() => {

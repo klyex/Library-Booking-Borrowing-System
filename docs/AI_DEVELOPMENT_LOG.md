@@ -800,3 +800,13 @@ Follow-up evidence: a separate production Playwright check switched Student → 
 | Implementation | Added shared `src/app/ui/action-feedback.tsx`; refined `src/app/ui/catalog-forms.tsx` and `category-combobox.tsx`; aligned catalog, reservation, borrowing, administrator, authentication, staff and password forms; added `scripts/test-cover-notification-browser.mjs`; corrected catalog browser form scoping/role cleanup and interface test navigation waits. |
 | Verification | Focused cover browser checks passed (desktop preview/clear/counter, Add reset, five-second auto-dismiss, 375px mobile preview/overflow). Catalog browser passed all 12 final checks. Database/Auth/transaction/accessibility/contrast/cover-validation regressions, ESLint, TypeScript, production build, `git diff --check`, and `npm audit --omit=dev --audit-level=high` passed. |
 | Security and limits | No credentials were logged, no external service or hosted data was changed, and synthetic cleanup preserved intentional demonstration history. No production deployment, screen-reader certification, physical-device test, UAT or pilot result is claimed. |
+
+## Record 62 — Release-gate repeated-success notification correction
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-08; complete the user-authorized final local gate before release. |
+| Actual prompt excerpt | “Verify automatic, manual, hover and keyboard notification behavior, repeated successful operations, complete Add Book reset, cover preview workflows, logout, responsive behavior, then release only after the gates pass.” |
+| Root cause and fix | Browser evidence found that dismissing a success left the component paused, so a repeated identical success did not start its timer. The shared component now resets its pause and dismissal state at the start of the next pending operation. |
+| Actual evidence | Focused browser run passed desktop/mobile preview, Add Book reset, hover pause, keyboard-focus pause, manual dismissal, repeated identical success and no stale success reappearance; measured auto-dismiss was 5,390ms. Catalog 12/12, interface accessibility, logout browser for all roles, lint, TypeScript, build and diff checks also passed. |
+| Scope | The correction is local and additive. No database, Storage, authentication, RLS, credential, production or unrelated-project change was made. |

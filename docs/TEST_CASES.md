@@ -461,7 +461,7 @@ The following are software/hosted checks, not human UAT or pilot evidence. They 
 | Clear selected cover | Passed | Local blob preview and file input state cleared without saving a record. |
 | Description counter and limit | Passed | Counter updated from `0 / 2,000` and server/client limit matched at 2,000. |
 | Successful Add Book reset | Passed | Title, author, category, description counter, file selection and preview state reset after the synthetic save. |
-| Success notification lifecycle | Passed | Success feedback disappeared after approximately five seconds; hover/focus pauses and manual dismissal are implemented. |
+| Success notification lifecycle | Passed | Focused production-mode browser run measured auto-dismiss at 5,390ms; hover pause, keyboard-focus pause, manual dismissal, repeated identical success and prior-success non-reappearance were verified. |
 | Mobile preview and overflow | Passed | 375px browser check passed with no horizontal overflow. |
 | Existing catalog regression | Passed | `npm run test:catalog:browser` passed all 12 final walkthrough checks; exact synthetic rows were cleaned up. |
 | Broader regression | Passed | Database/RLS, Auth, reservation, borrowing/return, administrator, assistant-core, interface accessibility, public contrast, cover validation, lint, TypeScript and production build checks passed. |

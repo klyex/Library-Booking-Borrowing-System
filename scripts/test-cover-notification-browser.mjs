@@ -13,7 +13,9 @@ assert.ok(account.email && account.password && account.email.endsWith("@example.
 mkdirSync("tmp/book-cover-notification-refinement", { recursive: true });
 const browser = await chromium.launch({ headless: true, channel: "chrome" });
 const title = `SYNTHETIC Cover notification ${Date.now()}`;
+const secondTitle = `${title} second`;
 let created = false;
+let secondCreated = false;
 
 async function signIn(page) {
   await page.goto(`${base}/login`, { waitUntil: "networkidle" });
@@ -23,11 +25,29 @@ async function signIn(page) {
   await page.waitForURL(/\/librarian(?:\/|$)/, { timeout: 20_000 });
 }
 
+function bookCard(page, bookTitle) {
+  return page.locator("article").filter({ has: page.getByRole("heading", { name: bookTitle, exact: true }) }).first();
+}
+
+async function removePreviousSyntheticBooks(page) {
+  const staleCards = page.locator("article").filter({ has: page.getByRole("heading", { name: /^SYNTHETIC Cover notification/ }) });
+  while (await staleCards.count()) {
+    const card = staleCards.first();
+    const deleteButton = card.getByRole("button", { name: "Delete empty book" });
+    if (!(await deleteButton.count())) break;
+    await deleteButton.click();
+    await page.getByRole("dialog").getByRole("button", { name: "Delete book" }).click();
+    await page.waitForTimeout(750);
+    await page.reload({ waitUntil: "networkidle" });
+  }
+}
+
 try {
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await desktop.newPage();
   await signIn(page);
   await page.goto(`${base}/librarian/inventory`, { waitUntil: "networkidle" });
+  await removePreviousSyntheticBooks(page);
   let form = page.locator('form:has(input[name="title"])').first();
   assert.equal(await form.getByText("JPG, PNG, or WebP. Maximum 2 MB.").count(), 1);
   assert.equal(await form.getByText("0 / 2,000 characters").count(), 1);
@@ -61,14 +81,54 @@ try {
   assert.equal(await form.locator('input[type="file"]').inputValue(), "");
   assert.equal(await form.getByText("0 / 2,000 characters").count(), 1);
   process.stdout.write("PASS successful Add Book resets entered fields, category, cover state, and character counter\n");
-  await new Promise((resolve) => setTimeout(resolve, 5500));
-  assert.equal(await page.getByRole("status").filter({ hasText: "Book added to the inventory." }).count(), 0);
-  process.stdout.write("PASS success notification auto-dismisses after approximately five seconds\n");
-  const card = page.locator("article").filter({ hasText: title }).first();
+  const firstSuccess = page.getByRole("status").filter({ hasText: "Book added to the inventory." });
+  const feedbackBox = await firstSuccess.boundingBox();
+  assert.ok(feedbackBox, "Success feedback did not expose a visible box for pause testing.");
+  await firstSuccess.hover();
+  await page.waitForTimeout(5_500);
+  assert.equal(await firstSuccess.count(), 1);
+  await page.mouse.move(5, 5);
+  await firstSuccess.getByRole("button", { name: "Dismiss message" }).focus();
+  await page.waitForTimeout(5_500);
+  assert.equal(await firstSuccess.count(), 1);
+  process.stdout.write("PASS hover and keyboard focus pause automatic success dismissal\n");
+  await firstSuccess.getByRole("button", { name: "Dismiss message" }).click();
+  await firstSuccess.waitFor({ state: "hidden", timeout: 2_000 });
+  process.stdout.write("PASS success notification can be dismissed without restoring submitted form data\n");
+  await form.locator('input[name="title"]').fill(secondTitle);
+  await form.locator('input[name="author"]').fill("SYNTHETIC Notification Tester");
+  await form.locator('input[name="category"]').fill("Fiction");
+  await form.getByRole("option", { name: "Fiction", exact: true }).click();
+  assert.equal(await form.evaluate((node) => (node instanceof HTMLFormElement ? node.checkValidity() : false)), true);
+  await form.getByRole("button", { name: "Add book" }).click();
+  const secondSuccess = page.getByRole("status").filter({ hasText: "Book added to the inventory." });
+  try {
+    await secondSuccess.waitFor({ timeout: 20_000 });
+  } catch (error) {
+    process.stdout.write(`SECOND_ADD_DIAGNOSTIC ${await page.locator("[role=alert], [role=status]").allTextContents()}\n`);
+    throw error;
+  }
+  secondCreated = true;
+  await page.mouse.move(5, 5);
+  const successShownAt = Date.now();
+  await secondSuccess.waitFor({ state: "hidden", timeout: 7_000 });
+  const elapsed = Date.now() - successShownAt;
+  assert.ok(elapsed >= 4_500 && elapsed <= 7_000, `Expected success feedback to dismiss near five seconds; observed ${elapsed}ms.`);
+  process.stdout.write(`PASS success notification auto-dismisses after approximately five seconds (${elapsed}ms)\n`);
+  const card = bookCard(page, title);
   await card.getByRole("button", { name: "Delete empty book" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Delete book" }).click();
-  await card.waitFor({ state: "detached", timeout: 20_000 });
+  await page.waitForTimeout(750);
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await bookCard(page, title).count(), 0);
   created = false;
+  const secondCard = bookCard(page, secondTitle);
+  await secondCard.getByRole("button", { name: "Delete empty book" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete book" }).click();
+  await page.waitForTimeout(750);
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await bookCard(page, secondTitle).count(), 0);
+  secondCreated = false;
   await desktop.close();
 
   const mobile = await browser.newContext({ viewport: { width: 375, height: 667 } });
@@ -87,6 +147,6 @@ try {
   await mobile.close();
   process.stdout.write("PASS mobile 375px preview, close action, and overflow check\n");
 } finally {
-  if (created) process.stdout.write(`CLEANUP_REQUIRED ${title}\n`);
+  if (created || secondCreated) process.stdout.write(`CLEANUP_REQUIRED ${title}\n`);
   await browser.close();
 }

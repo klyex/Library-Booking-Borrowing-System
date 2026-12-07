@@ -260,3 +260,10 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Cover behavior:** Keep previews local to the form, use `object-contain`, provide an accessible full-preview dialog, revoke temporary blob URLs, and reset Add Book state only after a successful action. Edit Book retains existing cover persistence and exposes a non-destructive removal state until save.
 - **Constraint:** Limit browser Add/Edit descriptions to 2,000 characters with server validation. The existing database limit remains 4,000 because a schema migration was not authorized; this is documented as a direct-client limitation rather than hidden.
 - **Evidence:** Focused cover browser checks, catalog walkthrough, regression suites, lint, TypeScript, build, diff check and `npm audit --omit=dev --audit-level=high` passed. No credentials, external services, hosted data or unrelated projects were touched.
+
+# Decision 36 — Repeated-success notification lifecycle correction
+
+- **Date/status:** 2026-12-08; release-gate correction verified locally before push.
+- **Root cause:** Dismissing a success message focused its dismiss button and left the shared feedback component's pause state set. A subsequent identical success was visible but never started its five-second timer.
+- **Fix:** When a new pending operation begins, asynchronously reset both the dismissed message key and pause flag. This preserves hover/focus pausing, allows repeated identical successes to display and expire, and leaves errors/warnings persistent.
+- **Evidence:** Focused browser evidence measured automatic dismissal at 5,390ms and passed hover pause, keyboard-focus pause, manual dismissal, repeated-success reset, Add Book reset and mobile preview checks. No schema, auth, RLS, Storage, credential or external-service change occurred.
