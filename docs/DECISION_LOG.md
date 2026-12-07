@@ -267,3 +267,11 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Root cause:** Dismissing a success message focused its dismiss button and left the shared feedback component's pause state set. A subsequent identical success was visible but never started its five-second timer.
 - **Fix:** When a new pending operation begins, asynchronously reset both the dismissed message key and pause flag. This preserves hover/focus pausing, allows repeated identical successes to display and expire, and leaves errors/warnings persistent.
 - **Evidence:** Focused browser evidence measured automatic dismissal at 5,390ms and passed hover pause, keyboard-focus pause, manual dismissal, repeated-success reset, Add Book reset and mobile preview checks. No schema, auth, RLS, Storage, credential or external-service change occurred.
+
+# Decision 37 — Controlled production release of cover/notification refinement
+
+- **Date/status:** 2026-12-08; released through the established GitHub/Vercel workflow after the final gate passed.
+- **Integration:** PR #35 merged feature→`dev` at `7ca66e9`; PR #36 merged `dev`→`main` at `3e31538`. No reviewer approval was fabricated.
+- **Deployment:** GitHub Vercel status completed deployment `FAPnp5YjQGbYBvztvVVFE9SyFxdE` for the authorized `kyla13` Hobby project. Production URL is `https://library-booking-borrowing-system.vercel.app/`.
+- **Production evidence:** Disposable synthetic librarian/student workflows verified cover creation, enlarged preview, form reset, persisted catalog/details rendering, saved-cover preview, removal and exact cleanup. Production logout checks passed for all three roles on desktop/mobile. Existing records and history were not changed.
+- **Limitations:** No production migration, credential, Storage policy, auth setting or unrelated project changed. The documented 2,000/4,000 description-limit distinction, migration-ledger discrepancy, backup limitation, UAT, pilot and formal accessibility limitations remain.
