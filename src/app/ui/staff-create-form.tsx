@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { createLibrarianAction, type StaffCreateState } from "@/app/actions/staff";
+import { ActionFeedback } from "@/app/ui/action-feedback";
 
 const initialState: StaffCreateState = {};
 
@@ -20,8 +21,7 @@ export function StaffCreateForm() {
       </div>
       <p className="text-sm text-slate-600">Only an administrator can create librarian accounts. A temporary password is shown once after creation; the new librarian must replace it before normal access.</p>
       {pending ? <p role="status" className="text-sm">Creating account…</p> : null}
-      {state.error ? <p role="alert" className="text-sm text-red-700">{state.error}</p> : null}
-      {state.success ? <p role="status" className="text-sm text-green-800">{state.success}</p> : null}
+      <ActionFeedback state={state} pending={pending} />
       {state.temporaryPassword ? (
         <div className="grid gap-2 rounded-md border border-amber-400 bg-amber-50 p-4">
           <label htmlFor="temporary-password" className="font-semibold text-amber-950">One-time temporary password</label>

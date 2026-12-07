@@ -7,6 +7,7 @@ import {
   type PasswordChangeState,
 } from "@/app/actions/password";
 import { PasswordInput } from "@/app/ui/password-input";
+import { ActionFeedback } from "@/app/ui/action-feedback";
 
 const initialState: PasswordChangeState = {};
 
@@ -30,11 +31,7 @@ export function PasswordChangeForm({ mode = "temporary" }: { mode?: "temporary" 
       <PasswordInput id="currentPassword" label={mode === "temporary" ? "Temporary password" : "Current password"} autoComplete="current-password" />
       <PasswordInput id="newPassword" label="New password" autoComplete="new-password" minLength={12} />
       <PasswordInput id="confirmPassword" label="Confirm new password" autoComplete="new-password" minLength={12} />
-      <p aria-live="polite" className="min-h-6 text-sm">
-        {pending ? <span role="status">Updating password…</span> : null}
-        {clientError ? <span role="alert" className="text-red-700">{clientError}</span> : null}
-        {!clientError && state.error ? <span role="alert" className="text-red-700">{state.error}</span> : null}
-      </p>
+      <div aria-live="polite" className="min-h-6 text-sm">{pending ? <span role="status">Updating password…</span> : null}{clientError ? <span role="alert" className="text-red-700">{clientError}</span> : null}{!clientError ? <ActionFeedback state={state} pending={pending} /> : null}</div>
       <button type="submit" disabled={pending} className="min-h-11 w-full rounded-xl bg-library-blue px-4 font-semibold text-white hover:bg-library-blue-hover disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue sm:w-auto sm:justify-self-end">
         {pending ? "Updating…" : mode === "temporary" ? "Replace temporary password" : "Update password"}
       </button>

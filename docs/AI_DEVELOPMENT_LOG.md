@@ -789,3 +789,24 @@ Follow-up evidence: a separate production Playwright check switched Student → 
 | Production checks | `npm run test:logout:browser` passed all three synthetic roles at desktop/mobile sizes. Focused Playwright checks loaded Student catalog, Librarian inventory and Administrator overview at 1440px, captured ignored screenshots and observed no console/page errors. |
 | Security/scope | No credentials were printed or stored in screenshots. No production rows, policies, roles, external projects, billing or unrelated settings were changed. |
 | Remaining limitations | The Free-plan backup limitation and unreconciled managed migration-ledger row remain documented. No UAT, pilot, official-policy approval, teammate review, screen-reader audit or physical-device certification is claimed. |
+
+## Record 61 — Book cover preview, form reset and notification refinement
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-08; implement the approved local UI refinement for book-cover previews, Add Book reset behavior, description feedback and system-wide action notifications without changing backend scope. |
+| Actual prompt excerpt | “Implement a minimal book cover UI refinement, fix the Add Book form state after a successful save, and improve system-wide notification behavior. Preserve existing functionality and run focused tests, lint, TypeScript and production build.” |
+| Root causes | CoverPicker retained client state after a successful Server Action, the thumbnail used `object-cover` without a full preview, there was no live description counter, and success feedback stayed inline indefinitely. A first keyed-remount attempt exposed duplicate forms under Next.js 16, so the final fix uses explicit scheduled state resets. |
+| Implementation | Added shared `src/app/ui/action-feedback.tsx`; refined `src/app/ui/catalog-forms.tsx` and `category-combobox.tsx`; aligned catalog, reservation, borrowing, administrator, authentication, staff and password forms; added `scripts/test-cover-notification-browser.mjs`; corrected catalog browser form scoping/role cleanup and interface test navigation waits. |
+| Verification | Focused cover browser checks passed (desktop preview/clear/counter, Add reset, five-second auto-dismiss, 375px mobile preview/overflow). Catalog browser passed all 12 final checks. Database/Auth/transaction/accessibility/contrast/cover-validation regressions, ESLint, TypeScript, production build, `git diff --check`, and `npm audit --omit=dev --audit-level=high` passed. |
+| Security and limits | No credentials were logged, no external service or hosted data was changed, and synthetic cleanup preserved intentional demonstration history. No production deployment, screen-reader certification, physical-device test, UAT or pilot result is claimed. |
+
+## Record 62 — Release-gate repeated-success notification correction
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-08; complete the user-authorized final local gate before release. |
+| Actual prompt excerpt | “Verify automatic, manual, hover and keyboard notification behavior, repeated successful operations, complete Add Book reset, cover preview workflows, logout, responsive behavior, then release only after the gates pass.” |
+| Root cause and fix | Browser evidence found that dismissing a success left the component paused, so a repeated identical success did not start its timer. The shared component now resets its pause and dismissal state at the start of the next pending operation. |
+| Actual evidence | Focused browser run passed desktop/mobile preview, Add Book reset, hover pause, keyboard-focus pause, manual dismissal, repeated identical success and no stale success reappearance; measured auto-dismiss was 5,390ms. Catalog 12/12, interface accessibility, logout browser for all roles, lint, TypeScript, build and diff checks also passed. |
+| Scope | The correction is local and additive. No database, Storage, authentication, RLS, credential, production or unrelated-project change was made. |

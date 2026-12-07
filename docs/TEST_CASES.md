@@ -451,3 +451,21 @@ The following are software/hosted checks, not human UAT or pilot evidence. They 
 | Lifecycle/concurrency | Replacement uploaded before conditional path update, old/losing objects were removed, cover removal cleared the database path, and two concurrent conditional updates produced exactly one winner. |
 | Regression | Lint, TypeScript, production build, cover validation, database/security, catalog/Auth/reservation/borrowing/administrator access, assistant core, interface accessibility, public contrast, logout browser and `git diff --check` passed. The existing multi-role catalog/reservation/borrowing/administrator browser harnesses were not counted as passed in this run because their login reuse is flaky; this limitation is recorded in the release plan. |
 | Recovery limitation | The Supabase Free plan reported no provider backup/PITR. A protected ignored logical snapshot of application tables is retained locally for this additive change; it is not a full PostgreSQL/Auth/Storage backup. |
+
+## Local cover preview and notification refinement (2026-12-08)
+
+| Case | Result | Evidence |
+|---|---|---|
+| Cover selection, contained thumbnail, selected filename and full preview | Passed | `npm run test:cover:browser`; desktop production-mode browser run. |
+| Full preview dismissal | Passed | Escape, Close button and overlay behavior verified; dialog uses `role=dialog` and a focusable close control. |
+| Clear selected cover | Passed | Local blob preview and file input state cleared without saving a record. |
+| Description counter and limit | Passed | Counter updated from `0 / 2,000` and server/client limit matched at 2,000. |
+| Successful Add Book reset | Passed | Title, author, category, description counter, file selection and preview state reset after the synthetic save. |
+| Success notification lifecycle | Passed | Focused production-mode browser run measured auto-dismiss at 5,390ms; hover pause, keyboard-focus pause, manual dismissal, repeated identical success and prior-success non-reappearance were verified. |
+| Mobile preview and overflow | Passed | 375px browser check passed with no horizontal overflow. |
+| Existing catalog regression | Passed | `npm run test:catalog:browser` passed all 12 final walkthrough checks; exact synthetic rows were cleaned up. |
+| Broader regression | Passed | Database/RLS, Auth, reservation, borrowing/return, administrator, assistant-core, interface accessibility, public contrast, cover validation, lint, TypeScript and production build checks passed. |
+| Dependency audit | Passed | `npm audit --omit=dev --audit-level=high` reported 0 vulnerabilities. |
+| Hosted/production and human evaluation | Not run | No deployment or hosted data change was authorized for this checkpoint; formal screen-reader, physical-device, UAT and pilot evidence is not claimed. |
+
+The existing database description constraint remains 4,000 characters because no migration was authorized. The application Add/Edit forms intentionally enforce the smaller 2,000-character user-facing limit.
