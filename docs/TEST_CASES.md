@@ -483,3 +483,15 @@ The existing database description constraint remains 4,000 characters because no
 | Production logout/session security | Passed | `npm run test:logout:browser` passed Student, Librarian and Administrator desktop/mobile cancellation, confirmation, redirect, protection and re-login. |
 | Production development-indicator/console check | Passed | Focused browser checks observed no blocking browser errors or development indicators on tested routes. |
 | Human evaluation | Not run | No UAT, pilot, formal screen-reader audit or physical-device certification is claimed. |
+
+## Student Book Details copy-count clarity (2026-12-08)
+
+| Case | Result | Evidence |
+|---|---|---|
+| Copy-count source and status semantics | Passed | Source and migration review confirmed Available copies counts `available` rows and Total copies counts all visible rows for the active book; supported statuses are `available`, `reserved`, `on_loan`, and `unavailable`. |
+| Student details labels and values | Passed | `npm run test:catalog:browser` passed 13 checks, including scoped assertions for `Available copies`, `Total copies`, and the expected values. |
+| Responsive details layout | Passed | Focused production-mode browser check passed no-overflow and one-of-each-label assertions at 320, 375, 390, 768, 1024 and 1440px; screenshots are in `tmp/student-copy-count-clarity/`. |
+| Catalog access regression | Passed | `npm run test:catalog:access` passed with IPv4-first DNS ordering; synthetic rows were cleaned. |
+| Reservation and borrowing integrity regressions | Passed | `npm run test:reservations:access` and `npm run test:borrowings:access` passed with separate clients, concurrency checks, RLS checks, return restoration and history preservation. |
+| Lint, TypeScript, build and diff checks | Passed | `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. |
+| Human visual review / production deployment | Pending | This local branch has not been pushed, merged or deployed; no formal UAT or accessibility certification is claimed. |
