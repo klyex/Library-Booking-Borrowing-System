@@ -2,6 +2,8 @@
 
 As of 2026-11-29: Phases 1–15 preparation is complete for the deployed demonstration prototype and final documentation. Final documentation is pushed on `docs/final-submission-evidence`; integration into `main` remains pending. The user manually exercised the deployed application on this date; these are user-reported manual checks, not a formal pilot or UAT study. Development and hosted tests used synthetic accounts and records. No academic objective or user-satisfaction metric has been measured. Instructor approval for replacing the original four-week pilot remains pending.
 
+As of 2026-12-07: Checkpoint 3 hosted book-description/cover verification is complete on the confirmed `library-booking-development` Supabase project. The additive migration and private Storage bucket were applied once and verified with disposable synthetic data. A follow-up query did not find the matching managed migration-ledger row; reconcile that metadata with the Supabase CLI before future automated migration pushes. The Free plan has no provider backup; the protected ignored logical snapshot and the migration's additive/forward-fix recovery plan are documented in `docs/BOOK_COVER_HOSTED_RELEASE_PLAN.md`. GitHub/Vercel release work remains pending the release gate.
+
 | Phase | Status | Evidence / next gate |
 |---|---|---|
 | 1 Next.js initialization only | Complete | Starter files initialized; checks passed; review evidence below. |
@@ -19,6 +21,7 @@ As of 2026-11-29: Phases 1–15 preparation is complete for the deployed demonst
 | 13 Deployment checks/deployment | Complete for demonstration prototype | User accepted Phase 13; production deployment is Ready at https://library-booking-borrowing-system.vercel.app under the authorized personal Hobby project. Synthetic-role and workflow checks are recorded below. |
 | 14 Evaluation preparation | Preparation complete; evaluation pending | Separate proposed revision and blank instruments are prepared. Four-week pilot remains official pending instructor approval; schedule, library permission, participants, baseline, UAT, and satisfaction results remain unconfirmed/uncollected. |
 | 15 Academic deliverables/presentation | Documentation prepared and pushed; main integration/course submission pending | README, scope content draft, technical report, three-speaker script, instructor demonstration guide, checklist, and final manual/chatbot test evidence are on `docs/final-submission-evidence` at `33a4332`. ChatGPT evidence, instructor review, official form, roster, instructor repo access, video recording, main integration, and course submission remain pending. |
+| Hosted book descriptions and private covers | Hosted verification complete; feature release pending | Migration `20261207000100_book_description_cover_storage` and private `book-covers` bucket verified on the exact project. Synthetic upload/read/replacement/removal, RLS denial, constraints, concurrency and cleanup passed. Feature branch push, PRs, preview, production deployment and live production cover checks remain pending. |
 
 ## Phase 14 preparation evidence (2026-11-29)
 

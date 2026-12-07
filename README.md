@@ -16,7 +16,7 @@ Every authenticated role can open **Account settings** from the profile menu to 
 
 The core transaction path is student reservation → librarian decision → pickup and loan entry → return and history. Role authorization is enforced server-side and by Supabase RLS. The six application tables are `users`, `books`, `book_copies`, `reservations`, `borrowings`, and `library_policies`; their relationships and constraints are described in [the schema](docs/DATABASE_SCHEMA.md). Synthetic records are for demonstration only.
 
-The `feature/book-description-cover-image` branch adds optional book descriptions and private, server-validated cover images. Its additive database/Storage migration is prepared but intentionally not applied to the hosted project until the next approval checkpoint; the application falls back to the existing catalog schema during this transition.
+The `feature/book-description-cover-image` work adds optional book descriptions and private, server-validated cover images. The additive database/Storage migration `20261207000100_book_description_cover_storage` has been applied to the confirmed development Supabase project. The hosted SQL Editor did not retain a matching managed migration-ledger row; reconcile that metadata with the Supabase CLI before future automated migration pushes. The `book-covers` bucket is private; server-only cover mutations use `SUPABASE_SECRET_KEY`, and students receive short-lived signed URLs only for active catalog records. The branch remains subject to the normal GitHub/Vercel release workflow.
 
 ## Deployment status
 

@@ -429,3 +429,15 @@ The focused browser walkthrough used only existing synthetic accounts and remove
 | Hosted Storage lifecycle and signed URL checks | Not run | Explicitly deferred; no hosted schema, bucket, policy or deployment change was authorized. |
 
 These results are software and browser checks using synthetic data. They are not formal UAT, pilot measurements, screen-reader certification, physical-device testing or official library-policy approval.
+## Checkpoint 3 hosted book-description and cover verification (2026-12-07)
+
+The following are software/hosted checks, not human UAT or pilot evidence. They used only the existing synthetic student and librarian accounts plus one disposable synthetic book/copy. The test removed its exact rows and Storage objects and restored the pre-test counts.
+
+| Area | Actual evidence |
+|---|---|
+| Schema and migration | Supabase dashboard confirmed project ref `jhhgblywexojfjbnhjcu`. Migration `20261207000100_book_description_cover_storage` ran once through SQL Editor; `books.description` and `books.cover_image_path` returned successfully and checks rejected trimmed-empty descriptions and malformed paths. A follow-up query did not find a matching managed migration-ledger row; reconcile it with the Supabase CLI before future automated migration pushes. |
+| Storage | `book-covers` exists as private, 2 MB, JPEG/PNG/WebP. Synthetic server upload succeeded. Student and staff authenticated clients received signed reads; direct public object access was denied. |
+| Authorization | Student Storage upload and delete attempts were denied or no-op and the original object remained readable. No authenticated Storage mutation policies were added; mutations use the server-only Secret key after role checks. |
+| Lifecycle/concurrency | Replacement uploaded before conditional path update, old/losing objects were removed, cover removal cleared the database path, and two concurrent conditional updates produced exactly one winner. |
+| Regression | Lint, TypeScript, production build, cover validation, database/security, catalog/Auth/reservation/borrowing/administrator access, assistant core, interface accessibility, public contrast, logout browser and `git diff --check` passed. The existing multi-role catalog/reservation/borrowing/administrator browser harnesses were not counted as passed in this run because their login reuse is flaky; this limitation is recorded in the release plan. |
+| Recovery limitation | The Supabase Free plan reported no provider backup/PITR. A protected ignored logical snapshot of application tables is retained locally for this additive change; it is not a full PostgreSQL/Auth/Storage backup. |
