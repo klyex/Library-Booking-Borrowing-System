@@ -820,3 +820,14 @@ Follow-up evidence: a separate production Playwright check switched Student → 
 | GitHub/Vercel | PR #35 merged to `dev` at `7ca66e9`; PR #36 merged to `main` at `3e31538`. Vercel deployment `FAPnp5YjQGbYBvztvVVFE9SyFxdE` completed for the authorized project. |
 | Production evidence | Cover/description creation, enlarged preview, Add Book reset, student catalog/details rendering, saved-cover preview, cover removal, exact cleanup, notification timing and all-role logout/session checks passed using synthetic data. Screenshots are in ignored `tmp/book-cover-notification-final-production/`. |
 | Security and limits | No credentials were printed; no existing records, transaction history, policies, migration history, auth settings or unrelated resources were changed. Formal UAT, pilot, screen-reader and physical-device evidence remains pending. |
+
+## Record 64 — Student Book Details copy-count clarity
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-08; implement the approved targeted refinement so students can distinguish currently requestable copies from the complete physical-copy count. |
+| Actual prompt excerpt | “Improve Student Book Details copy-count clarity… replace ambiguous `Other copies` with accurate `Total copies` if authorized, preserve reservation rules and verify representative statuses and responsive widths.” |
+| Investigation | Reviewed the catalog query, `availableCopyCount`, book-copy status constraint, active-book RLS and reservation/borrowing transitions. The old value was `book.book_copies.length - available`, combining `reserved`, `on_loan` and `unavailable`; no additional status was found. |
+| Implementation | Changed only `src/app/student/catalog/[bookId]/page.tsx` to compute `total = book.book_copies.length` and label the second metric `Total copies`. Added a scoped assertion to `scripts/test-catalog-browser.mjs`; no business logic or layout change was made. |
+| Verification | Catalog browser passed 13 checks; focused browser checks passed at 320/375/390/768/1024/1440px with no overflow; hosted catalog, reservation and borrowing access suites passed on the IPv4-first retry; lint, TypeScript, build and diff checks passed. Screenshots are in ignored `tmp/student-copy-count-clarity/`. |
+| Safety and pending review | No credentials were logged, no records or external services were changed, and synthetic test rows were cleaned. Human visual review, push, merge and deployment remain pending. |

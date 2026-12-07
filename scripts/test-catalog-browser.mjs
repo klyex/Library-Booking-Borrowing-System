@@ -146,6 +146,13 @@ try {
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(editedTitle)}&category=Synthetic%20Testing`);
   await page.getByRole("heading", { name: editedTitle }).waitFor();
   await page.getByText("1 available copy").waitFor();
+  await page.getByRole("link", { name: "View details" }).click();
+  await page.getByRole("heading", { name: editedTitle }).waitFor();
+  const detailCard = page.getByRole("article");
+  await detailCard.getByText("Available copies", { exact: true }).waitFor();
+  await detailCard.getByText("Total copies", { exact: true }).waitFor();
+  assert.deepEqual(await detailCard.locator("dl dd").allTextContents(), ["1", "1"]);
+  pass("student book details show available and total physical-copy counts");
   await page.goto(`${base}/student/catalog?q=${encodeURIComponent(author)}`);
   await page.getByRole("heading", { name: editedTitle }).waitFor();
   pass("student title and author searches show the actual single available copy");
