@@ -40,6 +40,13 @@ function pass(text) { results.push(text); }
 async function confirmDialog(label) { await page.getByRole("dialog").getByRole("button", { name: label }).click(); }
 
 async function login(role) {
+  const profileButton = page.getByRole("button", { name: /Account menu for/i });
+  if (await profileButton.count()) {
+    await profileButton.click();
+    await page.getByRole("menu", { name: "Account menu" }).getByRole("menuitem", { name: "Sign out" }).click();
+    await confirmDialog("Sign out");
+    await page.waitForURL(/\/login(?:\?|$)/, { timeout: 15_000 });
+  }
   const accountMenu = page.locator("details").filter({ hasText: /account/ }).last();
   if (await accountMenu.count()) {
     if (!(await accountMenu.getAttribute("open"))) await accountMenu.locator("summary").click();
@@ -60,11 +67,11 @@ async function login(role) {
 }
 
 function bookEntryForm() {
-  return page.locator("form").filter({ has: page.getByLabel("Title") }).first();
+  return page.locator('form:has(input[name="title"])').first();
 }
 
 function copyEntryForm() {
-  return page.locator("form").filter({ has: page.getByLabel(/Accession \/ copy identifier/) }).first();
+  return page.locator('form:has(input[name="copyCode"])').first();
 }
 
 function copyCardFor(code) {
@@ -125,7 +132,10 @@ try {
   await copyForm.getByLabel("Book").selectOption({ label: `${editedTitle} — ${author}` });
   await copyForm.getByLabel(/Accession \/ copy identifier/).fill(copyCode);
   await copyForm.getByRole("button", { name: "Add copy" }).click();
-  await page.getByRole("alert").filter({ hasText: "already in use" }).waitFor({ timeout: 15_000 });
+  const duplicateAlert = page.getByRole("alert").filter({ hasText: "already in use" });
+  await duplicateAlert.waitFor({ timeout: 15_000 });
+  await duplicateAlert.getByRole("button", { name: "Dismiss message" }).click();
+  await duplicateAlert.waitFor({ state: "hidden", timeout: 5_000 });
   pass("duplicate copy identifier receives clear validation feedback");
 
   let copyCard = copyCardFor(copyCode);

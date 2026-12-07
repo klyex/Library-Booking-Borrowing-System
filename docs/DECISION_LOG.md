@@ -252,3 +252,11 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Commits/deployment:** `dev` merge `123fb11c98bc4cea6310e9cd11c431736b8344ea`; `main` merge `71d9326223c6b816123d230344c54ee4c6bdf5e5`. GitHub's Vercel status reported Ready for production deployment `7M5c8zqVBwPbLv92pmjLEdLQneBG`.
 - **Production evidence:** The three synthetic roles passed the production logout/protected-route/re-login regression at desktop/mobile sizes. Focused Playwright checks loaded Student catalog, Librarian inventory and Administrator overview at 1440px with no console/page errors; ignored screenshots are listed in `PROGRESS.md` and `TEST_CASES.md`.
 - **Limitations:** No production records were changed. The latest migration's managed-ledger row was not retained and requires Supabase CLI reconciliation before future automated pushes. The Supabase Free plan has no provider backup/PITR. No UAT, pilot results, official-policy approval, teammate review, screen-reader audit or physical-device certification is claimed.
+
+# Decision 35 — Local cover preview and notification lifecycle refinement
+
+- **Date/status:** 2026-12-08; implemented and verified locally on `fix/book-cover-preview-and-notifications`. Push, merge and deployment remain pending user approval.
+- **Decision:** Use a shared client `ActionFeedback` component for consistent success/info expiry, persistent error/warning feedback, accessible dismissal, and pending-state handling. Keep transaction/business actions and server authorization unchanged.
+- **Cover behavior:** Keep previews local to the form, use `object-contain`, provide an accessible full-preview dialog, revoke temporary blob URLs, and reset Add Book state only after a successful action. Edit Book retains existing cover persistence and exposes a non-destructive removal state until save.
+- **Constraint:** Limit browser Add/Edit descriptions to 2,000 characters with server validation. The existing database limit remains 4,000 because a schema migration was not authorized; this is documented as a direct-client limitation rather than hidden.
+- **Evidence:** Focused cover browser checks, catalog walkthrough, regression suites, lint, TypeScript, build, diff check and `npm audit --omit=dev --audit-level=high` passed. No credentials, external services, hosted data or unrelated projects were touched.

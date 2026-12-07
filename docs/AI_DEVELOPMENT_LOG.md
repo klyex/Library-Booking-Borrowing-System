@@ -789,3 +789,14 @@ Follow-up evidence: a separate production Playwright check switched Student → 
 | Production checks | `npm run test:logout:browser` passed all three synthetic roles at desktop/mobile sizes. Focused Playwright checks loaded Student catalog, Librarian inventory and Administrator overview at 1440px, captured ignored screenshots and observed no console/page errors. |
 | Security/scope | No credentials were printed or stored in screenshots. No production rows, policies, roles, external projects, billing or unrelated settings were changed. |
 | Remaining limitations | The Free-plan backup limitation and unreconciled managed migration-ledger row remain documented. No UAT, pilot, official-policy approval, teammate review, screen-reader audit or physical-device certification is claimed. |
+
+## Record 61 — Book cover preview, form reset and notification refinement
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-08; implement the approved local UI refinement for book-cover previews, Add Book reset behavior, description feedback and system-wide action notifications without changing backend scope. |
+| Actual prompt excerpt | “Implement a minimal book cover UI refinement, fix the Add Book form state after a successful save, and improve system-wide notification behavior. Preserve existing functionality and run focused tests, lint, TypeScript and production build.” |
+| Root causes | CoverPicker retained client state after a successful Server Action, the thumbnail used `object-cover` without a full preview, there was no live description counter, and success feedback stayed inline indefinitely. A first keyed-remount attempt exposed duplicate forms under Next.js 16, so the final fix uses explicit scheduled state resets. |
+| Implementation | Added shared `src/app/ui/action-feedback.tsx`; refined `src/app/ui/catalog-forms.tsx` and `category-combobox.tsx`; aligned catalog, reservation, borrowing, administrator, authentication, staff and password forms; added `scripts/test-cover-notification-browser.mjs`; corrected catalog browser form scoping/role cleanup and interface test navigation waits. |
+| Verification | Focused cover browser checks passed (desktop preview/clear/counter, Add reset, five-second auto-dismiss, 375px mobile preview/overflow). Catalog browser passed all 12 final checks. Database/Auth/transaction/accessibility/contrast/cover-validation regressions, ESLint, TypeScript, production build, `git diff --check`, and `npm audit --omit=dev --audit-level=high` passed. |
+| Security and limits | No credentials were logged, no external service or hosted data was changed, and synthetic cleanup preserved intentional demonstration history. No production deployment, screen-reader certification, physical-device test, UAT or pilot result is claimed. |

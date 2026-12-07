@@ -87,6 +87,12 @@ Protected pages check the authenticated user, active account status and `public.
 
 ## Verification commands
 
+### Latest local refinement (2026-12-08)
+
+The local branch `fix/book-cover-preview-and-notifications` contains the approved book-cover preview, Add Book reset, description counter and shared notification refinements. Run `npm run test:cover:browser` with the production server running to repeat the focused desktop/mobile browser checks. The work is intentionally local only: it has not been pushed, merged or deployed. Screenshots are stored under ignored `tmp/book-cover-notification-refinement/`.
+
+The Add/Edit forms enforce descriptions up to 2,000 characters with a live counter. The existing database constraint remains 4,000 characters because no schema migration was authorized; direct database clients are not subject to the UI limit.
+
 Run database, authentication, catalog, reservation, borrowing and administrator checks with the commands above. Browser walkthroughs require the local development server and existing synthetic accounts in `.env.local`. If port 3000 is busy, use another port and set the matching `PHASE7_TEST_BASE_URL`, `PHASE8_TEST_BASE_URL`, `PHASE9_TEST_BASE_URL`, or `PHASE10_TEST_BASE_URL` before running its browser command. Test scripts use only synthetic records; administrator policy fixtures are retained retired. Never print or commit environment credentials.
 
 If the Node test runner intermittently reports `AuthRetryableFetchError: fetch failed` while running the Phase 9 browser workflow, repeat it with the canonical localhost origin and IPv4-first DNS order (a test-environment workaround, not an application setting):

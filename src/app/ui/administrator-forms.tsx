@@ -3,11 +3,12 @@
 import { useActionState } from "react";
 import { approvePolicyAction, classifyPolicyAction, retirePolicyAction, savePolicyAction, setUserRoleAction, setUserStatusAction, type AdminActionState } from "@/app/actions/administrator";
 import { useConfirmSubmit } from "@/app/ui/confirmation-dialog";
+import { ActionFeedback } from "@/app/ui/action-feedback";
 
 const initial: AdminActionState = {};
 const input = "min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue";
 const button = "min-h-10 rounded-lg bg-library-blue px-3 text-sm font-semibold text-white hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue disabled:opacity-60";
-function Feedback({ state }: { state: AdminActionState }) { return state.error || state.success ? <p className={`mt-2 text-sm ${state.error ? "text-rose-800" : "text-emerald-800"}`} role={state.error ? "alert" : "status"}>{state.error ?? state.success}</p> : null; }
+function Feedback({ state, pending = false }: { state: AdminActionState; pending?: boolean }) { return <ActionFeedback state={state} pending={pending} />; }
 
 export function UserRoleForm({ id, role, isSelf, idSuffix = "default" }: { id: string; role: string; isSelf: boolean; idSuffix?: string }) {
   const [state, action, pending] = useActionState(setUserRoleAction, initial);
