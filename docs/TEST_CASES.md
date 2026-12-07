@@ -469,3 +469,17 @@ The following are software/hosted checks, not human UAT or pilot evidence. They 
 | Hosted/production and human evaluation | Not run | No deployment or hosted data change was authorized for this checkpoint; formal screen-reader, physical-device, UAT and pilot evidence is not claimed. |
 
 The existing database description constraint remains 4,000 characters because no migration was authorized. The application Add/Edit forms intentionally enforce the smaller 2,000-character user-facing limit.
+
+## Controlled production release verification (2026-12-08)
+
+| Case | Result | Evidence |
+|---|---|---|
+| Production Vercel deployment | Passed | Main commit `3e31538`; GitHub Vercel status completed deployment `FAPnp5YjQGbYBvztvVVFE9SyFxdE`. |
+| Production Add Book with cover and description | Passed | Disposable synthetic librarian workflow persisted the original cover and description, then reset title/category/file state. |
+| Production enlarged preview and saved-cover preview | Passed | Desktop preview and existing saved-cover preview screenshots captured. |
+| Production student catalog and Book Details | Passed | Disposable record's cover and description rendered at desktop/mobile student routes. |
+| Production cover removal and cleanup | Passed | Librarian removal cleared the persisted cover; exact empty synthetic book and associated Storage object were removed. |
+| Production notification lifecycle | Passed | `npm run test:cover:browser` against production measured 4,878ms auto-dismiss and passed hover/focus pause, manual dismissal, repeated success and reset checks. |
+| Production logout/session security | Passed | `npm run test:logout:browser` passed Student, Librarian and Administrator desktop/mobile cancellation, confirmation, redirect, protection and re-login. |
+| Production development-indicator/console check | Passed | Focused browser checks observed no blocking browser errors or development indicators on tested routes. |
+| Human evaluation | Not run | No UAT, pilot, formal screen-reader audit or physical-device certification is claimed. |

@@ -20,7 +20,7 @@ The `feature/book-description-cover-image` work adds optional book descriptions 
 
 ## Deployment status
 
-The production demonstration URL is https://library-booking-borrowing-system.vercel.app/. The production deployment for `main` reported Ready through the Vercel GitHub status (`https://vercel.com/kyla13/library-booking-borrowing-system/7M5c8zqVBwPbLv92pmjLEdLQneBG`). Focused production smoke checks used only synthetic accounts; see `docs/PROGRESS.md` and `docs/TEST_CASES.md` for evidence and limitations.
+The production demonstration URL is https://library-booking-borrowing-system.vercel.app/. The latest production `main` commit is `3e31538`; GitHub reported Vercel deployment `FAPnp5YjQGbYBvztvVVFE9SyFxdE` completed in the personal `kyla13` Hobby project. Focused production cover, notification and logout checks used only synthetic accounts; see `docs/PROGRESS.md` and `docs/TEST_CASES.md` for evidence and limitations.
 
 Production is available at [library-booking-borrowing-system.vercel.app](https://library-booking-borrowing-system.vercel.app) in the personal `kyla13` Vercel Hobby project. The logout hotfix application commit is `9ebdad032896e0c830221eb4dc3daf32859565ef`; the final main branch, including documentation-only evidence updates, is `83311f271a212ce81b939c2d1740204763747b00`. The automatic Vercel deployment for that final main commit is Ready: [3bZU6Emaduu9sHphUErtosJG7uRA](https://vercel.com/kyla13/library-booking-borrowing-system/3bZU6Emaduu9sHphUErtosJG7uRA). The hotfix is included and the repeatable `test:logout:browser` regression suite is documented. It uses the existing development Supabase project and synthetic demonstration data; it is not ready for real library or student records. The user reported manual role and module checks on 2026-11-29, including a failed mobile responsiveness test. See [actual software and user-reported checks](docs/TEST_CASES.md) and [progress](docs/PROGRESS.md).
 
@@ -87,9 +87,9 @@ Protected pages check the authenticated user, active account status and `public.
 
 ## Verification commands
 
-### Latest local refinement (2026-12-08)
+### Latest cover and notification release (2026-12-08)
 
-The local branch `fix/book-cover-preview-and-notifications` contains the approved book-cover preview, Add Book reset, description counter and shared notification refinements. Run `npm run test:cover:browser` with the production server running to repeat the focused desktop/mobile browser checks. The work is intentionally local only: it has not been pushed, merged or deployed. Screenshots are stored under ignored `tmp/book-cover-notification-refinement/`.
+The approved book-cover preview, Add Book reset, description counter and shared notification refinements are released in `main` commit `3e31538`. Run `npm run test:cover:browser` with the production server running to repeat the focused desktop/mobile browser checks. Production evidence and screenshots are recorded in `docs/PROGRESS.md` and `docs/TEST_CASES.md`; local screenshots remain under ignored `tmp/book-cover-notification-refinement/`.
 
 The Add/Edit forms enforce descriptions up to 2,000 characters with a live counter. The existing database constraint remains 4,000 characters because no schema migration was authorized; direct database clients are not subject to the UI limit.
 

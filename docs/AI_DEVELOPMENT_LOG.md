@@ -810,3 +810,13 @@ Follow-up evidence: a separate production Playwright check switched Student → 
 | Root cause and fix | Browser evidence found that dismissing a success left the component paused, so a repeated identical success did not start its timer. The shared component now resets its pause and dismissal state at the start of the next pending operation. |
 | Actual evidence | Focused browser run passed desktop/mobile preview, Add Book reset, hover pause, keyboard-focus pause, manual dismissal, repeated identical success and no stale success reappearance; measured auto-dismiss was 5,390ms. Catalog 12/12, interface accessibility, logout browser for all roles, lint, TypeScript, build and diff checks also passed. |
 | Scope | The correction is local and additive. No database, Storage, authentication, RLS, credential, production or unrelated-project change was made. |
+
+## Record 63 — Controlled production release and verification
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-08; complete the approved final verification and controlled production release. |
+| Actual prompt excerpt | “Once the mandatory verification passes, push the fix branch, create and merge the feature→dev and dev→main PRs, verify Vercel production, run disposable synthetic cover workflows, preserve existing records, and report actual evidence.” |
+| GitHub/Vercel | PR #35 merged to `dev` at `7ca66e9`; PR #36 merged to `main` at `3e31538`. Vercel deployment `FAPnp5YjQGbYBvztvVVFE9SyFxdE` completed for the authorized project. |
+| Production evidence | Cover/description creation, enlarged preview, Add Book reset, student catalog/details rendering, saved-cover preview, cover removal, exact cleanup, notification timing and all-role logout/session checks passed using synthetic data. Screenshots are in ignored `tmp/book-cover-notification-final-production/`. |
+| Security and limits | No credentials were printed; no existing records, transaction history, policies, migration history, auth settings or unrelated resources were changed. Formal UAT, pilot, screen-reader and physical-device evidence remains pending. |
