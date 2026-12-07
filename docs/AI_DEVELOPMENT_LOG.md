@@ -831,3 +831,14 @@ Follow-up evidence: a separate production Playwright check switched Student → 
 | Implementation | Changed only `src/app/student/catalog/[bookId]/page.tsx` to compute `total = book.book_copies.length` and label the second metric `Total copies`. Added a scoped assertion to `scripts/test-catalog-browser.mjs`; no business logic or layout change was made. |
 | Verification | Catalog browser passed 13 checks; focused browser checks passed at 320/375/390/768/1024/1440px with no overflow; hosted catalog, reservation and borrowing access suites passed on the IPv4-first retry; lint, TypeScript, build and diff checks passed. Screenshots are in ignored `tmp/student-copy-count-clarity/`. |
 | Safety and pending review | No credentials were logged, no records or external services were changed, and synthetic test rows were cleaned. Human visual review, push, merge and deployment remain pending. |
+
+## Record 65 — Student Book Details copy-count production release
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-08; release the approved copy-count terminology refinement through the established GitHub/Vercel workflow. |
+| Actual prompt excerpt | “Proceed with the controlled production release… confirm Total copies, Available copies, supported statuses, responsive screenshots, existing-data preservation, and production verification.” |
+| GitHub and deployment | PR #43 merged feature→`dev` at `bbc722a514ee2e761303727a6bac78025f61b0af`; PR #44 merged `dev`→`main` at `b5e1119f3d6fed0b8786db7991f136898ee87544`. Vercel deployment `9TmcfwkLCssFwoV9oSdMdJsvyKwj` reported completed for the authorized production project. |
+| Actual production evidence | Read-only checks rendered Lord of the Flies at 2 available / 2 total and To Kill a Mockingbird at 1 / 1. The existing synthetic unavailable title rendered 0 / 1 with no reservation action. Production catalog browser passed 13 checks and production logout passed all three roles desktop/mobile. |
+| Limitation | The production reservation browser harness timed out at the login field after session reuse; no production reservation/borrowing mutation success is claimed. Hosted catalog, reservation/concurrency and borrowing/return access suites had already passed with synthetic cleanup. |
+| Safety | No credentials were printed, no existing records or transaction history were modified, and only exact disposable catalog-test rows were cleaned. Local `main` is synchronized to remote main and the working tree is clean. |
