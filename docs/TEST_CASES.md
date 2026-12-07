@@ -495,3 +495,16 @@ The existing database description constraint remains 4,000 characters because no
 | Reservation and borrowing integrity regressions | Passed | `npm run test:reservations:access` and `npm run test:borrowings:access` passed with separate clients, concurrency checks, RLS checks, return restoration and history preservation. |
 | Lint, TypeScript, build and diff checks | Passed | `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `git diff --check` passed. |
 | Human visual review / production deployment | Pending | This local branch has not been pushed, merged or deployed; no formal UAT or accessibility certification is claimed. |
+
+## Student Book Details production release (2026-12-08)
+
+| Case | Result | Evidence |
+|---|---|---|
+| Named demonstration book: Lord of the Flies | Passed | Production read-only browser check: 2 available, 2 total; screenshot `tmp/student-copy-count-clarity/production-lord-of-the-flies.png`. |
+| Named demonstration book: To Kill a Mockingbird | Passed | Production read-only browser check: 1 available, 1 total; screenshot `tmp/student-copy-count-clarity/production-to-kill-a-mockingbird.png`. |
+| Unavailable book and reservation guard | Passed | Existing synthetic demonstration title displayed 0 available / 1 total, Unavailable badge and no reservation action; screenshot `tmp/student-copy-count-clarity/production-unavailable.png`. |
+| Production catalog workflow | Passed | `PHASE7_TEST_BASE_URL=https://library-booking-borrowing-system.vercel.app npm run test:catalog:browser` passed all 13 checks and cleaned disposable rows. |
+| Production logout/session behavior | Passed | `TEST_BASE_URL=https://library-booking-borrowing-system.vercel.app npm run test:logout:browser` passed all three roles at desktop/mobile sizes. |
+| Production reservation/borrowing mutation browser harness | Blocked | Reservation browser harness timed out waiting for `#email` after redirect/session reuse; no success was claimed. Hosted access/concurrency suites passed before release. |
+| Vercel deployment | Passed | GitHub status for main commit `b5e1119f3d6fed0b8786db7991f136898ee87544` was `success` / “Deployment has completed”; deployment ID `9TmcfwkLCssFwoV9oSdMdJsvyKwj`. |
+| Data preservation and cleanup | Passed | Named/demo records were read-only; only exact disposable catalog-test rows were cleaned. No schema, RLS, credential or transaction-history change occurred. |
