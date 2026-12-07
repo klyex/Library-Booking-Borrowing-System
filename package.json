@@ -23,7 +23,8 @@
     "test:assistant:browser": "node scripts/test-assistant-browser.mjs",
     "test:interface:accessibility": "node scripts/test-interface-accessibility.mjs",
     "test:assistant:live": "node scripts/test-assistant-live.mjs",
-    "test:public:contrast": "node scripts/test-public-pages-contrast.mjs"
+    "test:public:contrast": "node scripts/test-public-pages-contrast.mjs",
+    "test:cover:validation": "node --experimental-strip-types scripts/test-cover-validation.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -31,7 +32,8 @@
     "@supabase/supabase-js": "^2.119.2",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
