@@ -282,3 +282,11 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Decision:** Use `Available copies` for physical copies whose current status is `available`, and `Total copies` for all physical-copy rows visible for the active book. This replaces the ambiguous `Other copies` label, which combined reserved, on-loan and unavailable copies without explaining the meaning.
 - **Scope and safety:** Existing copy statuses, RLS visibility, reservation eligibility, transaction functions, history and two-column responsive cards are unchanged. No schema, policy, database-record or external-service change was made.
 - **Evidence:** Focused catalog browser (13 checks), six-width details overflow/label check, hosted catalog/reservation/borrowing access suites, lint, TypeScript, production build and diff checks passed. The first hosted attempt saw a transient DNS/AuthRetryableFetchError; the documented IPv4-first retry passed.
+
+# Decision 39 — Controlled production release of copy-count terminology
+
+- **Date/status:** 2026-12-08; released after the approved visual review and release gate.
+- **Integration:** PR #43 merged feature→`dev` at `bbc722a514ee2e761303727a6bac78025f61b0af`; PR #44 merged `dev`→`main` at `b5e1119f3d6fed0b8786db7991f136898ee87544`. No teammate approval was fabricated.
+- **Terminology and calculation:** Student details use `Available copies` for rows with status `available` and `Total copies` for all student-visible physical-copy rows for the active book. The former `Other copies` calculation was `book.book_copies.length - available`, which combined `reserved`, `on_loan` and `unavailable` rows without a clear meaning.
+- **Production evidence:** Lord of the Flies rendered 2/2 and To Kill a Mockingbird rendered 1/1; an unavailable synthetic demonstration book rendered 0/1 with no request action. Catalog and logout browser checks passed; the reservation browser harness remained blocked by its known login/session timeout, so no production mutation success was claimed.
+- **Deployment:** Vercel deployment `9TmcfwkLCssFwoV9oSdMdJsvyKwj` reported completed for main commit `b5e1119`. No schema, RLS, Storage, authentication, business-rule, credential, billing or unrelated-project change occurred.
