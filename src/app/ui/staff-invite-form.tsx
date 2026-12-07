@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { inviteStaffAction, type StaffInviteState } from "@/app/actions/staff";
+import { ActionFeedback } from "@/app/ui/action-feedback";
 
 const initialState: StaffInviteState = {};
 
@@ -24,8 +25,7 @@ export function StaffInviteForm() {
       <p className="text-sm text-slate-600">The recipient will receive an account invitation with the selected role.</p>
       <div aria-live="polite" className="min-h-6 text-sm">
         {pending ? <p role="status">Sending invitation…</p> : null}
-        {state.error ? <p role="alert" className="text-red-700">{state.error}</p> : null}
-        {state.success ? <p role="status" className="text-green-800">{state.success}</p> : null}
+        <ActionFeedback state={state} pending={pending} />
       </div>
       <button disabled={pending} className="min-h-11 w-full rounded-lg bg-library-blue px-4 font-semibold text-white hover:bg-library-blue-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-library-blue disabled:opacity-60 sm:w-auto">
         {pending ? "Sending…" : "Send staff invitation"}

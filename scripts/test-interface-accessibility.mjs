@@ -42,7 +42,7 @@ try {
     for (const route of routes) {
       for (const viewport of [{ width: 1365, height: 900 }, { width: 390, height: 844 }]) {
         await page.setViewportSize(viewport);
-        await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
+        await page.goto(`${base}${route}`, { waitUntil: "networkidle" });
         await page.locator("main").first().waitFor({ timeout: 15_000 });
         let focusVisible = true;
         if (viewport.width === 1365) {
@@ -86,7 +86,7 @@ try {
   for (const route of ["/", "/login", "/register"]) {
     for (const viewport of [{ width: 1365, height: 900 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(viewport);
-      await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${base}${route}`, { waitUntil: "networkidle" });
       await page.locator("main").first().waitFor({ timeout: 15_000 });
       const result = await page.evaluate(() => ({
         hasMain: !!document.querySelector("main"),

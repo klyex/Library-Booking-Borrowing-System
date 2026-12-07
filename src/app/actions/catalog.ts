@@ -24,7 +24,7 @@ function parseBook(formData: FormData): { book?: BookInput; error?: string } {
   if (!title) return { error: "Please enter a title." };
   if (!author) return { error: "Please enter an author." };
   if (!category) return { error: "Please select or add a category." };
-  if (description.length > 4000) return { error: "Description must be 4000 characters or fewer." };
+  if (description.length > 2000) return { error: "Description must be 2,000 characters or fewer." };
   if (category.length > 100) return { error: "Category must be 100 characters or fewer." };
   return { book: { title, author, category, description: description || null } };
 }

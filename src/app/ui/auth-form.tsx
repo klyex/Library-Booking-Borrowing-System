@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { loginAction, registerAction, type AuthFormState } from "@/app/actions/auth";
 import { PasswordInput } from "@/app/ui/password-input";
+import { ActionFeedback } from "@/app/ui/action-feedback";
 
 const initialState: AuthFormState = {};
 
@@ -11,8 +12,7 @@ function Feedback({ state, pending }: { state: AuthFormState; pending: boolean }
   return (
     <div aria-live="polite" className="min-h-6 text-sm">
       {pending ? <p role="status" className="rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-library-navy">Please wait…</p> : null}
-      {state.error ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-red-800">{state.error}</p> : null}
-      {state.success ? <p role="status" className="rounded-xl border border-green-200 bg-green-50 px-3 py-2 text-green-900">{state.success}</p> : null}
+      <ActionFeedback state={state} pending={pending} />
     </div>
   );
 }

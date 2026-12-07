@@ -1,17 +1,18 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 type CategoryComboboxProps = {
   name: string;
   id: string;
   value?: string | null;
   categories: string[];
+  resetToken?: number;
 };
 
 export const CATEGORY_REQUIRED_MESSAGE = "Please select or add a category.";
 
-export function CategoryCombobox({ name, id, value = "", categories }: CategoryComboboxProps) {
+export function CategoryCombobox({ name, id, value = "", categories, resetToken = 0 }: CategoryComboboxProps) {
   const [inputValue, setInputValue] = useState(value ?? "");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -21,6 +22,15 @@ export function CategoryCombobox({ name, id, value = "", categories }: CategoryC
     .filter((category) => category.toLocaleLowerCase().includes(normalizedValue))
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
   const hasExactMatch = categories.some((category) => category.trim().toLocaleLowerCase() === normalizedValue);
+
+  useEffect(() => {
+    const resetTimer = window.setTimeout(() => {
+      setInputValue(value ?? "");
+      setOpen(false);
+      setActiveIndex(-1);
+    }, 0);
+    return () => window.clearTimeout(resetTimer);
+  }, [resetToken, value]);
 
   function selectCategory(category: string) {
     setInputValue(category);
