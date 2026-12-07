@@ -778,3 +778,14 @@ Follow-up evidence: a separate production Playwright check switched Student → 
 | Hosted verification | `scripts/test-book-cover-hosted.mjs` passed using only existing synthetic accounts and one disposable synthetic book/copy: signed student/staff reads, short-lived token issuance, public-object denial, student upload/delete denial, malformed-value rejection, replacement cleanup, one-winner conditional concurrency, cover removal, exact cleanup and pre-test count restoration. Secrets and passwords were withheld from output. |
 | Local verification | Lint, TypeScript, production build, cover validation, database/security, catalog/Auth/reservation/borrowing/administrator access, assistant core, interface accessibility, public contrast, logout browser and `git diff --check` passed. `npm audit --omit=dev --audit-level=high` was blocked by a transient npm registry TLS/network failure, so no audit result is claimed. Existing multi-role browser harnesses were not counted as passed in this run because their login reuse is flaky; this is recorded rather than hidden. |
 | Human/release status | No teammate review, UAT, pilot, official-policy approval or production deployment is claimed. Feature-branch GitHub/Vercel release work remains the next approved gate. |
+
+## Record 60 — Checkpoint 3 production release evidence
+
+| Field | Record |
+|---|---|
+| Date and purpose | 2026-12-07; complete the user-authorized controlled GitHub/Vercel release after hosted verification. |
+| GitHub | Feature branch commit `8aa7fa3d78bc9d71aeb433a5232e2631d6e91fb3`; PR #31 merged to `dev` at `123fb11c98bc4cea6310e9cd11c431736b8344ea`; PR #32 merged `dev` to `main` at `71d9326223c6b816123d230344c54ee4c6bdf5e5`. No teammate review is claimed. |
+| Vercel | GitHub Vercel status reported `success` / “Deployment has completed” for the authorized Hobby project and production deployment URL `https://vercel.com/kyla13/library-booking-borrowing-system/7M5c8zqVBwPbLv92pmjLEdLQneBG`. |
+| Production checks | `npm run test:logout:browser` passed all three synthetic roles at desktop/mobile sizes. Focused Playwright checks loaded Student catalog, Librarian inventory and Administrator overview at 1440px, captured ignored screenshots and observed no console/page errors. |
+| Security/scope | No credentials were printed or stored in screenshots. No production rows, policies, roles, external projects, billing or unrelated settings were changed. |
+| Remaining limitations | The Free-plan backup limitation and unreconciled managed migration-ledger row remain documented. No UAT, pilot, official-policy approval, teammate review, screen-reader audit or physical-device certification is claimed. |

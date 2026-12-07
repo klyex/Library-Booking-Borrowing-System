@@ -429,6 +429,16 @@ The focused browser walkthrough used only existing synthetic accounts and remove
 | Hosted Storage lifecycle and signed URL checks | Not run | Explicitly deferred; no hosted schema, bucket, policy or deployment change was authorized. |
 
 These results are software and browser checks using synthetic data. They are not formal UAT, pilot measurements, screen-reader certification, physical-device testing or official library-policy approval.
+
+## Checkpoint 3 production smoke verification (2026-12-07)
+
+| Area | Actual evidence |
+|---|---|
+| Deployment | Production URL `https://library-booking-borrowing-system.vercel.app/`; GitHub Vercel status for main commit `71d9326223c6b816123d230344c54ee4c6bdf5e5` reported `success` / “Deployment has completed”. |
+| Role sessions | `npm run test:logout:browser` with `TEST_BASE_URL=https://library-booking-borrowing-system.vercel.app` passed synthetic Student, Librarian and Administrator desktop/mobile cancel, confirmed logout, protected-route rejection and re-login. |
+| Production pages | Focused Playwright checks loaded Student `/student/catalog`, Librarian `/librarian/inventory`, and Administrator `/administrator` at 1440px. Each produced a screenshot and zero console/page errors. |
+| Evidence files | Ignored screenshots: `tmp/book-description-cover-final-production/student-student-catalog.png`, `librarian-librarian-inventory.png`, and `administrator-overview.png`. No credentials or production secrets were written to these files. |
+| Scope | Smoke tests used existing synthetic accounts and records only; no production data was created, deleted or modified. This is not UAT, a pilot, a screen-reader audit or physical-device certification. |
 ## Checkpoint 3 hosted book-description and cover verification (2026-12-07)
 
 The following are software/hosted checks, not human UAT or pilot evidence. They used only the existing synthetic student and librarian accounts plus one disposable synthetic book/copy. The test removed its exact rows and Storage objects and restored the pre-test counts.
