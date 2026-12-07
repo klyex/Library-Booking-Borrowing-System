@@ -23,7 +23,8 @@
     "test:assistant:browser": "node scripts/test-assistant-browser.mjs",
     "test:interface:accessibility": "node scripts/test-interface-accessibility.mjs",
     "test:assistant:live": "node scripts/test-assistant-live.mjs",
-    "test:public:contrast": "node scripts/test-public-pages-contrast.mjs"
+    "test:public:contrast": "node scripts/test-public-pages-contrast.mjs",
+    "test:cover:validation": "node --experimental-strip-types scripts/test-cover-validation.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

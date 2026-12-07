@@ -604,6 +604,14 @@ Create a new copy of this record for each real interaction. The proposal's sampl
 | Limitation and scope | Custom categories remain record-backed and therefore disappear when no book retains them. Keeping unused custom categories would require a separate registry table/migration, which was intentionally not introduced. No permissions, RLS, authentication, transaction logic, Gemini behavior or external service changed. |
 | Git | Changes remain local and unpushed on `feat/public-pages-redesign`; no merge or deployment occurred. |
 
+## Record 55 — Phase 4 local cover validation and regression testing (2026-12-07)
+
+- **Prompt:** “Perform the final local/application testing checkpoint for book descriptions and private cover images. Do not apply hosted migrations or Storage resources; verify validation, lifecycle safety, regressions, responsive/accessibility behavior, and document a controlled hosted-change plan.”
+- **Actions:** Extracted cover decoding/validation into `src/lib/catalog/cover-validation.ts`, added the focused `scripts/test-cover-validation.mjs` suite and `test:cover:validation` npm script, removed an unused import, and reran the approved local/database/hosted-access/browser regression commands. No external service was changed.
+- **Evidence:** Cover validation passed JPEG/PNG/WebP normalization, metadata stripping, corruption/MIME/SVG/size/dimension/empty-file rejection. Database security 15/15, catalog/Auth/reservation/borrowing/administrator access, assistant core 12/12, interface accessibility, public contrast, logout browser for all three roles, lint, TypeScript, build and diff checks passed. Catalog/reservation/borrowing/administrator/assistant browser harnesses were attempted and blocked by the existing login-context/session timeout; this is not claimed as a pass.
+- **Manual evidence:** Existing focused Chrome screenshots in ignored `tmp/book-description-cover-enhancement/` remain the visual evidence for Add/Edit previews, clear state, catalog and Book Details. No credential or secret appeared in output or screenshots.
+- **Pending human/approval items:** Hosted additive migration, private Storage bucket/policies, real upload/replacement/removal, signed URL expiry, Storage race checks and Vercel delivery require a later explicit approval and a confirmed backup/recovery path. Instructor/user evaluation remains separate from these software tests.
+
 ## Record 54 — Book description and private cover implementation
 
 | Field | Record |

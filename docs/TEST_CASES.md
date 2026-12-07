@@ -413,3 +413,19 @@ An additional production browser check switched Student → Librarian → Admini
 | Hosted migration, Storage upload, signed URL expiry and Vercel delivery | Not run | Explicitly deferred until the next approval checkpoint; no hosted database, bucket, policy or deployment was changed. |
 
 The focused browser walkthrough used only existing synthetic accounts and removed two confirmed empty temporary books created by local probes after verifying no copies, reservations or borrowings. The three intentional `SYNTHETIC DEMO` books and their history remain unchanged.
+
+## Phase 4 cover validation and regression evidence — 2026-12-07
+
+| Case | Result | Evidence / limitation |
+|---|---|---|
+| JPEG, PNG and WebP decode | Passed | `npm run test:cover:validation`; each fixture normalized to WebP. |
+| Metadata stripping | Passed | Focused suite verified no EXIF metadata in normalized output. |
+| Corrupt, wrong-MIME, SVG, oversized and oversized-dimension files | Passed | Focused suite rejected each synthetic negative fixture. |
+| Database/RLS and transaction regression | Passed | `npm run test:db` 15/15; catalog, Auth, reservation, borrowing/return and administrator access suites passed. |
+| Assistant safety regression | Passed | `npm run test:assistant:core` 12/12. |
+| Interface/public accessibility and contrast | Passed | Interface accessibility and public contrast suites passed at their configured desktop/mobile widths. |
+| Logout/session browser regression | Passed | `npm run test:logout:browser` passed Student, Librarian and Administrator desktop/mobile flows. |
+| Catalog/reservation/borrowing/administrator/assistant browser harnesses | Blocked/flaky | Each attempted local run timed out waiting for `#email` or the authenticated account menu after context/session redirection; no pass is claimed. |
+| Hosted Storage lifecycle and signed URL checks | Not run | Explicitly deferred; no hosted schema, bucket, policy or deployment change was authorized. |
+
+These results are software and browser checks using synthetic data. They are not formal UAT, pilot measurements, screen-reader certification, physical-device testing or official library-policy approval.
