@@ -275,3 +275,10 @@ The user approved Phase 6 on 2026-11-29. The prototype uses a shared responsive 
 - **Deployment:** GitHub Vercel status completed deployment `FAPnp5YjQGbYBvztvVVFE9SyFxdE` for the authorized `kyla13` Hobby project. Production URL is `https://library-booking-borrowing-system.vercel.app/`.
 - **Production evidence:** Disposable synthetic librarian/student workflows verified cover creation, enlarged preview, form reset, persisted catalog/details rendering, saved-cover preview, removal and exact cleanup. Production logout checks passed for all three roles on desktop/mobile. Existing records and history were not changed.
 - **Limitations:** No production migration, credential, Storage policy, auth setting or unrelated project changed. The documented 2,000/4,000 description-limit distinction, migration-ledger discrepancy, backup limitation, UAT, pilot and formal accessibility limitations remain.
+
+# Decision 38 — Student Book Details copy-count terminology
+
+- **Date/status:** 2026-12-08; local refinement on `fix/student-copy-count-clarity`. Push, merge and deployment remain pending visual review.
+- **Decision:** Use `Available copies` for physical copies whose current status is `available`, and `Total copies` for all physical-copy rows visible for the active book. This replaces the ambiguous `Other copies` label, which combined reserved, on-loan and unavailable copies without explaining the meaning.
+- **Scope and safety:** Existing copy statuses, RLS visibility, reservation eligibility, transaction functions, history and two-column responsive cards are unchanged. No schema, policy, database-record or external-service change was made.
+- **Evidence:** Focused catalog browser (13 checks), six-width details overflow/label check, hosted catalog/reservation/borrowing access suites, lint, TypeScript, production build and diff checks passed. The first hosted attempt saw a transient DNS/AuthRetryableFetchError; the documented IPv4-first retry passed.
